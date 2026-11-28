@@ -19,7 +19,8 @@ Read the docs that match your task. Do not guess patterns.
 | When you are… | Read |
 | --- | --- |
 | Starting any session | this file + `docs/business/build-plan.md` |
-| Understanding the product | `docs/business/product-spec.md` |
+| Understanding the product (one page) | `docs/overview/business.md` |
+| Understanding the product (full detail) | `docs/business/product-spec.md` |
 | Working on AI, plans, OpenRouter | `docs/business/ai-and-plans.md` |
 | Working on alerts / notifications | `docs/business/notifications.md` |
 | Creating files or folders | `docs/dev/file-structure.md` |

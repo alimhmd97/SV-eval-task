@@ -11,4 +11,6 @@ bun test           # parser, tagger, finance and seed tests
 
 Reset the demo: More → Settings → Reset demo data.
 
+Product in one page: [docs/overview/business.md](docs/overview/business.md). How the app works: [docs/overview/how-it-works.md](docs/overview/how-it-works.md). How the docs keep the code consistent: [docs/overview/docs-flow.md](docs/overview/docs-flow.md).
+
 Docs: start with [AGENTS.md](AGENTS.md), then `docs/business/` (product) and `docs/dev/` (code patterns).

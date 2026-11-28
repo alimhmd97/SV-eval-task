@@ -29,6 +29,8 @@ grep -rn "TODO\|Phase [0-9]" docs AGENTS.md | head
 
 and compare `docs/dev/file-structure.md` with the real folders.
 
+Then scan the files changed this session (`git diff --stat`) for **repeated patterns**: the same hook, component shape or logic written in 2+ places. Each one becomes a proposal: document it in the matching `docs/dev/*` doc with a real example, and if it should be shared code, list moving it to `components/`, `hooks/` or `lib/` as a follow-up.
+
 ## 2. Filter
 
 Keep a proposal only if it is:
