@@ -1,7 +1,7 @@
 {
   "$comment": "Demo data, imported on the fly. Dates are relative to today so the demo never goes stale. 'template' ids are in lib/sms/templates.ts; entries without 'amount' get a deterministic random amount.",
   "user": {
-    "name": "Sara",
+    "name": "Omar",
     "locale": "en",
     "mode": "detailed",
     "plan": "free",

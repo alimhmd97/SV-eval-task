@@ -14,7 +14,7 @@ import { ConfirmSheet } from '@/components/sheets/confirm-sheet'
 
 /**
  * Demo shortcut: wipe the data and reload into onboarding (which asks demo
- * data or from scratch). Plan and API key are kept. Only in demo mode.
+ * data or from scratch). Plan and API key are kept.
  */
 export function RestartAppButton({ className }: { className?: string }) {
   const t = useTranslations('settings.restart')
@@ -23,8 +23,6 @@ export function RestartAppButton({ className }: { className?: string }) {
     ...resetDemoMutationOptions,
     meta: { ...resetDemoMutationOptions.meta, toastOnSuccess: false }
   })
-
-  if (process.env.NEXT_PUBLIC_DEMO_MODE !== 'true') return null
 
   return (
     <>

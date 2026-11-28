@@ -73,24 +73,22 @@ export function SideNav() {
           )}
         </ul>
       </nav>
-      {/* Demo tools (NEXT_PUBLIC_DEMO_MODE): the simulator + restart */}
-      {process.env.NEXT_PUBLIC_DEMO_MODE === 'true' && (
-        <div className="mt-auto flex flex-col gap-1 border-t pt-3">
-          <Link
-            className={cn(
-              'flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-medium transition hover:bg-muted',
-              isNavActive(pathname, SIMULATOR)
-                ? 'bg-muted text-foreground'
-                : 'text-muted-foreground'
-            )}
-            href={SIMULATOR}
-          >
-            <BellRing className="size-5 shrink-0" />
-            {tm('notificationsSimulator')}
-          </Link>
-          <RestartAppButton />
-        </div>
-      )}
+      {/* Demo tools: the simulator + restart */}
+      <div className="mt-auto flex flex-col gap-1 border-t pt-3">
+        <Link
+          className={cn(
+            'flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-medium transition hover:bg-muted',
+            isNavActive(pathname, SIMULATOR)
+              ? 'bg-muted text-foreground'
+              : 'text-muted-foreground'
+          )}
+          href={SIMULATOR}
+        >
+          <BellRing className="size-5 shrink-0" />
+          {tm('notificationsSimulator')}
+        </Link>
+        <RestartAppButton />
+      </div>
     </aside>
   )
 }
