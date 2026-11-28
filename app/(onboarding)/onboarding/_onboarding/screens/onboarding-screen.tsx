@@ -129,11 +129,7 @@ function OnboardingFlow({
   }
 
   const offset = (d: number) => (reduceMotion ? 0 : (rtl ? -1 : 1) * d * 80)
-  const titles = [
-    t('start.title'),
-    t('budget.title'),
-    t('goal.title')
-  ]
+  const titles = [t('start.title'), t('budget.title'), t('goal.title')]
 
   return (
     <form
