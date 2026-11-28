@@ -7,6 +7,11 @@ Approved changes to business rules, code patterns and agent rules — newest fir
 - **Source:** user prompt "fake payment too add this to docs".
 - **Changed:** `docs/business/ai-and-plans.md` ("Fake payment"), `docs/business/build-plan.md` (Phase 5)
 
+## 2026-11-28 — English only for now (Arabic hidden, not removed)
+- **Decision:** the app runs in English only for now. `ARABIC_ENABLED = false` in `lib/i18n/config.ts` forces `en` (cookie and browser language are ignored) and hides the language switch in Settings. `messages/ar.json` and RTL support stay, and new strings are still added in both languages, so flipping the flag brings Arabic back.
+- **Source:** user prompt "hide arabic option keep it english only for now".
+- **Changed:** `lib/i18n/config.ts`, `app/(app)/more/settings/_settings/screens/settings-screen.tsx`
+
 ## 2026-11-28 — Bills are user-owned; detection only suggests
 - **Decision:** users add, edit and delete bills themselves. Recurring-payment detection no longer adds bills silently: it creates a **suggestion** ("Looks like a monthly bill · Add as bill / Not a bill") shown on Goals and right after adding SMS. "Not a bill" (or deleting a detected bill) keeps it as `dismissed` so it's never suggested again. Manual bills are marked paid when an SMS from the same merchant arrives.
 - **Source:** user prompt "about bills make it added by user and if ai noticed … asks user if need to be added at dialog or something".

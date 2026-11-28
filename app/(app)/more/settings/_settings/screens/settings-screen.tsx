@@ -7,7 +7,7 @@ import { useMutation } from '@tanstack/react-query'
 import { MonitorSmartphone, RotateCcw } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 
-import { LOCALE_COOKIE } from '@/lib/i18n/config'
+import { ARABIC_ENABLED, LOCALE_COOKIE } from '@/lib/i18n/config'
 
 import { resetDemoMutationOptions } from '@/query/demo'
 import { updateMeMutationOptions } from '@/query/me'
@@ -58,20 +58,23 @@ export function SettingsScreen() {
           <ModeToggle />
         </section>
 
-        <section className="flex flex-col gap-2">
-          <h2 className="px-1 text-[13px] font-medium text-muted-foreground">
-            {tm('language.label')}
-          </h2>
-          <Segmented<Locale>
-            label={tm('language.label')}
-            onChange={switchLanguage}
-            options={[
-              { label: 'English', value: 'en' },
-              { label: 'العربية', value: 'ar' }
-            ]}
-            value={locale}
-          />
-        </section>
+        {/* Hidden while the app is English-only (ARABIC_ENABLED) */}
+        {ARABIC_ENABLED && (
+          <section className="flex flex-col gap-2">
+            <h2 className="px-1 text-[13px] font-medium text-muted-foreground">
+              {tm('language.label')}
+            </h2>
+            <Segmented<Locale>
+              label={tm('language.label')}
+              onChange={switchLanguage}
+              options={[
+                { label: 'English', value: 'en' },
+                { label: 'العربية', value: 'ar' }
+              ]}
+              value={locale}
+            />
+          </section>
+        )}
 
         <ListGroup>
           <ListRow icon={<MonitorSmartphone />} label={t('theme')} />
