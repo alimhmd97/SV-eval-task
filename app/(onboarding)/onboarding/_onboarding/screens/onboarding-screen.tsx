@@ -24,7 +24,6 @@ import { AppLogo } from '@/components/shell/app-logo'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 
-import { ModeChoice } from '../components/mode-choice'
 import { StartChoice } from '../components/start-choice'
 import {
   onboardingFormOptions,
@@ -32,7 +31,7 @@ import {
   STEP_FIELDS
 } from '../form-options/onboarding-form-options'
 
-const STEPS = 4
+const STEPS = 3
 const SWIPE = 60
 
 export function OnboardingScreen() {
@@ -104,7 +103,7 @@ function OnboardingFlow({
           : createGoal.mutateAsync(body))
       }
       await updateMe.mutateAsync({
-        mode: value.mode,
+        mode: 'detailed', // Simple mode is only switched on in Settings
         monthlyBudgetPiastres: egpToPiastres(value.budgetEgp),
         onboarded: true
       })
@@ -132,7 +131,6 @@ function OnboardingFlow({
   const offset = (d: number) => (reduceMotion ? 0 : (rtl ? -1 : 1) * d * 80)
   const titles = [
     t('start.title'),
-    t('mode.title'),
     t('budget.title'),
     t('goal.title')
   ]
@@ -161,7 +159,7 @@ function OnboardingFlow({
             />
           ))}
         </div>
-        {step === 3 && (
+        {step === 2 && (
           <button
             className="min-h-11 px-2 text-sm font-medium text-muted-foreground"
             onClick={() => {
@@ -240,17 +238,6 @@ function OnboardingFlow({
             )}
 
             {step === 1 && (
-              <form.Field name="mode">
-                {(field) => (
-                  <ModeChoice
-                    onChange={(m) => field.handleChange(m)}
-                    value={field.state.value}
-                  />
-                )}
-              </form.Field>
-            )}
-
-            {step === 2 && (
               <form.AppField name="budgetEgp">
                 {(field) => (
                   <field.MoneyInput
@@ -263,7 +250,7 @@ function OnboardingFlow({
               </form.AppField>
             )}
 
-            {step === 3 && (
+            {step === 2 && (
               <div className="flex flex-col gap-5">
                 <form.AppField name="goalName">
                   {(field) => (

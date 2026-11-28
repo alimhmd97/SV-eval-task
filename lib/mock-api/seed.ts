@@ -187,7 +187,7 @@ export function buildEmptyState(locale: Locale, now = new Date()): DemoState {
     user: {
       ...base.user,
       aiCallsThisMonth: 0,
-      mode: 'simple',
+      mode: 'detailed',
       monthlyBudgetPiastres: 0
     }
   }

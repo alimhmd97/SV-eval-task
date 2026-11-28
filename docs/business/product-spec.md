@@ -63,7 +63,7 @@ Same data, two views. Toggle in Settings; onboarding asks "Do you want us to han
 
 Tabs: **Home · Activity · Insights · Goals · More**. Activity is hidden in Simple mode.
 
-1. **Onboarding** — 3 swipeable steps: mode, monthly budget, savings goal.
+1. **Onboarding** — 3 swipeable steps: demo data or fresh start, monthly budget, savings goal. No mode step: everyone starts in **Detailed**; Simple is a Settings toggle.
 2. **Home** — pace bar, savings bar, tip of the day, upcoming bills, latest alerts.
 3. **Activity** — transaction cards with tags; tap → detail bottom sheet; "+" FAB opens Add SMS sheet.
 4. **Add SMS sheet** — paste box, "Simulate incoming SMS" (random realistic message), import list, import JSON file (`[{ sender, body, receivedAt? }]`).

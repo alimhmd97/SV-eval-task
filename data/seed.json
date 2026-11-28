@@ -3,7 +3,7 @@
   "user": {
     "name": "Sara",
     "locale": "en",
-    "mode": "simple",
+    "mode": "detailed",
     "plan": "free",
     "monthlyBudgetEgp": 16000,
     "aiCallsThisMonth": 0

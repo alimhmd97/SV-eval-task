@@ -38,7 +38,7 @@ Imported on first load (no database, no seed command). Dates are **relative to t
 
 ```json
 {
-  "user": { "name": "Sara", "mode": "simple", "monthlyBudgetEgp": 16000 },
+  "user": { "name": "Sara", "mode": "detailed", "monthlyBudgetEgp": 16000 },
   "sms": {
     "monthly": [{ "template": "cibSalary", "dayOfMonth": 1, "time": "09:05" }],
     "daily": [{ "template": "cibTalabat", "daysAgo": 0, "time": "19:10", "amount": 450 }],

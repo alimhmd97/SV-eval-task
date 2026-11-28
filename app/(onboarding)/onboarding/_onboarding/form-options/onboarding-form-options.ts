@@ -4,13 +4,11 @@ import { z } from 'zod'
 import type { Goal } from '@/query/goals'
 import type { Me } from '@/query/me'
 
-import { MODES } from '@/types/enums'
-
 import { egpToPiastres } from '@/utils/formatters'
 
 type Key = 'amountRequired' | 'budgetRequired' | 'dateFuture' | 'nameRequired'
 
-/** Step 1 picks demo data or an empty start. Step 4 (goal) is optional: empty name + amount = skip. */
+/** Step 1 picks demo data or an empty start. Step 3 (goal) is optional: empty name + amount = skip. */
 export const onboardingFormSchema = (t: (key: Key) => string) =>
   z
     .object({
@@ -20,7 +18,6 @@ export const onboardingFormSchema = (t: (key: Key) => string) =>
       goalDate: z.string(),
       goalName: z.string().trim(),
       goalTargetEgp: z.string(),
-      mode: z.enum(MODES),
       start: z.enum(['demo', 'empty'])
     })
     .superRefine((v, ctx) => {
@@ -53,7 +50,6 @@ export type OnboardingFormValues = z.infer<
 /** Fields shown on each step, validated before moving on. */
 export const STEP_FIELDS: (keyof OnboardingFormValues)[][] = [
   ['start'],
-  ['mode'],
   ['budgetEgp'],
   ['goalName', 'goalTargetEgp', 'goalDate']
 ]
@@ -68,7 +64,6 @@ export const onboardingFormOptions = (me?: Me, goal?: Goal | null) =>
       goalDate: goal?.targetDate.slice(0, 10) ?? '',
       goalName: goal?.name ?? '',
       goalTargetEgp: egp(goal?.targetPiastres ?? 0),
-      mode: me?.mode ?? 'simple',
       start: 'demo'
     } as OnboardingFormValues
   })

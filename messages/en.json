@@ -589,17 +589,6 @@
     "goal": {
       "title": "What are you saving for?"
     },
-    "mode": {
-      "detailed": {
-        "desc": "Tags on every payment, categories, charts and editing.",
-        "title": "Full control"
-      },
-      "simple": {
-        "desc": "Two bars, a daily tip and bill reminders. No setup.",
-        "title": "Handle it for me"
-      },
-      "title": "Do you want us to handle it, or do you want full control?"
-    },
     "next": "Next",
     "skip": "Skip",
     "step": "Step {current} of {total}",
