@@ -20,7 +20,7 @@ One file per feature. Use them to test the app, then we talk it over and fix thi
 | 3 | Add SMS and tagging | [03-add-sms.md](03-add-sms.md) | ⬜ Not tested |
 | 4 | Home | [04-home.md](04-home.md) | ✅ Done |
 | 5 | Activity | [05-activity.md](05-activity.md) | ✅ Done |
-| 6 | Goals, budgets and bills | [06-goals.md](06-goals.md) | ⬜ Not tested |
+| 6 | Goals, budgets and bills | [06-goals.md](06-goals.md) | ✅ Done |
 | 7 | Insights | [07-insights.md](07-insights.md) | ⬜ Not tested |
 | 8 | Notifications (banner, inbox, simulator) | [08-notifications.md](08-notifications.md) | ⬜ Not tested |
 | 9 | Advisor chat | [09-advisor.md](09-advisor.md) | ⬜ Not tested |

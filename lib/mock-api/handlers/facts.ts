@@ -67,10 +67,12 @@ export function adviceFacts(
     budgetsOver: state.budgets
       .map((b) => ({
         category: b.category,
+        limitPiastres: b.monthlyLimitPiastres,
         percent: percentUsed(
           spentBy.get(b.category) ?? 0,
           b.monthlyLimitPiastres
-        )
+        ),
+        spentPiastres: spentBy.get(b.category) ?? 0
       }))
       .filter((b) => b.percent >= 90)
       .sort((a, b) => b.percent - a.percent),
@@ -128,9 +130,13 @@ export function aiContext(facts: AdviceFacts, t: Translator) {
   const label = (c: string) => t(`categories.${c}` as never)
   return {
     budgetEgp: egp(facts.month.budgetPiastres),
+    // Explicit fields: "percentOfLimit: 422" was read by the model as "422% over"
     categoriesOverBudget: facts.budgetsOver.map((b) => ({
       category: label(b.category),
-      percentUsed: b.percent
+      limitEgp: egp(b.limitPiastres ?? 0),
+      overLimitByPercent: Math.max(0, b.percent - 100),
+      percentOfLimitUsed: b.percent,
+      spentEgp: egp(b.spentPiastres ?? 0)
     })),
     categoriesThisMonth: facts.categories
       .slice(0, 6)

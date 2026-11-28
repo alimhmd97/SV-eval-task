@@ -21,7 +21,12 @@ export const MONEY_PARAMS = new Set([
 ])
 
 export type AdviceFacts = {
-  budgetsOver: { category: string; percent: number }[]
+  budgetsOver: {
+    category: string
+    limitPiastres?: number
+    percent: number
+    spentPiastres?: number
+  }[]
   categories: { count: number; key: string; totalPiastres: number }[]
   /** Food delivery orders in the last 7 days and their average. */
   delivery: { avgPiastres: number; countThisWeek: number }

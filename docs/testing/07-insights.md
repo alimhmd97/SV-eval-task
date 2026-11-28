@@ -6,9 +6,9 @@
 
 ## Test checklist
 
-- [ ] The This month / Last month switch changes every card.
-- [ ] **Month summary card** (new): a headline and up to 3 points that match your real numbers.
-- [ ] Month summary: the source badge reads "AI" or "From your numbers", and the fallback note shows when AI is off.
+- [x] The This month / Last month switch changes every card.
+- [x] **Month summary card** (new): a headline and up to 3 points that match your real numbers.
+- [x] Month summary: the source badge reads "AI" or "From your numbers", and the fallback note shows when AI is off.
 - [ ] Month summary: shows a skeleton while loading, and Retry works on an error.
 - [ ] Month summary: shows in Arabic when the app is in Arabic.
 - [ ] The category donut matches the totals in Activity.
