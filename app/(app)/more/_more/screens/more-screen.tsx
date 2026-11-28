@@ -14,6 +14,7 @@ import { getMeQuery } from '@/query/me'
 
 import { ListGroup, ListRow } from '@/components/list/list-row'
 import { AppLogo } from '@/components/shell/app-logo'
+import { RestartAppButton } from '@/components/shell/restart-app-button'
 import { Screen } from '@/components/shell/screen'
 import { Skeleton } from '@/components/ui/skeleton'
 
@@ -80,6 +81,7 @@ export function MoreScreen() {
             label={t('notificationsSimulator')}
           />
         </ListGroup>
+        <RestartAppButton className="justify-center rounded-2xl border bg-card text-destructive" />
       </div>
     </Screen>
   )

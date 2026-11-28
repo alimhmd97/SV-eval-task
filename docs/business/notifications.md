@@ -26,7 +26,7 @@ Simple mode only shows notifications marked **both**.
 
 ## Notification Simulator (UI)
 
-Location: **More → Notification Simulator**, and a floating dev button (bell with a flask icon) visible only when `NEXT_PUBLIC_DEMO_MODE=true`.
+Location: **More → Notification Simulator**, and on desktop a "Notification Simulator" link at the bottom of the sidebar (next to "Restart app"), visible only when `NEXT_PUBLIC_DEMO_MODE=true`.
 
 - A card list, one card per catalog row: icon, title, a short "When:" line, and a **Send** button.
 - An **info icon** next to each title opens a tooltip (long-press on touch) with the full "Real-app trigger" text.

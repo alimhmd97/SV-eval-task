@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-import { Plus } from 'lucide-react'
+import { BellRing, Plus } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 import { useMode } from '@/hooks/use-mode'
@@ -14,11 +14,15 @@ import { cn } from '@/utils'
 
 import { AppLogo } from './app-logo'
 import { isNavActive, NAV_ITEMS } from './nav-items'
+import { RestartAppButton } from './restart-app-button'
+
+const SIMULATOR = '/more/notifications-simulator'
 
 /** Desktop navigation (≥ lg): a normal web sidebar on the start side. */
 export function SideNav() {
   const t = useTranslations('tabs')
   const tc = useTranslations('common')
+  const tm = useTranslations('more')
   const pathname = usePathname()
   const { isDetailed } = useMode()
   const scrollToTop = useUiStore((s) => s.scrollToTop)
@@ -69,6 +73,24 @@ export function SideNav() {
           )}
         </ul>
       </nav>
+      {/* Demo tools (NEXT_PUBLIC_DEMO_MODE): the simulator + restart */}
+      {process.env.NEXT_PUBLIC_DEMO_MODE === 'true' && (
+        <div className="mt-auto flex flex-col gap-1 border-t pt-3">
+          <Link
+            className={cn(
+              'flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-medium transition hover:bg-muted',
+              isNavActive(pathname, SIMULATOR)
+                ? 'bg-muted text-foreground'
+                : 'text-muted-foreground'
+            )}
+            href={SIMULATOR}
+          >
+            <BellRing className="size-5 shrink-0" />
+            {tm('notificationsSimulator')}
+          </Link>
+          <RestartAppButton />
+        </div>
+      )}
     </aside>
   )
 }

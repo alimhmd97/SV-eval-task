@@ -14,7 +14,7 @@
 - [x] Switching the language to Arabic flips the whole layout right-to-left, including icons and arrows.
 - [x] The language choice survives a reload (it's stored in a cookie).
 - [x] Dark mode follows the device setting, and all text stays readable.
-- [x] The demo button (FAB) opens the Notification Simulator. It only shows when `NEXT_PUBLIC_DEMO_MODE=true`.
+- [x] Demo tools at the bottom of the sidebar (Notification Simulator, Restart app) only show when `NEXT_PUBLIC_DEMO_MODE=true`. (The floating demo button was removed.)
 
 ## Review notes
 

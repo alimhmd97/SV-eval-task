@@ -7,7 +7,6 @@ import { useLocale } from 'next-intl'
 
 import { isOnboarded } from '@/lib/mock-api/store'
 
-import { DemoFab } from '@/components/notifications/demo-fab'
 import { NotificationBanner } from '@/components/notifications/notification-banner'
 import { AddSmsSheet } from '@/components/sheets/add-sms/add-sms-sheet'
 
@@ -40,7 +39,6 @@ export function AppShell({ children }: React.PropsWithChildren) {
       </div>
       <AddSmsSheet />
       <NotificationBanner />
-      <DemoFab />
     </AppFrame>
   )
 }

@@ -549,6 +549,12 @@
   },
   "settings": {
     "title": "Settings",
+    "restart": {
+      "button": "Restart app",
+      "confirm": "Restart",
+      "description": "Wipes your data and reloads into onboarding, where you pick demo data or start from scratch. Your plan and API key stay.",
+      "title": "Restart the app?"
+    },
     "reset": {
       "button": "Reset data",
       "confirm": "Reset",
