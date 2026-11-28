@@ -53,7 +53,7 @@ Imported on first load (no database, no seed command). Dates are **relative to t
 
 - `template` ids live in `lib/sms/templates.ts`; amounts without `amount` come from a seeded RNG (same story every reset).
 - `lib/mock-api/seed.ts` builds the state; SMS go through the **same** `ingestSms` (parser + tagger) as pasted SMS.
-- Users can also import their own JSON file from the Add SMS sheet: `[{ "sender", "body", "receivedAt"? }]` (see `public/sample-sms.json`).
+- Users can also import their own JSON file from the Add SMS sheet: `[{ "sender", "body", "receivedAt"? }]` . "Download a sample file" in the same sheet builds one on the fly (`lib/sms/sample-file.ts`): 10 messages from the last month up to now — 8 payments, 2 non-transactions — so imported rows show at the top of Activity.
 - Reset: `ENDPOINTS.DEMO.RESET` with `{ data: "demo" | "empty" }` (Settings → "Reset data"; the first onboarding step picks demo data or an empty start via `buildEmptyState`). Plan and API key are kept. Bump `STATE_VERSION` in `seed.ts` when the stored shape changes, so old browsers reseed.
 
 ## 3. Mock API — `lib/mock-api/`

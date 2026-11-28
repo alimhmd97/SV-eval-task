@@ -256,7 +256,10 @@
     "file": {
       "button": "Import JSON file",
       "hint": "A list of messages with sender, body and receivedAt",
-      "invalid": "That file isn't a valid SMS list"
+      "importing": "Importing…",
+      "importingHint": "Reading and tagging your messages, this can take a moment",
+      "invalid": "That file isn't a valid SMS list",
+      "sample": "Download a sample file (10 messages)"
     }
   },
   "insights": {

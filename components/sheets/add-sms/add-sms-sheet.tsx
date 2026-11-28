@@ -3,10 +3,11 @@
 import { useState } from 'react'
 
 import { useMutation } from '@tanstack/react-query'
-import { FileJson, Sparkles } from 'lucide-react'
+import { Download, FileJson, LoaderCircle, Sparkles } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
+import { buildSampleSmsFile } from '@/lib/sms/sample-file'
 import { randomSms } from '@/lib/sms/templates'
 
 import { parseSmsMutationOptions, type ParseSmsResult } from '@/query/sms'
@@ -43,6 +44,7 @@ export function AddSmsSheet() {
   const setOpen = useUiStore((s) => s.setAddSmsOpen)
   const parse = useMutation(parseSmsMutationOptions)
   const [result, setResult] = useState<ParseSmsResult | null>(null)
+  const [importing, setImporting] = useState(false)
   const pushBanners = useBannerStore((s) => s.push)
 
   /** Show the result inline and "push" the alerts the real app would send. */
@@ -72,12 +74,30 @@ export function AddSmsSheet() {
     showResult(res.data)
   }
 
+  const downloadSampleSmsFile = () => {
+    const json = JSON.stringify(buildSampleSmsFile(), null, 2)
+    const url = URL.createObjectURL(
+      new Blob([json], { type: 'application/json' })
+    )
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'sample-sms.json'
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+
   const importFile = async (file: File) => {
     const messages = parseSmsFile(await file.text())
     if (!messages) return toast.error(t('file.invalid'))
-    const res = await parse.mutateAsync({ messages })
-    haptic()
-    showResult(res.data)
+    setResult(null)
+    setImporting(true)
+    try {
+      const res = await parse.mutateAsync({ messages })
+      haptic()
+      showResult(res.data)
+    } finally {
+      setImporting(false)
+    }
   }
 
   return (
@@ -105,14 +125,21 @@ export function AddSmsSheet() {
           </span>
         </Button>
 
-        <label className="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border bg-card px-4 py-3 transition active:scale-[0.98] active:bg-muted">
-          <FileJson className="size-6 shrink-0 text-primary" />
-          <span className="flex flex-col">
+        <label
+          aria-busy={importing}
+          className="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border bg-card px-4 py-3 transition active:scale-[0.98] active:bg-muted aria-busy:cursor-wait aria-busy:opacity-70"
+        >
+          {importing ? (
+            <LoaderCircle className="size-6 shrink-0 animate-spin text-primary" />
+          ) : (
+            <FileJson className="size-6 shrink-0 text-primary" />
+          )}
+          <span aria-live="polite" className="flex flex-col">
             <span className="text-[15px] font-semibold">
-              {t('file.button')}
+              {t(importing ? 'file.importing' : 'file.button')}
             </span>
             <span className="text-[13px] text-muted-foreground">
-              {t('file.hint')}
+              {t(importing ? 'file.importingHint' : 'file.hint')}
             </span>
           </span>
           <input
@@ -127,6 +154,14 @@ export function AddSmsSheet() {
             type="file"
           />
         </label>
+        <button
+          className="-mt-3 flex min-h-11 items-center gap-2 self-start px-1 text-[14px] font-medium text-primary"
+          onClick={downloadSampleSmsFile}
+          type="button"
+        >
+          <Download className="size-4" />
+          {t('file.sample')}
+        </button>
 
         {result && (
           <section aria-live="polite" className="flex flex-col gap-2">

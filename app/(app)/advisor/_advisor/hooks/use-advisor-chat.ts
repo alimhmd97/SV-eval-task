@@ -7,7 +7,6 @@ import { useTranslations } from 'next-intl'
 
 import { askAdvisorMutationOptions, getChatHistoryQuery } from '@/query/advisor'
 
-
 /**
  * Chat state: saved history (query) + the question being answered and its
  * streamed text. Stop aborts the stream; whatever arrived is kept.

@@ -2,6 +2,11 @@
 
 Approved changes to business rules, code patterns and agent rules — newest first. Written by the `self-improve` skill (`.claude/skills/self-improve/SKILL.md`) **after the user approves**. When a doc and this log disagree, the newest entry wins; fix the doc.
 
+## 2026-11-28 — Downloadable sample SMS file
+- **Decision:** the Add SMS sheet has a "Download a sample file" button under "Import JSON file". The file is generated at click time by `buildSampleSmsFile(now)` (`lib/sms/sample-file.ts`): 65 messages over the last 60 days up to now — monthly salary/rent/bills twice 30 days apart (bill detection), 48 everyday payments (denser in the last week), 5 non-transactions. A static file with fixed dates was tried first: imported rows landed between existing demo rows and looked like "nothing added". `public/sample-sms.json` removed. Then cut to **10 messages** (8 payments, 2 non-transactions) on user request "make it just 10 records". The Import row shows a spinner + "Importing…" while it runs: with AI tagging, 65 messages = 7 AI calls, and without it the import looked like it did nothing until a reload.
+- **Source:** user prompt "add dowload msgs example for import and its json with alot of msg to user test the import".
+- **Changed:** `lib/sms/sample-file.ts` (+ test), `components/sheets/add-sms/add-sms-sheet.tsx`, messages (`addSms.file.sample`), `docs/dev/data-layer.md`, `docs/testing/03-add-sms.md`
+
 ## 2026-11-28 — Simulator only fakes what the demo can't trigger
 - **Decision:** the Notification Simulator has buttons only for date/schedule/threshold notifications (bill due in 3 days, missed bill, goal progress, goal behind, tip of the day, month summary, budget 80%, monthly over, big payment). `sms_captured`, `budget_100` and `pace_warning` keep firing when an SMS is added but have no button. Removed from the catalog entirely: `bill_due_1d` (repeats the 3-day one), `subscription_unused` (Review tag no longer filtered), `ai_cap_80` (plans skipped).
 - **Source:** user prompts "i need keep ony important and remove the others" and "sms_captured: no need to its button … faking it by buttons but still keep adding msg notifcation".

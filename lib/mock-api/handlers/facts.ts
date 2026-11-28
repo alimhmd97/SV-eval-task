@@ -138,13 +138,11 @@ export function aiContext(facts: AdviceFacts, t: Translator) {
       percentOfLimitUsed: b.percent,
       spentEgp: egp(b.spentPiastres ?? 0)
     })),
-    categoriesThisMonth: facts.categories
-      .slice(0, 6)
-      .map((c) => ({
-        category: label(c.key),
-        count: c.count,
-        egp: egp(c.totalPiastres)
-      })),
+    categoriesThisMonth: facts.categories.slice(0, 6).map((c) => ({
+      category: label(c.key),
+      count: c.count,
+      egp: egp(c.totalPiastres)
+    })),
     dayOfMonth: facts.month.dayOfMonth,
     daysLeft: facts.month.daysLeft,
     deliveryOrdersLast7Days: facts.delivery.countThisWeek,

@@ -59,7 +59,7 @@ flous/
 ├── utils/                         # cn, formatters (formatEGP), dates (Cairo time)
 ├── stores/                        # zustand: ui-store (banner-store in Phase 2)
 ├── messages/ en.json ar.json      # next-intl, namespaced by feature
-├── public/                        # icons, sample-sms.json
+├── public/                        # icons
 └── types/                         # enums.ts
 ```
 

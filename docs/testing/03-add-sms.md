@@ -14,7 +14,10 @@
 
 ### Import list and JSON file
 - [x] Several SMS separated by an empty line are all imported, and the result shows "N added · M ignored".
-- [ ] Importing a JSON file works, and a bad file shows a clear error.
+- [ ] "Download a sample file" saves `sample-sms.json` (10 messages from the last month: salary, rent, electricity, 5 everyday payments, 2 OTP/ads).
+- [ ] Importing that file shows "8 added · 2 ignored", and the new rows are at the top of Activity.
+- [ ] While a file imports, the Import row shows a spinner and "Importing…" (long with AI tagging on).
+- [ ] Importing a bad file shows a clear error.
 
 ### Simulate
 - [ ] "Simulate incoming SMS" adds a random realistic transaction.
