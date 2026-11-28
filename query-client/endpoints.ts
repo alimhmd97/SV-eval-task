@@ -6,7 +6,15 @@ export const ENDPOINTS = {
     TIP: '/advisor/tip'
   },
   BILLING: { CANCEL: '/billing/cancel', SUBSCRIBE: '/billing/subscribe' },
-  BILLS: { GET_ALL: '/bills' },
+  BILLS: {
+    ACCEPT: (id: string) => `/bills/${id}/accept`,
+    CREATE: '/bills',
+    DELETE: (id: string) => `/bills/${id}`,
+    DISMISS: (id: string) => `/bills/${id}/dismiss`,
+    GET_ALL: '/bills',
+    SUGGESTIONS: '/bills/suggestions',
+    UPDATE: (id: string) => `/bills/${id}`
+  },
   BUDGETS: {
     GET_ALL: '/budgets',
     UPDATE: (id: string) => `/budgets/${id}`

@@ -33,6 +33,7 @@ import {
 
 import { newId } from '../ids'
 import { debitsBetween, sum, totalsBy } from './aggregates'
+import { isActiveBill } from './bills'
 import { adviceFacts, renderLine } from './facts'
 import { AI_CAP, listBills, listBudgets, toGoal } from './read-models'
 
@@ -92,14 +93,16 @@ export function notificationContext(
 
   const bills = listBills(state, now)
   const nextBill = bills.find((b) => !b.paidThisCycle)
-  const missed = state.bills.find((b) =>
-    billMissed(
-      {
-        dayOfMonth: b.dayOfMonth,
-        lastPaidAt: b.lastPaidAt ? new Date(b.lastPaidAt) : null
-      },
-      now
-    )
+  const missed = state.bills.find(
+    (b) =>
+      isActiveBill(b) &&
+      billMissed(
+        {
+          dayOfMonth: b.dayOfMonth,
+          lastPaidAt: b.lastPaidAt ? new Date(b.lastPaidAt) : null
+        },
+        now
+      )
   )
   const sub = debits.find((r) => r.category === 'subscriptions')
   const goals = [...state.goals].sort((a, b) =>

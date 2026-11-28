@@ -12,3 +12,11 @@ export const getBillsQuery = () =>
     queryKey: ['bills'],
     select: (res) => res.data ?? []
   })
+
+/** Detected recurring payments waiting for "Add as bill" / "Not a bill". */
+export const getBillSuggestionsQuery = () =>
+  queryOptions<API<Bill[]>, Error, Bill[]>({
+    queryFn: () => fetcher(ENDPOINTS.BILLS.SUGGESTIONS),
+    queryKey: ['bills', 'suggestions'],
+    select: (res) => res.data ?? []
+  })

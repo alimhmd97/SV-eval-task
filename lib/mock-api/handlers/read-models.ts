@@ -14,9 +14,11 @@ import type { Transaction } from '@/query/transactions'
 import { cairoParts, daysInMonth, startOfCairoMonth } from '@/utils/dates'
 
 import { dailyTotals, debitsBetween, sum, totalsBy } from './aggregates'
+import { billStatusOf, isActiveBill } from './bills'
 
 import type { Translator } from '../translator'
 import type {
+  BillRecord,
   DemoState,
   GoalRecord,
   TransactionRecord,
@@ -98,25 +100,41 @@ export function listBudgets(state: DemoState, now = new Date()): Budget[] {
     .sort((a, b) => b.percent - a.percent)
 }
 
+export function toBill(row: BillRecord, now = new Date()): Bill {
+  const status = billStatus(
+    {
+      dayOfMonth: row.dayOfMonth,
+      lastPaidAt: row.lastPaidAt ? new Date(row.lastPaidAt) : null
+    },
+    now
+  )
+  return {
+    category: row.category,
+    dayOfMonth: row.dayOfMonth,
+    daysUntilDue: status.daysUntilDue,
+    detected: row.detected,
+    id: row.id,
+    lastPaidAt: row.lastPaidAt,
+    merchant: row.merchant,
+    nextDueAt: status.nextDueAt.toISOString(),
+    paidThisCycle: status.paidThisCycle,
+    usualAmountPiastres: row.usualAmountPiastres
+  }
+}
+
+/** Tracked bills, soonest due first. Suggestions are listed separately. */
 export function listBills(state: DemoState, now = new Date()): Bill[] {
   return state.bills
-    .map((row) => {
-      const status = billStatus(
-        {
-          dayOfMonth: row.dayOfMonth,
-          lastPaidAt: row.lastPaidAt ? new Date(row.lastPaidAt) : null
-        },
-        now
-      )
-      return {
-        ...row,
-        daysUntilDue: status.daysUntilDue,
-        nextDueAt: status.nextDueAt.toISOString(),
-        paidThisCycle: status.paidThisCycle
-      }
-    })
+    .filter(isActiveBill)
+    .map((row) => toBill(row, now))
     .sort((a, b) => a.daysUntilDue - b.daysUntilDue)
 }
+
+/** Detected recurring payments waiting for "Add as bill" / "Not a bill". */
+export const listBillSuggestions = (state: DemoState, now = new Date()) =>
+  state.bills
+    .filter((b) => billStatusOf(b) === 'suggested')
+    .map((row) => toBill(row, now))
 
 /** Newest first; Simple mode only shows "both" types. */
 export const listNotifications = (state: DemoState, limit = 20) =>

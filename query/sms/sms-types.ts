@@ -1,3 +1,4 @@
+import type { Bill } from '@/query/bills'
 import type { NotificationItem } from '@/query/notifications'
 import type { Transaction } from '@/query/transactions'
 
@@ -8,6 +9,8 @@ export type ParseSmsInput = {
 export type ParseSmsResult = {
   /** Set when an AI plan couldn't reach the AI and the rules were used. */
   aiFallback: boolean
+  /** Recurring payments first noticed by this import — ask the user. */
+  billSuggestions: Bill[]
   created: Transaction[]
   ignored: number
   /** Alerts the real app would push now (banner + inbox). */

@@ -6,7 +6,11 @@ import { useQuery } from '@tanstack/react-query'
 import { CalendarCheck, Pencil, PiggyBank, Plus, Wallet } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 
-import { getBillsQuery } from '@/query/bills'
+import {
+  type Bill,
+  getBillsQuery,
+  getBillSuggestionsQuery
+} from '@/query/bills'
 import { type Budget, getBudgetsQuery } from '@/query/budgets'
 import { getGoalsQuery, type Goal } from '@/query/goals'
 import { getHomeSummaryQuery } from '@/query/me'
@@ -22,6 +26,7 @@ import { CardSkeleton } from '@/components/list/list-skeleton'
 import { PullToRefresh } from '@/components/list/pull-to-refresh'
 import { SectionTitle } from '@/components/list/section-title'
 import { BillCard } from '@/components/money/bill-card'
+import { BillSuggestionCard } from '@/components/money/bill-suggestion-card'
 import { BudgetCard } from '@/components/money/budget-card'
 import { ProgressBar } from '@/components/money/progress-bar'
 import { Screen } from '@/components/shell/screen'
@@ -29,11 +34,13 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 
 import { GoalCard } from '../components/goal-card'
+import { BillFormSheet } from '../forms/bill-form-sheet'
 import { BudgetFormSheet } from '../forms/budget-form-sheet'
 import { GoalFormSheet } from '../forms/goal-form-sheet'
 
 type GoalSheet = { goal?: Goal; open: boolean }
 type BudgetSheet = { budget?: Budget; open: boolean }
+type BillSheet = { bill?: Bill; nonce: number; open: boolean }
 
 export function GoalsScreen() {
   const t = useTranslations('goals')
@@ -45,16 +52,24 @@ export function GoalsScreen() {
   const summary = useQuery({ ...getHomeSummaryQuery(), enabled: !isDetailed })
   const [goalSheet, setGoalSheet] = useState<GoalSheet>({ open: false })
   const [budgetSheet, setBudgetSheet] = useState<BudgetSheet>({ open: false })
+  const suggestions = useQuery(getBillSuggestionsQuery())
+  // `nonce` remounts the add form so it starts empty each time
+  const [billSheet, setBillSheet] = useState<BillSheet>({
+    nonce: 0,
+    open: false
+  })
 
   useCloseOnHide(() => {
     setGoalSheet((s) => ({ ...s, open: false }))
     setBudgetSheet((s) => ({ ...s, open: false }))
+    setBillSheet((s) => ({ ...s, open: false }))
   })
 
   const refetchAll = () =>
     Promise.all([
       goals.refetch(),
       bills.refetch(),
+      suggestions.refetch(),
       isDetailed ? budgets.refetch() : summary.refetch()
     ])
 
@@ -166,7 +181,32 @@ export function GoalsScreen() {
 
           {/* Bills */}
           <section>
-            <SectionTitle>{t('bills.title')}</SectionTitle>
+            <SectionTitle
+              action={
+                <Button
+                  className="-me-2 text-primary"
+                  onClick={() =>
+                    setBillSheet((s) => ({ nonce: s.nonce + 1, open: true }))
+                  }
+                  size="sm"
+                  variant="ghost"
+                >
+                  <Plus />
+                  {t('bills.add')}
+                </Button>
+              }
+            >
+              {t('bills.title')}
+            </SectionTitle>
+            {!!suggestions.data?.length && (
+              <ul className="mb-2 flex flex-col gap-2">
+                {suggestions.data.map((b) => (
+                  <li key={b.id}>
+                    <BillSuggestionCard bill={b} />
+                  </li>
+                ))}
+              </ul>
+            )}
             {bills.isPending ? (
               <div className="flex flex-col gap-2">
                 <CardSkeleton chips={false} />
@@ -178,7 +218,12 @@ export function GoalsScreen() {
               <ul className="flex flex-col gap-2">
                 {bills.data.map((b) => (
                   <li key={b.id}>
-                    <BillCard bill={b} />
+                    <BillCard
+                      bill={b}
+                      onOpen={(bill) =>
+                        setBillSheet((s) => ({ ...s, bill, open: true }))
+                      }
+                    />
                   </li>
                 ))}
               </ul>
@@ -209,6 +254,16 @@ export function GoalsScreen() {
         monthlyPiastres={month?.budgetPiastres}
         onOpenChange={(open) => setBudgetSheet((s) => ({ ...s, open }))}
         open={budgetSheet.open}
+      />
+      <BillFormSheet
+        bill={billSheet.bill}
+        key={
+          billSheet.bill
+            ? `${billSheet.bill.id}-${billSheet.bill.usualAmountPiastres}-${billSheet.bill.dayOfMonth}-${billSheet.bill.category}`
+            : `new-${billSheet.nonce}`
+        }
+        onOpenChange={(open) => setBillSheet((s) => ({ ...s, open }))}
+        open={billSheet.open}
       />
     </Screen>
   )

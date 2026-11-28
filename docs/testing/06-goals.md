@@ -16,9 +16,11 @@
 - [ ] A bar changes color near or over the limit.
 
 ### Bills
-- [ ] Bills show "Due in N days / Due tomorrow / Due today" or "Paid", plus the usual amount.
-- [ ] Auto-detected bills show the "Auto-detected" badge.
-- [ ] Empty state: "No recurring bills detected yet".
+- [x] Bills show "Due in N days / Due tomorrow / Due today" or "Paid", plus the usual amount.
+- [x] "+ Add bill": name, amount, due day (1–31), category, with validation; the new bill appears in the list.
+- [x] Tapping a bill opens Edit; Save updates it; Delete asks first, then removes it.
+- [x] A repeating payment (e.g. Spotify in 2 months) shows "Looks like a monthly bill" after adding SMS and on Goals; "Add as bill" tracks it, "Not a bill" hides it for good.
+- [x] Empty state: "No bills yet…".
 
 ## Review notes
 

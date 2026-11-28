@@ -8,14 +8,31 @@ import { cn, formatDate, formatEGP } from '@/utils'
 
 import { CategoryIcon } from './category-icon'
 
-/** Merchant, usual amount, "due in 3 days" badge, paid/unpaid state. */
-export function BillCard({ bill }: { bill: Bill }) {
+/** Merchant, usual amount, "due in 3 days" badge, paid/unpaid state. Tappable when `onOpen` is set. */
+export function BillCard({
+  bill,
+  onOpen
+}: {
+  bill: Bill
+  onOpen?: (bill: Bill) => void
+}) {
   const t = useTranslations('goals.bills')
   const locale = useLocale()
   const soon = !bill.paidThisCycle && bill.daysUntilDue <= 3
 
+  const Root = onOpen ? 'button' : 'div'
+
   return (
-    <div className="flex items-center gap-3 rounded-2xl border bg-card p-4">
+    <Root
+      className={cn(
+        'flex w-full items-center gap-3 rounded-2xl border bg-card p-4 text-start',
+        onOpen &&
+          'transition active:scale-[0.98] active:bg-muted lg:hover:bg-muted/50'
+      )}
+      {...(onOpen
+        ? { onClick: () => onOpen(bill), type: 'button' as const }
+        : {})}
+    >
       <CategoryIcon category={bill.category} className="size-10 shrink-0" />
       <div className="min-w-0 flex-1">
         <p className="flex items-center gap-1.5 truncate text-[15px] font-semibold">
@@ -43,6 +60,6 @@ export function BillCard({ bill }: { bill: Bill }) {
       >
         {bill.paidThisCycle ? t('paid') : t('due', { days: bill.daysUntilDue })}
       </span>
-    </div>
+    </Root>
   )
 }

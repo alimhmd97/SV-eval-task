@@ -18,7 +18,7 @@ import {
 import { startOfCairoMonth } from '@/utils/dates'
 
 import { askAdvisor, chatHistory, getSummary, getTip } from './handlers/advisor'
-import { syncDetectedBills } from './handlers/bills'
+import { isActiveBill, syncDetectedBills } from './handlers/bills'
 import {
   categoryAverages,
   sendNotification,
@@ -32,7 +32,9 @@ import {
   homeSummary,
   insights,
   listBills,
+  listBillSuggestions,
   listBudgets,
+  toBill,
   toGoal,
   toMe,
   toTransaction
@@ -78,6 +80,27 @@ const goalSchema = (t: Translator) =>
         .number()
         .int()
         .positive({ message: t('goals.form.validation.amountRequired') })
+    })
+    .strict()
+
+const billSchema = (t: Translator) =>
+  z
+    .object({
+      category: z.enum(CATEGORIES),
+      dayOfMonth: z
+        .number()
+        .int()
+        .min(1, { message: t('goals.billForm.validation.dayRange') })
+        .max(31, { message: t('goals.billForm.validation.dayRange') }),
+      merchant: z
+        .string()
+        .trim()
+        .min(1, { message: t('goals.billForm.validation.nameRequired') })
+        .max(40),
+      usualAmountPiastres: z
+        .number()
+        .int()
+        .positive({ message: t('goals.billForm.validation.amountRequired') })
     })
     .strict()
 
@@ -136,7 +159,7 @@ function taggerContext(state: DemoState, now: Date) {
     categoryAvg30d: Object.fromEntries(
       [...avg.entries()].map(([k, v]) => [k, Math.round(v / 100)])
     ),
-    knownBills: state.bills.map((b) => b.merchant),
+    knownBills: state.bills.filter(isActiveBill).map((b) => b.merchant),
     merchantCountThisWeek
   }
 }
@@ -436,7 +459,7 @@ const ROUTES: Route[] = [
       )
       state.sms.push(...sms)
       state.transactions.push(...transactions)
-      syncDetectedBills(state)
+      const suggested = syncDetectedBills(state)
       const notifications = triggerAfterIngest(
         state,
         before,
@@ -450,6 +473,7 @@ const ROUTES: Route[] = [
       return ok(
         {
           aiFallback,
+          billSuggestions: suggested.map((b) => toBill(b, now)),
           created: transactions.map((r) => toTransaction(r, t)),
           ignored: sms.length - transactions.length,
           notifications: notifications
@@ -543,6 +567,70 @@ const ROUTES: Route[] = [
     handler: ({ state }) => ok(listBills(state)),
     method: 'GET',
     pattern: /^\/bills$/
+  },
+  {
+    handler: ({ state }) => ok(listBillSuggestions(state)),
+    method: 'GET',
+    pattern: /^\/bills\/suggestions$/
+  },
+  {
+    handler: ({ body, state, t }) => {
+      const parsed = billSchema(t).safeParse(body)
+      if (!parsed.success)
+        return fail(422, t('errors.invalidInput'), fieldErrors(parsed.error))
+      // Same merchant as a suggestion / dismissed detection → take that row over
+      const existing = state.bills.find(
+        (b) => b.merchant.toLowerCase() === parsed.data.merchant.toLowerCase()
+      )
+      const row = existing ?? {
+        detected: false,
+        id: newId('bill'),
+        lastPaidAt: null,
+        ...parsed.data
+      }
+      Object.assign(row, parsed.data, { status: 'active' as const })
+      if (!existing) state.bills.push(row)
+      syncDetectedBills(state) // past payments → lastPaidAt
+      return ok(toBill(row), 201)
+    },
+    method: 'POST',
+    pattern: /^\/bills$/
+  },
+  {
+    handler: ({ body, match, state, t }) => {
+      const parsed = billSchema(t).partial().safeParse(body)
+      if (!parsed.success)
+        return fail(422, t('errors.invalidInput'), fieldErrors(parsed.error))
+      const row = state.bills.find((b) => b.id === match[1])
+      if (!row) return fail(404, t('errors.notFound'))
+      Object.assign(row, parsed.data)
+      syncDetectedBills(state)
+      return ok(toBill(row))
+    },
+    method: 'PATCH',
+    pattern: /^\/bills\/([^/]+)$/
+  },
+  {
+    // Detected bills stay as "dismissed" so detection never suggests them again
+    handler: ({ match, state, t }) => {
+      const index = state.bills.findIndex((b) => b.id === match[1])
+      if (index < 0) return fail(404, t('errors.notFound'))
+      if (state.bills[index].detected) state.bills[index].status = 'dismissed'
+      else state.bills.splice(index, 1)
+      return ok(undefined)
+    },
+    method: 'DELETE',
+    pattern: /^\/bills\/([^/]+)$/
+  },
+  {
+    handler: ({ match, state, t }) => {
+      const row = state.bills.find((b) => b.id === match[1])
+      if (!row) return fail(404, t('errors.notFound'))
+      row.status = match[2] === 'accept' ? 'active' : 'dismissed'
+      return ok(toBill(row))
+    },
+    method: 'POST',
+    pattern: /^\/bills\/([^/]+)\/(accept|dismiss)$/
   },
   {
     handler: ({ params, state }) =>

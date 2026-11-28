@@ -21,6 +21,9 @@
     "deleted": "Deleted",
     "error": "Couldn't save. Please try again.",
     "goalSaved": "Goal saved",
+    "billSaved": "Bill saved",
+    "billAdded": "Added to your bills",
+    "billDismissed": "Got it, we won't suggest it again",
     "budgetSaved": "Budget saved",
     "saved": "Saved",
     "settingsSaved": "Settings updated",
@@ -294,12 +297,40 @@
   },
   "goals": {
     "bills": {
+      "add": "Add bill",
       "due": "{days, plural, =0 {Due today} one {Due tomorrow} other {Due in # days}}",
-      "empty": "No recurring bills detected yet",
+      "empty": "No bills yet. Add one, or we'll suggest them from your SMS.",
       "paid": "Paid",
       "title": "Bills",
       "usual": "About {amount}",
-      "detected": "Auto-detected"
+      "detected": "Auto-detected",
+      "suggestion": {
+        "accept": "Add as bill",
+        "body": "{merchant} · about {amount}, around day {day} each month",
+        "dismiss": "Not a bill",
+        "title": "Looks like a monthly bill"
+      }
+    },
+    "billForm": {
+      "amount": { "label": "Usual amount" },
+      "category": { "label": "Category", "sheetTitle": "Choose a category" },
+      "create": "Add bill",
+      "createTitle": "Add a bill",
+      "day": { "hint": "Day of the month it's due (1–31)", "label": "Due day" },
+      "delete": "Delete bill",
+      "deleteConfirm": {
+        "confirm": "Delete",
+        "description": "{merchant} won't be tracked anymore.",
+        "title": "Delete this bill?"
+      },
+      "editTitle": "Edit bill",
+      "name": { "label": "Name", "placeholder": "e.g. Rent, School fees" },
+      "save": "Save changes",
+      "validation": {
+        "amountRequired": "Enter an amount above 0",
+        "dayRange": "Pick a day from 1 to 31",
+        "nameRequired": "Enter a name"
+      }
     },
     "budgets": {
       "edit": "Edit limit",

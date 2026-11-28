@@ -66,14 +66,21 @@ export type GoalRecord = {
   targetPiastres: number
 }
 
+export type BillStatus = 'active' | 'dismissed' | 'suggested'
+
 export type BillRecord = {
   category: string
   dayOfMonth: number
-  /** Found by recurring-bill detection (not part of the seed). */
+  /** Found by recurring-bill detection (not added by the user). */
   detected: boolean
   id: string
   lastPaidAt: null | string
   merchant: string
+  /**
+   * active = tracked; suggested = detected, waiting for the user to accept;
+   * dismissed = "not a bill" (never suggested again). Missing = active.
+   */
+  status?: BillStatus
   usualAmountPiastres: number
 }
 

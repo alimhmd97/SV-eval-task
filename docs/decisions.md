@@ -7,6 +7,11 @@ Approved changes to business rules, code patterns and agent rules — newest fir
 - **Source:** user prompt "fake payment too add this to docs".
 - **Changed:** `docs/business/ai-and-plans.md` ("Fake payment"), `docs/business/build-plan.md` (Phase 5)
 
+## 2026-11-28 — Bills are user-owned; detection only suggests
+- **Decision:** users add, edit and delete bills themselves. Recurring-payment detection no longer adds bills silently: it creates a **suggestion** ("Looks like a monthly bill · Add as bill / Not a bill") shown on Goals and right after adding SMS. "Not a bill" (or deleting a detected bill) keeps it as `dismissed` so it's never suggested again. Manual bills are marked paid when an SMS from the same merchant arrives.
+- **Source:** user prompt "about bills make it added by user and if ai noticed … asks user if need to be added at dialog or something".
+- **Changed:** `docs/business/notifications.md` (bill reminders = tracked bills); code in `lib/mock-api/handlers/bills.ts`, `router.ts` (`/bills` CRUD, `/bills/suggestions`, `/bills/:id/accept|dismiss`), `query/bills`, `components/money/bill-suggestion-card.tsx`, Goals bills section, Add SMS result.
+
 ## 2026-11-28 — Real tables on desktop, cards on mobile
 - **Decision:** "no tables" applies to mobile (< lg) only. On desktop a data list may render as a real `<table>` so the web feels like a website and mobile feels like an app. First use: Activity (`transactions-table.tsx`), switched with `useIsDesktop()`; row click opens the detail panel, edit/delete are visible row buttons.
 - **Source:** user prompt "i was want no table for mobile sizes so user feel its web at web and mobile at mobile … fix it at doc and add the table at web".

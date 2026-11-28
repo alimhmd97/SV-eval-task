@@ -3,13 +3,20 @@ import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 
 export function SectionTitle({
+  action,
   children,
   href,
   linkLabel
-}: React.PropsWithChildren<{ href?: string; linkLabel?: string }>) {
+}: React.PropsWithChildren<{
+  /** A small button on the end side (e.g. "+ Add bill"). */
+  action?: React.ReactNode
+  href?: string
+  linkLabel?: string
+}>) {
   return (
     <div className="flex min-h-11 items-center justify-between pt-2">
       <h2 className="text-[17px] font-semibold">{children}</h2>
+      {action}
       {href && (
         <Link
           aria-label={linkLabel}

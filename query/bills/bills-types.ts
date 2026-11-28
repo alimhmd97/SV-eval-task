@@ -11,3 +11,12 @@ export type Bill = {
   paidThisCycle: boolean
   usualAmountPiastres: number
 }
+
+export type BillInput = {
+  category: string
+  dayOfMonth: number
+  merchant: string
+  usualAmountPiastres: number
+}
+
+export type UpdateBillInput = Partial<BillInput> & { id: string }

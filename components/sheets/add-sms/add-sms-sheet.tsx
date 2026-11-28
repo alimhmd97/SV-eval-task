@@ -20,6 +20,7 @@ import { formatTime } from '@/utils'
 
 import { apiFormValidation, useAppForm } from '@/components/form'
 import { Amount } from '@/components/money/amount'
+import { BillSuggestionCard } from '@/components/money/bill-suggestion-card'
 import { CategoryIcon } from '@/components/money/category-icon'
 import { TagChip } from '@/components/money/tag-chip'
 import { BottomSheet } from '@/components/sheets/bottom-sheet'
@@ -150,6 +151,23 @@ export function AddSmsSheet() {
                 </span>
               )}
             </p>
+            {result.billSuggestions.map((bill) => (
+              <BillSuggestionCard
+                bill={bill}
+                key={bill.id}
+                onDone={() =>
+                  setResult(
+                    (r) =>
+                      r && {
+                        ...r,
+                        billSuggestions: r.billSuggestions.filter(
+                          (b) => b.id !== bill.id
+                        )
+                      }
+                  )
+                }
+              />
+            ))}
             <ul className="flex flex-col gap-2">
               {result.created.slice(0, 5).map((tx) => (
                 <li

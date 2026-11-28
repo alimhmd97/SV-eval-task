@@ -12,8 +12,8 @@ This is a web POC, so there are **no real push notifications**. Every notificati
 | `monthly_over` | Over your monthly budget | 800 EGP over, mostly on delivery | Sent once when total monthly spending passes the monthly budget. | both |
 | `pace_warning` | Spending too fast | At this pace you'll spend 12,400 of 10,000 EGP | Sent at most once a week, on a day the pace state turns yellow or red. | detailed |
 | `big_payment` | Unusual payment | 2,100 EGP at Carrefour, 3× your usual | Sent right after a single payment above 2× the usual amount for its category. | detailed |
-| `bill_due_3d` | WE Internet due in 3 days | About 550 EGP | Sent at 10:00, 3 days before a detected recurring bill's usual date. | both |
-| `bill_due_1d` | WE Internet due tomorrow | About 550 EGP | Sent at 10:00, 1 day before a detected recurring bill's usual date. | both |
+| `bill_due_3d` | WE Internet due in 3 days | About 550 EGP | Sent at 10:00, 3 days before a tracked bill's usual date (added by the user, or a detected one they accepted). | both |
+| `bill_due_1d` | WE Internet due tomorrow | About 550 EGP | Sent at 10:00, 1 day before a tracked bill's usual date. | both |
 | `bill_missed` | Did you pay Electricity? | No payment seen 3 days after the usual date | Sent 3 days after a bill's usual date with no matching payment. | detailed |
 | `subscription_unused` | Still using Netflix? | 240 EGP/month, no related activity | Sent once a month for a subscription tagged Review. | detailed |
 | `goal_progress` | Halfway to your goal | 10,000 of 20,000 EGP saved | Sent at 25%, 50%, 75% and 100% of a savings goal. | both |
