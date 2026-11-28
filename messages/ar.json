@@ -315,13 +315,8 @@
       }
     },
     "billForm": {
-      "amount": {
-        "label": "المبلغ المعتاد"
-      },
-      "category": {
-        "label": "الفئة",
-        "sheetTitle": "اختر فئة"
-      },
+      "amount": { "label": "المبلغ المعتاد" },
+      "category": { "label": "الفئة", "sheetTitle": "اختر فئة" },
       "create": "إضافة الفاتورة",
       "createTitle": "إضافة فاتورة",
       "day": {

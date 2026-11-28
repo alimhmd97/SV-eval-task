@@ -40,7 +40,10 @@ export function OnboardingScreen() {
 
   if (me.isPending || goals.isPending)
     return (
-      <div aria-busy className="flex flex-1 flex-col gap-4 p-6 pt-16">
+      <div
+        aria-busy
+        className="flex flex-1 flex-col gap-4 p-6 pt-16 lg:mx-auto lg:w-full lg:max-w-lg lg:px-0 lg:pt-[12vh]"
+      >
         <Skeleton className="h-8 w-3/4" />
         <Skeleton className="h-28 w-full rounded-3xl" />
         <Skeleton className="h-28 w-full rounded-3xl" />
@@ -139,8 +142,8 @@ function OnboardingFlow({
         go(step + 1)
       }}
     >
-      <header className="flex items-center gap-3 px-5 pt-[calc(16px+env(safe-area-inset-top))]">
-        <AppLogo className="size-9" />
+      <header className="flex items-center gap-3 px-5 pt-[calc(16px+env(safe-area-inset-top))] lg:mx-auto lg:w-full lg:max-w-lg lg:px-0 lg:pt-[12vh]">
+        <AppLogo className="size-9 lg:hidden" />
         <div
           aria-label={t('step', { current: step + 1, total: STEPS })}
           className="flex flex-1 gap-1.5"
@@ -170,11 +173,11 @@ function OnboardingFlow({
         )}
       </header>
 
-      <div className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
+      <div className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto lg:flex-initial">
         <AnimatePresence custom={dir} initial={false} mode="popLayout">
           <motion.div
             animate={{ opacity: 1, x: 0 }}
-            className="flex min-h-full touch-pan-y flex-col gap-6 px-5 pt-8 pb-6"
+            className="flex min-h-full touch-pan-y flex-col gap-6 px-5 pt-8 pb-6 lg:mx-auto lg:max-w-lg lg:px-0 lg:pt-10 lg:pb-8"
             drag="x"
             dragConstraints={{ left: 0, right: 0 }}
             dragElastic={0.25}
@@ -194,7 +197,7 @@ function OnboardingFlow({
             <p className="text-sm text-muted-foreground">
               {t('step', { current: step + 1, total: STEPS })}
             </p>
-            <h1 className="-mt-4 text-[26px] leading-tight font-semibold">
+            <h1 className="-mt-4 text-[26px] leading-tight font-semibold lg:text-3xl">
               {titles[step]}
             </h1>
 
@@ -277,7 +280,7 @@ function OnboardingFlow({
         </AnimatePresence>
       </div>
 
-      <div className="sticky bottom-0 flex gap-2 border-t bg-background/95 px-5 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] backdrop-blur">
+      <div className="sticky bottom-0 flex gap-2 border-t bg-background/95 px-5 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] backdrop-blur lg:static lg:mx-auto lg:w-full lg:max-w-lg lg:border-0 lg:bg-transparent lg:px-0 lg:pt-0 lg:pb-10 lg:backdrop-blur-none">
         {step > 0 && (
           <Button
             className="h-12"

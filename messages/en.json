@@ -315,19 +315,11 @@
       }
     },
     "billForm": {
-      "amount": {
-        "label": "Usual amount"
-      },
-      "category": {
-        "label": "Category",
-        "sheetTitle": "Choose a category"
-      },
+      "amount": { "label": "Usual amount" },
+      "category": { "label": "Category", "sheetTitle": "Choose a category" },
       "create": "Add bill",
       "createTitle": "Add a bill",
-      "day": {
-        "hint": "Day of the month it's due (1–31)",
-        "label": "Due day"
-      },
+      "day": { "hint": "Day of the month it's due (1–31)", "label": "Due day" },
       "delete": "Delete bill",
       "deleteConfirm": {
         "confirm": "Delete",
@@ -335,10 +327,7 @@
         "title": "Delete this bill?"
       },
       "editTitle": "Edit bill",
-      "name": {
-        "label": "Name",
-        "placeholder": "e.g. Rent, School fees"
-      },
+      "name": { "label": "Name", "placeholder": "e.g. Rent, School fees" },
       "save": "Save changes",
       "validation": {
         "amountRequired": "Enter an amount above 0",
