@@ -35,15 +35,20 @@ Use OpenRouter free models during development. Never use top-tier models for rou
 
 **Rough cost target:** about $0.10 per user per month (150 SMS + 20 chat questions). Log token usage per call in dev so this can be checked.
 
-## Flow
+## Where AI runs (POC is front-end only)
+
+Phases 1–2 have **no backend**: SMS go through `fetcher` → `lib/mock-api` → `lib/sms/regex-parser.ts` + `rule-tagger.ts` in the browser.
+
+AI needs a secret key (`OPENROUTER_API_KEY` for `sub`), and a secret can never ship to the browser. So Phase 3 adds **exactly one thin server piece**: an AI proxy (a Next.js Route Handler, e.g. `app/api/ai/[task]/route.ts`) that holds the key, calls OpenRouter, validates with Zod and returns JSON. It stores nothing — data stays in the browser. Confirm this with the user before Phase 3; if they want zero server code, AI stays sample-only.
 
 ```
-client → POST /api/sms/parse → lib/ai/router.ts picks key (byok | sub | none)
-       → none: lib/sms/regex-parser.ts
-       → key:  lib/ai/openrouter.ts (server only) → Zod validate → save
+client → fetcher → lib/mock-api (SMS.PARSE) → user's plan?
+       → free:        lib/sms/regex-parser.ts + rule-tagger.ts (browser)
+       → byok | sub:  AI proxy (server, holds key) → OpenRouter → Zod validate
+                      → invalid twice → regex fallback → save to localStorage
 ```
 
-`lib/ai/` files must start with `import 'server-only'`.
+Server-side AI files (`lib/ai/openrouter.ts`, anything that touches the key) must start with `import 'server-only'`.
 
 ## Tagger contract
 
@@ -87,11 +92,14 @@ Rules:
 
 ## Usage cap and meter
 
-- Server checks `aiCallsThisMonth < AI_SUB_CHAT_CAP` before chat calls on `sub`; returns 429 with a friendly message when over.
+- The AI proxy checks `aiCallsThisMonth < AI_SUB_CHAT_CAP` before chat calls on `sub`; returns 429 with a friendly message when over.
 - Reset on the 1st of the month.
 - Show the meter in Settings and in the chat header.
 
 ## Key security
+
+POC note: with no database, a BYOK key would live in the browser. In Phase 5 decide with the user: keep it in memory only for the session (simplest), or encrypt it with a passphrase before `localStorage`. Our own `sub` key only ever lives on the AI proxy.
+
 
 - Encrypt user keys with AES-256-GCM before saving; store only ciphertext + iv + tag.
 - After saving, show only `sk-or-…last4`. Offer "Remove key".

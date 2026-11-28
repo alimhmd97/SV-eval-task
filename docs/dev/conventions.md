@@ -44,10 +44,13 @@ Object keys and JSX props are sorted alphabetically (perfectionist), as in the d
 
 ## i18n (next-intl)
 
-- Two locales: `en`, `ar`. Default `ar` if the browser prefers Arabic, else `en`
+- Two locales: `en`, `ar`, **no URL prefix**. Locale = `NEXT_LOCALE` cookie, else `ar` if the browser prefers Arabic, else `en` (`lib/i18n/config.ts`)
+- `<html lang dir>` is set before first paint by `LOCALE_BOOT_SCRIPT` (root layout stays static under Cache Components) and kept in sync by `LocaleProviders`
+- Switching language: set the cookie + `<html lang dir>`, `PATCH /me`, `router.refresh()` (see Settings)
 - Messages in `messages/en.json` and `messages/ar.json`, namespaced by feature: `home.*`, `activity.*`, `goals.form.validation.*`, `notifications.catalog.<type>.title|body|when`
 - No user-facing hard-coded strings, including toasts and Zod messages
-- `<html lang dir>` from the locale; logical Tailwind classes only (`ms-`, `pe-`, `start-`)
+- Logical Tailwind classes only (`ms-`, `pe-`, `start-`); directional icons `rtl:rotate-180`
+- Stored text that must follow the language is saved as a **key + params** (tag reasons, seeded notifications) and translated on read
 
 ## Money and dates
 
@@ -55,12 +58,19 @@ Object keys and JSX props are sorted alphabetically (perfectionist), as in the d
 - `formatEGP(piastres, locale)` → `450 EGP` / `450 ج.م`, Western digits, `tabular-nums`
 - Dates stored UTC; display in `Africa/Cairo`; relative labels ("Today", "Yesterday") from `utils/dates.ts`
 
+## Data (POC)
+
+- No backend: data goes through `fetcher` → `lib/mock-api` → `localStorage`; demo data from `data/seed.json`
+- Never touch `localStorage` from components; use `query/` hooks
+
 ## Testing
 
-- `bun test` for `lib/finance/*`, `lib/sms/*`, `lib/notifications/*` — pure functions only
+- `bun test` for `lib/finance/*`, `lib/sms/*`, `lib/notifications/*`, `lib/mock-api/*` — pure functions only
+- `lib/mock-api/seed.test.ts` keeps `data/seed.json` honest (~60 SMS, 5 ignored, latest Talabat = Cut)
 - Every SMS sample in `lib/sms/samples.ts` has an expected parse result in a test
 
 ## Git
 
 - Conventional commits: `feat(activity): swipe to delete transaction`
 - One phase = one branch (`phase-1-shell`, `phase-2-logic`…)
+- Agents never commit, push or branch unless the user asks in that message

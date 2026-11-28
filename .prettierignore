@@ -2,6 +2,5 @@
 node_modules
 lib/generated
 prisma/migrations
-flous-ai-docs
 bun.lock
 *.md

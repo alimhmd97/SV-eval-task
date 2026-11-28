@@ -173,7 +173,9 @@ export const StickySubmitBar = ({ label }: { label: string }) => {
 }
 ```
 
-`SubmitButton` = the dashboard one: subscribes to `isSubmitting / isTouched / isSubmitted`, disables until touched, shows a spinner while submitting, calls `form.handleSubmit()` then scrolls to the first invalid field.
+`SubmitButton` = the dashboard one: subscribes to `isSubmitting / isTouched / canSubmit`, disables until touched (`requireTouched`, default true), shows a spinner while submitting, calls `form.handleSubmit()` then scrolls to the first `[data-invalid]` field. It is `type="button"`; Enter in a field submits through the `<form onSubmit>`.
+
+**Money fields** are strings with thousands separators after blur (`1,250`). Always convert with `egpToPiastres()` from `utils/formatters` (strips commas) — never `Number(value)`.
 
 ## 4. Form options — schema + defaults
 
@@ -190,7 +192,7 @@ export const goalFormSchema = (t: (key: string) => string) =>
     targetDate: z.string().min(1, { message: t('dateRequired') }),
     targetEgp: z
       .string()
-      .refine((v) => Number(v) > 0, { message: t('amountRequired') })
+      .refine((v) => egpToPiastres(v) > 0, { message: t('amountRequired') })
   })
 
 export type GoalFormValues = z.infer<ReturnType<typeof goalFormSchema>>
@@ -297,7 +299,7 @@ export function GoalFormSheet({ goal, onOpenChange, open }: Props) {
       const body = {
         name: value.name,
         targetDate: value.targetDate,
-        targetPiastres: Math.round(Number(value.targetEgp) * 100)
+        targetPiastres: egpToPiastres(value.targetEgp)
       }
       const ok = await apiFormValidation(
         () =>
@@ -343,7 +345,9 @@ import type { AxiosError } from 'axios'
 
 export const apiFormValidation = async (
   mutationFn: () => Promise<unknown>,
-  formApi: AnyFormApi
+  formApi: AnyFormApi,
+  /** API field → form field, e.g. { targetPiastres: 'targetEgp' } */
+  fieldMap: Record<string, string> = {}
 ) => {
   formApi.setErrorMap({ onSubmit: undefined })
   try {
@@ -353,7 +357,7 @@ export const apiFormValidation = async (
     const errors = (error as AxiosError<API>)?.response?.data?.errors
     if (errors) {
       const fields = Object.fromEntries(
-        Object.entries(errors).map(([k, v]) => [k, v.join(', ')])
+        Object.entries(errors).map(([k, v]) => [fieldMap[k] ?? k, v.join(', ')])
       )
       formApi.setErrorMap({ onSubmit: { fields } })
     }

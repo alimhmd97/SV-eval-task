@@ -76,7 +76,6 @@ const eslintConfig = defineConfig([
     'build/**',
     'next-env.d.ts',
     'lib/generated/**',
-    'flous-ai-docs/**'
   ])
 ])
 

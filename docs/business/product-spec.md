@@ -5,7 +5,7 @@
 Flous AI reads the payment SMS a user already gets from banks and wallets (CIB, NBE, Banque Misr, InstaPay, Vodafone Cash, Fawry, cards) and turns each one into a tracked, tagged transaction. It then warns, coaches and advises, with no typing.
 
 - **Target user:** individuals in Egypt, SMS in Arabic and English.
-- **POC input:** the user pastes SMS text, imports a list, or taps "Simulate incoming SMS".
+- **POC input:** the user pastes SMS text, imports a list or a JSON file, or taps "Simulate incoming SMS". The POC is **front-end only**: no backend, no database; data is kept in the browser.
 - **Differentiators vs Cleo, Pockito, Masareef, Masareefy:** per-row smart tags with "cut this" reasons, a monthly "doing well or not" bar, Simple and Detailed modes, and low AI cost.
 
 ## Core features
@@ -66,19 +66,23 @@ Tabs: **Home · Activity · Insights · Goals · More**. Activity is hidden in S
 1. **Onboarding** — 3 swipeable steps: mode, monthly budget, savings goal.
 2. **Home** — pace bar, savings bar, tip of the day, upcoming bills, latest alerts.
 3. **Activity** — transaction cards with tags; tap → detail bottom sheet; "+" FAB opens Add SMS sheet.
-4. **Add SMS sheet** — paste box, "Simulate incoming SMS" (random realistic message), import list.
+4. **Add SMS sheet** — paste box, "Simulate incoming SMS" (random realistic message), import list, import JSON file (`[{ sender, body, receivedAt? }]`).
 5. **Insights** — category donut, top merchants, month vs month, daily trend.
 6. **Goals** — savings goal, category limits, bills list.
 7. **Advisor chat** — opened from Home or More (full-screen, chat UI).
-8. **More / Settings** — mode toggle, plan picker, API key, AI usage meter, language, **Notification Simulator**.
+8. **More / Settings** — mode toggle, plan picker, API key, AI usage meter, language, **Notification Simulator**, **Reset demo data** (POC).
 
 ## Seed data
+
+Lives in `data/seed.json` and is imported on first load (no database). Dates are relative to today (`daysAgo`, `dayOfMonth`) so the demo never goes stale; SMS reference templates in `lib/sms/templates.ts` and are run through the same parser + tagger as new SMS.
 
 About 60 fake SMS over the last 2 months: CIB, NBE, Banque Misr, InstaPay, Vodafone Cash, Fawry, Talabat, Uber, Carrefour, electricity, internet, Netflix, salary credit, plus a few OTP/ad SMS that must be ignored. Mix Arabic and English.
 
 ## Data model
 
-| Table | Fields |
+These are the records the in-browser mock API stores in `localStorage` (types in `lib/mock-api/types.ts`). A real backend later should keep the same fields. POC extras: `User.onboarded`, `Transaction.reasonKey/reasonParams` (rule-tagger reasons re-translate when the language changes), `Bill.category`, `Notification.params` (catalog text follows the language).
+
+| Record | Fields |
 | --- | --- |
 | User | id, name, locale, mode (`simple`/`detailed`), plan (`free`/`byok`/`sub`), encryptedApiKey?, aiCallsThisMonth, monthlyBudgetPiastres |
 | SmsRaw | id, userId, sender, body, receivedAt, parsed |

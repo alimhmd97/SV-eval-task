@@ -19,10 +19,9 @@ The admin dashboard uses `useDataTable` + `DataTable` + columns files. On mobile
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { useEffect, useRef } from 'react'
 
-export function useInfiniteList<T>(
-  options: Parameters<typeof useInfiniteQuery>[0]
-) {
-  const query = useInfiniteQuery(options)
+// Pass the result of an infiniteQueryOptions factory from query/
+export function useInfiniteList<T>(options: { queryKey: QueryKey }) {
+  const query = useInfiniteQuery(options as ListOptions<T>)
   const sentinelRef = useRef<HTMLDivElement>(null)
 
   const items = (query.data?.pages ?? []).flatMap(
