@@ -170,3 +170,25 @@ export function buildSeedState(locale: Locale, now = new Date()): DemoState {
   syncDetectedBills(state)
   return state
 }
+
+/**
+ * "Start from scratch": no SMS, transactions, bills, goals or alerts. Category
+ * limits keep the seed's defaults (editable) so Detailed mode has budget rows.
+ */
+export function buildEmptyState(locale: Locale, now = new Date()): DemoState {
+  const base = buildSeedState(locale, now)
+  return {
+    ...base,
+    bills: [],
+    goals: [],
+    notifications: [],
+    sms: [],
+    transactions: [],
+    user: {
+      ...base.user,
+      aiCallsThisMonth: 0,
+      mode: 'simple',
+      monthlyBudgetPiastres: 0
+    }
+  }
+}

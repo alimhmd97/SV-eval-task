@@ -14,10 +14,10 @@
 
 ### Chat
 - [ ] An empty chat shows the intro and 4 suggestion chips; tapping a chip sends it.
-- [ ] Shows "Thinking…" first, then the answer streams in word by word.
+- [x] Shows "Thinking…" first, then the answer streams in word by word.
 - [ ] Stop cuts the answer off and keeps the part already shown.
-- [ ] Answers use your real numbers (spending, budget left, top category, goal).
-- [ ] Arabic questions get Arabic answers.
+- [x] Answers use your real numbers (spending, budget left, top category, goal).
+- [x] Arabic questions get Arabic answers. (n/a — Arabic hidden for now)
 - [ ] With AI off, each answer shows the "From your numbers" label and the fallback note.
 - [ ] History stays after a reload.
 - [ ] Clear chat asks for confirmation, then empties the chat.

@@ -7,6 +7,11 @@ Approved changes to business rules, code patterns and agent rules — newest fir
 - **Source:** user prompt "fake payment too add this to docs".
 - **Changed:** `docs/business/ai-and-plans.md` ("Fake payment"), `docs/business/build-plan.md` (Phase 5)
 
+## 2026-11-28 — Start with demo data or from scratch
+- **Decision:** onboarding's first step asks "How do you want to start?": **Explore with demo data** (data/seed.json) or **Start from scratch** (empty account: no SMS, transactions, bills, goals or alerts; category limit rows keep their defaults). Settings → "Reset data" restarts onboarding, so the same choice is offered there. Resets keep the plan and API key.
+- **Source:** user prompt "i wanna add action for use seed data or start from scratch".
+- **Changed:** `AGENTS.md` (Commands), `docs/dev/data-layer.md`, `docs/business/build-plan.md`, `docs/business/product-spec.md`; code in `lib/mock-api/seed.ts` (`buildEmptyState`), `store.ts`, `router.ts` (`/demo/reset` body), `query/demo`, onboarding `start-choice.tsx`, Settings.
+
 ## 2026-11-28 — English only for now (Arabic hidden, not removed)
 - **Decision:** the app runs in English only for now. `ARABIC_ENABLED = false` in `lib/i18n/config.ts` forces `en` (cookie and browser language are ignored) and hides the language switch in Settings. `messages/ar.json` and RTL support stay, and new strings are still added in both languages, so flipping the flag brings Arabic back.
 - **Source:** user prompt "hide arabic option keep it english only for now".

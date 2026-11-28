@@ -167,8 +167,12 @@ function taggerContext(state: DemoState, now: Date) {
 const ROUTES: Route[] = [
   // ── demo ────────────────────────────────────────
   {
-    handler: ({ state }) => {
-      resetState(state.user.locale)
+    handler: ({ body, state }) => {
+      const data = z
+        .object({ data: z.enum(['demo', 'empty']).default('demo') })
+        .catch({ data: 'demo' })
+        .parse(body ?? {}).data
+      resetState(state.user.locale, data)
       return ok(undefined)
     },
     method: 'POST',

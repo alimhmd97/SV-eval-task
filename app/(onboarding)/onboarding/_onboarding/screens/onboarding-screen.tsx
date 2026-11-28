@@ -7,6 +7,7 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useLocale, useTranslations } from 'next-intl'
 
+import { resetDemoMutationOptions } from '@/query/demo'
 import {
   createGoalMutationOptions,
   getGoalsQuery,
@@ -24,13 +25,14 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 
 import { ModeChoice } from '../components/mode-choice'
+import { StartChoice } from '../components/start-choice'
 import {
   onboardingFormOptions,
   onboardingFormSchema,
   STEP_FIELDS
 } from '../form-options/onboarding-form-options'
 
-const STEPS = 3
+const STEPS = 4
 const SWIPE = 60
 
 export function OnboardingScreen() {
@@ -76,6 +78,10 @@ function OnboardingFlow({
     ...updateGoalMutationOptions,
     meta: { ...updateGoalMutationOptions.meta, toastOnSuccess: false }
   })
+  const reset = useMutation({
+    ...resetDemoMutationOptions,
+    meta: { ...resetDemoMutationOptions.meta, toastOnSuccess: false }
+  })
 
   const schema = onboardingFormSchema((key) =>
     key === 'budgetRequired' ? tv('budgetRequired') : tgv(key)
@@ -84,13 +90,16 @@ function OnboardingFlow({
   const form = useAppForm({
     ...onboardingFormOptions(me, goal),
     onSubmit: async ({ value }) => {
+      const fresh = value.start === 'empty'
+      // Swap the demo data for an empty account first (plan + API key are kept)
+      if (fresh) await reset.mutateAsync({ data: 'empty' })
       if (value.goalName && value.goalTargetEgp) {
         const body = {
           name: value.goalName,
           targetDate: new Date(`${value.goalDate}T12:00:00Z`).toISOString(),
           targetPiastres: egpToPiastres(value.goalTargetEgp)
         }
-        await (goal
+        await (goal && !fresh
           ? updateGoal.mutateAsync({ ...body, id: goal.id })
           : createGoal.mutateAsync(body))
       }
@@ -121,7 +130,12 @@ function OnboardingFlow({
   }
 
   const offset = (d: number) => (reduceMotion ? 0 : (rtl ? -1 : 1) * d * 80)
-  const titles = [t('mode.title'), t('budget.title'), t('goal.title')]
+  const titles = [
+    t('start.title'),
+    t('mode.title'),
+    t('budget.title'),
+    t('goal.title')
+  ]
 
   return (
     <form
@@ -147,7 +161,7 @@ function OnboardingFlow({
             />
           ))}
         </div>
-        {step === 2 && (
+        {step === 3 && (
           <button
             className="min-h-11 px-2 text-sm font-medium text-muted-foreground"
             onClick={() => {
@@ -191,6 +205,41 @@ function OnboardingFlow({
             </h1>
 
             {step === 0 && (
+              <form.Field name="start">
+                {(field) => (
+                  <StartChoice
+                    onChange={(start) => {
+                      field.handleChange(start)
+                      // Empty start: no demo budget / goal prefilled
+                      const defaults = onboardingFormOptions(
+                        me,
+                        goal
+                      ).defaultValues
+                      const keep = start === 'demo'
+                      form.setFieldValue(
+                        'budgetEgp',
+                        keep ? defaults.budgetEgp : ''
+                      )
+                      form.setFieldValue(
+                        'goalName',
+                        keep ? defaults.goalName : ''
+                      )
+                      form.setFieldValue(
+                        'goalTargetEgp',
+                        keep ? defaults.goalTargetEgp : ''
+                      )
+                      form.setFieldValue(
+                        'goalDate',
+                        keep ? defaults.goalDate : ''
+                      )
+                    }}
+                    value={field.state.value}
+                  />
+                )}
+              </form.Field>
+            )}
+
+            {step === 1 && (
               <form.Field name="mode">
                 {(field) => (
                   <ModeChoice
@@ -201,7 +250,7 @@ function OnboardingFlow({
               </form.Field>
             )}
 
-            {step === 1 && (
+            {step === 2 && (
               <form.AppField name="budgetEgp">
                 {(field) => (
                   <field.MoneyInput
@@ -214,7 +263,7 @@ function OnboardingFlow({
               </form.AppField>
             )}
 
-            {step === 2 && (
+            {step === 3 && (
               <div className="flex flex-col gap-5">
                 <form.AppField name="goalName">
                   {(field) => (

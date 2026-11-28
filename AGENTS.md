@@ -45,7 +45,7 @@ bun run format       # Prettier
 bun run build        # production build (catches Cache Components errors)
 ```
 
-There is no database to migrate or seed. To reset demo data: More → Settings → "Reset demo data" (or clear the site's `localStorage`).
+There is no database to migrate or seed. To reset: More → Settings → "Reset data" (onboarding then asks: demo data or start from scratch), or clear the site's `localStorage`.
 
 ## Tech stack (fixed — do not swap libraries)
 

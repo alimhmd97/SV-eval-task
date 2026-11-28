@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
 import { homeSummary } from './handlers/read-models'
-import { buildSeedState } from './seed'
+import { buildEmptyState, buildSeedState } from './seed'
 
 describe('buildSeedState (data/seed.json)', () => {
   const state = buildSeedState('en', new Date('2026-11-28T12:00:00Z'))
@@ -25,6 +25,17 @@ describe('buildSeedState (data/seed.json)', () => {
     const summary = homeSummary(state, new Date('2026-11-28T12:00:00Z'))
     expect(summary.month.spentPiastres).toBeGreaterThan(0)
     expect(summary.goal?.percent).toBe(40)
+  })
+
+  test('empty start has no data but keeps budget rows', () => {
+    const empty = buildEmptyState('en', new Date('2026-11-28T12:00:00Z'))
+    expect(empty.transactions).toHaveLength(0)
+    expect(empty.sms).toHaveLength(0)
+    expect(empty.bills).toHaveLength(0)
+    expect(empty.goals).toHaveLength(0)
+    expect(empty.notifications).toHaveLength(0)
+    expect(empty.budgets.length).toBeGreaterThan(0)
+    expect(empty.user.onboarded).toBe(false)
   })
 
   test('Arabic seed translates reasons', () => {

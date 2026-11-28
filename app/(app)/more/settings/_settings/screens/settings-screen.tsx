@@ -94,9 +94,12 @@ export function SettingsScreen() {
         confirmLabel={t('reset.confirm')}
         description={t('reset.description')}
         onConfirm={() =>
-          reset.mutate(undefined, {
-            onSuccess: () => router.replace('/onboarding')
-          })
+          reset.mutate(
+            { data: 'demo' },
+            {
+              onSuccess: () => router.replace('/onboarding')
+            }
+          )
         }
         onOpenChange={setConfirmReset}
         open={confirmReset}

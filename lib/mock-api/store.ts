@@ -1,6 +1,6 @@
 import type { Locale } from '@/types/enums'
 
-import { buildSeedState, STATE_VERSION } from './seed'
+import { buildEmptyState, buildSeedState, STATE_VERSION } from './seed'
 
 import type { DemoState } from './types'
 
@@ -32,9 +32,25 @@ export function saveState(state: DemoState) {
   }
 }
 
-/** Back to the seed (Settings → Reset demo data). */
-export function resetState(locale: Locale) {
-  saveState(buildSeedState(locale))
+export type StartData = 'demo' | 'empty'
+
+/**
+ * Settings → Reset data, or the onboarding "How do you want to start?" step:
+ * demo data from data/seed.json, or an empty account. The plan and the API
+ * key (session only) are kept so AI stays on.
+ */
+export function resetState(locale: Locale, data: StartData = 'demo') {
+  const previous = memory?.user
+  const next =
+    data === 'empty' ? buildEmptyState(locale) : buildSeedState(locale)
+  if (previous)
+    Object.assign(next.user, {
+      apiKeyLast4: previous.apiKeyLast4,
+      hasApiKey: previous.hasApiKey,
+      plan: previous.plan,
+      subscription: previous.subscription
+    })
+  saveState(next)
 }
 
 /** Read the onboarding flag without going through the API (route guards). */

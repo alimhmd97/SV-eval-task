@@ -12,7 +12,7 @@ Build one phase per session. At the end of each phase: `bun run validate`, then 
 - All screens from `product-spec.md` with demo data; Simple/Detailed toggle works.
 - Regex SMS parser + rule-based tagger (`lib/sms/`), no AI.
 - Add SMS bottom sheet: paste, import list, **import JSON file**, "Simulate incoming SMS".
-- Settings → "Reset demo data".
+- Settings → "Reset data"; onboarding starts with "Explore with demo data" or "Start from scratch".
 
 ## Phase 2 — Money logic and notifications simulator
 

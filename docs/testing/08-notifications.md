@@ -7,7 +7,7 @@
 ## Test checklist
 
 ### Banner
-- [ ] It slides down from the top, then hides after about 5 s.
+- [x] It slides down from the top, then hides after about 5 s.
 - [ ] Swiping it up dismisses it.
 - [ ] Tapping it opens the right screen (its deep link).
 - [ ] Several notifications in a row queue up and show one at a time.

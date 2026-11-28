@@ -70,7 +70,7 @@ Tabs: **Home · Activity · Insights · Goals · More**. Activity is hidden in S
 5. **Insights** — category donut, top merchants, month vs month, daily trend.
 6. **Goals** — savings goal, category limits, bills list.
 7. **Advisor chat** — opened from Home or More (full-screen, chat UI).
-8. **More / Settings** — mode toggle, plan picker, API key, AI usage meter, language, **Notification Simulator**, **Reset demo data** (POC).
+8. **More / Settings** — mode toggle, plan picker, API key, AI usage meter, language, **Notification Simulator**, **Reset data** (POC; onboarding then offers demo data or a fresh start).
 
 ## Seed data
 

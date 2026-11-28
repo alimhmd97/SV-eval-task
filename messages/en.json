@@ -27,7 +27,7 @@
     "budgetSaved": "Budget saved",
     "saved": "Saved",
     "settingsSaved": "Settings updated",
-    "demoReset": "Demo data restored",
+    "demoReset": "Data reset",
     "allRead": "All marked as read",
     "apiKeyRemoved": "API key removed",
     "apiKeySaved": "API key saved — AI is on",
@@ -550,16 +550,27 @@
   "settings": {
     "title": "Settings",
     "reset": {
-      "button": "Reset demo data",
+      "button": "Reset data",
       "confirm": "Reset",
-      "description": "Everything you added is removed and the sample SMS come back.",
-      "title": "Reset demo data?"
+      "description": "Everything you added is removed and onboarding starts again, where you pick demo data or start from scratch. Your plan and API key stay.",
+      "title": "Reset your data?"
     },
     "theme": "Light and dark follow your device",
     "ai": "AI and plan"
   },
   "onboarding": {
     "back": "Back",
+    "start": {
+      "demo": {
+        "desc": "Two months of sample SMS, bills and a savings goal. Best to look around.",
+        "title": "Explore with demo data"
+      },
+      "empty": {
+        "desc": "No sample data. Add your own SMS from the first day.",
+        "title": "Start from scratch"
+      },
+      "title": "How do you want to start?"
+    },
     "budget": {
       "hint": "Everything you plan to spend in a month, bills included.",
       "label": "Monthly budget",
