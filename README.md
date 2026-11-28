@@ -11,4 +11,4 @@ bun test           # parser, tagger, finance and seed tests
 
 Reset the demo: More → Settings → Reset demo data.
 
-Docs: start with [AGENTS.md](AGENTS.md), then `docs/business/` (product) and `docs/dev/` (code patterns). Approved changes are logged in [docs/decisions.md](docs/decisions.md).
+Docs: start with [AGENTS.md](AGENTS.md), then `docs/business/` (product) and `docs/dev/` (code patterns).

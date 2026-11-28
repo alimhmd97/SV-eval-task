@@ -28,7 +28,7 @@ Read the docs that match your task. Do not guess patterns.
 | Building a form | `docs/dev/forms.md` |
 | Fetching or saving data, demo data | `docs/dev/data-layer.md` |
 | Naming, imports, formatting, i18n | `docs/dev/conventions.md` |
-| Ending a task (learn from the session) | `.claude/skills/self-improve/SKILL.md` + `docs/decisions.md` |
+| Ending a task (learn from the session) | `.claude/skills/self-improve/SKILL.md` |
 
 ## Commands
 
@@ -72,7 +72,7 @@ There is no database to migrate or seed. To reset: More → Settings → "Reset 
 9. **Bilingual from day one.** No hard-coded user-facing strings; use `next-intl` keys in `messages/en.json` and `messages/ar.json`. Use logical CSS (`ms-`, `pe-`, `start-`), never `ml-` / `left-`.
 10. **Money is EGP**, stored as integer piastres (`amountPiastres`), formatted with `formatEGP()` from `utils/formatters.ts`.
 11. **Do not create extra docs** or install new shadcn components over customized ones unless asked.
-12. **Learn from the session, with approval.** At the end of a task (or when the user corrects a pattern), run the `self-improve` skill: propose doc/pattern updates, apply them **only after the user approves**, and log them in `docs/decisions.md`.
+12. **Learn from the session, with approval.** At the end of a task (or when the user corrects a pattern), run the `self-improve` skill: propose doc/pattern updates, and apply them **only after the user approves**.
 
 ## Definition of done (every task)
 

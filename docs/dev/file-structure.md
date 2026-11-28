@@ -9,8 +9,7 @@ flous/
 ├── AGENTS.md / CLAUDE.md
 ├── docs/
 │   ├── business/                  # product: spec, build plan, AI, notifications
-│   ├── dev/                       # code patterns
-│   └── decisions.md               # approved changes log (self-improve skill)
+│   └── dev/                       # code patterns
 ├── .claude/skills/self-improve/   # learn from sessions → propose doc updates
 ├── data/
 │   └── seed.json                  # demo data, imported on first load

@@ -58,19 +58,6 @@ Group as **Business**, **Code patterns**, **Agent rules**. Keep each change to t
 - If an approved item means **code** must change to match the docs, don't change code silently: list it as a follow-up and ask.
 - Don't commit (the user reviews the working tree).
 
-## 5. Log the decision
-
-Append one entry per approved item to `docs/decisions.md` (newest first):
-
-```md
-## 2026-11-28 — Front-end only POC
-- **Decision:** no backend or database; data from data/seed.json via lib/mock-api.
-- **Source:** user prompt "why prisma and backend i need only front…"
-- **Changed:** AGENTS.md, docs/dev/data-layer.md, docs/dev/file-structure.md
-```
-
-Use the real date. Rejected proposals are not logged (but don't propose them again in the same session).
-
-## 6. Report
+## 5. Report
 
 One short message: what was applied (files), what was skipped, any follow-ups that need code changes. If code was touched, run `bun run validate` and say the result.
