@@ -43,6 +43,11 @@ const fail = (code: AiErrorCode, status: number) =>
   ({ code, ok: false, status }) as const
 
 /** Models sometimes wrap JSON in ```json fences or add text around it. */
+/** Dev-only failure reason (never the key). Production stays silent. */
+const devWarn = (message: string) => {
+  if (process.env.NODE_ENV !== 'production') console.warn(`[ai] ${message}`)
+}
+
 function extractJson(text: string): unknown {
   const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/)
   const raw = fenced ? fenced[1] : text
@@ -80,8 +85,10 @@ async function runJson<T>(
       logUsage(task, model, usage)
       const data = validate(extractJson(content))
       if (data !== null) return { data, ok: true }
+      devWarn(`${task} attempt ${attempt + 1}: invalid output → ${content.slice(0, 400)}`)
     } catch (error) {
       const status = error instanceof OpenRouterError ? error.status : 0
+      devWarn(`${task} attempt ${attempt + 1}: ${status || 'network'} ${(error as Error).message}`)
       // Bad key / no credit won't fix itself on retry
       if (status === 401 || status === 402 || status === 403)
         return fail('upstream', status)

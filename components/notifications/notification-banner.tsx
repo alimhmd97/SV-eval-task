@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
+import { createPortal } from 'react-dom'
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
@@ -15,6 +16,8 @@ import { useNotificationText } from './use-notification-text'
 import { useOpenNotification } from './use-open-notification'
 
 const SHOW_MS = 5000
+
+const noopSubscribe = () => () => {}
 
 function BannerBody({ n }: { n: NotificationItem }) {
   const t = useTranslations('notifications.banner')
@@ -48,6 +51,12 @@ export function NotificationBanner() {
   const dismiss = useBannerStore((s) => s.dismiss)
   const open = useOpenNotification()
   const reduceMotion = useReducedMotion()
+  // Portal to <body> so it sits above sheets / side panels (AppFrame is `isolate`)
+  const mounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false
+  )
 
   useEffect(() => {
     if (!current) return
@@ -55,7 +64,9 @@ export function NotificationBanner() {
     return () => clearTimeout(timer)
   }, [current, dismiss])
 
-  return (
+  if (!mounted) return null
+
+  return createPortal(
     <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] flex justify-center px-3 pt-[calc(8px+env(safe-area-inset-top))] lg:justify-end lg:px-6 lg:pt-6">
       <AnimatePresence mode="wait">
         {current && (
@@ -87,6 +98,7 @@ export function NotificationBanner() {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </div>,
+    document.body
   )
 }

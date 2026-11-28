@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { MessageSquarePlus } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
-import { getHomeSummaryQuery, getMeQuery } from '@/query/me'
+import { getHomeSummaryQuery } from '@/query/me'
 
 import { useMode } from '@/hooks/use-mode'
 
@@ -18,7 +18,6 @@ import { Screen } from '@/components/shell/screen'
 import { AdvisorCta } from '../components/advisor-cta'
 import { BudgetsPreview } from '../components/budgets-preview'
 import { HomeSkeleton } from '../components/home-skeleton'
-import { LatestAlerts } from '../components/latest-alerts'
 import { PaceCard } from '../components/pace-card'
 import { SavingsCard } from '../components/savings-card'
 import { SpendingChart } from '../components/spending-chart'
@@ -27,7 +26,6 @@ import { UpcomingBills } from '../components/upcoming-bills'
 
 export function HomeScreen() {
   const t = useTranslations('home')
-  const { data: me } = useQuery(getMeQuery())
   const summary = useQuery(getHomeSummaryQuery())
   const { isDetailed } = useMode()
   const openAddSms = useUiStore((s) => s.setAddSmsOpen)
@@ -48,7 +46,7 @@ export function HomeScreen() {
         </button>
         </>
       }
-      title={me ? t('greeting', { name: me.name }) : t('title')}
+      title={t('title')}
     >
       <PullToRefresh onRefresh={summary.refetch}>
         {summary.isPending ? (
@@ -70,7 +68,6 @@ export function HomeScreen() {
             {isDetailed && <BudgetsPreview budgets={data.budgets} />}
             {isDetailed && <SpendingChart daily={data.daily} />}
             <UpcomingBills bills={data.bills} />
-            <LatestAlerts alerts={data.alerts} />
           </div>
         )}
       </PullToRefresh>

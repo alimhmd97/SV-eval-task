@@ -109,10 +109,6 @@
     "addSms": "Add SMS",
     "advisorCta": "Ask the advisor",
     "advisorHint": "Questions about your money",
-    "alerts": {
-      "empty": "No alerts yet",
-      "title": "Latest alerts"
-    },
     "bills": {
       "empty": "No upcoming bills",
       "title": "Upcoming bills"
@@ -121,9 +117,8 @@
       "title": "Category budgets"
     },
     "chart": {
-      "title": "Last 14 days"
+      "title": "This month"
     },
-    "greeting": "Hi {name}",
     "pace": {
       "careful": "Slow down: {amount} left for {days, plural, one {# day} other {# days}}.",
       "good": "Great, you're on pace to save {amount}.",
@@ -251,7 +246,7 @@
     },
     "file": {
       "button": "Import JSON file",
-      "hint": "An array of { sender, body, receivedAt }",
+      "hint": "A list of messages with sender, body and receivedAt",
       "invalid": "That file isn't a valid SMS list"
     }
   },

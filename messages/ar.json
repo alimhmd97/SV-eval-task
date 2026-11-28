@@ -109,10 +109,6 @@
     "addSms": "إضافة رسالة",
     "advisorCta": "اسأل المستشار",
     "advisorHint": "أسئلة عن فلوسك",
-    "alerts": {
-      "empty": "لا توجد تنبيهات بعد",
-      "title": "آخر التنبيهات"
-    },
     "bills": {
       "empty": "لا توجد فواتير قادمة",
       "title": "الفواتير القادمة"
@@ -121,9 +117,8 @@
       "title": "ميزانيات الفئات"
     },
     "chart": {
-      "title": "آخر 14 يوم"
+      "title": "هذا الشهر"
     },
-    "greeting": "أهلًا {name}",
     "pace": {
       "careful": "هدّي شوية: باقي {amount} لمدة {days, plural, one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}.",
       "good": "ممتاز، أنت ماشي في طريقك لتوفير {amount}.",
@@ -251,7 +246,7 @@
     },
     "file": {
       "button": "استيراد ملف JSON",
-      "hint": "مصفوفة من { sender, body, receivedAt }",
+      "hint": "قائمة رسائل فيها sender و body و receivedAt",
       "invalid": "الملف ليس قائمة رسائل صحيحة"
     }
   },

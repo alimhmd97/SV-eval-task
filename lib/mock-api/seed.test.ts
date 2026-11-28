@@ -25,7 +25,6 @@ describe('buildSeedState (data/seed.json)', () => {
     const summary = homeSummary(state, new Date('2026-11-28T12:00:00Z'))
     expect(summary.month.spentPiastres).toBeGreaterThan(0)
     expect(summary.goal?.percent).toBe(40)
-    expect(summary.alerts).toHaveLength(3)
   })
 
   test('Arabic seed translates reasons', () => {

@@ -1,7 +1,7 @@
 'use client'
 
 import { useQuery } from '@tanstack/react-query'
-import { Check, KeyRound, Sparkles } from 'lucide-react'
+import { Check, Sparkles } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 import { getMeQuery } from '@/query/me'
@@ -10,11 +10,12 @@ import { PLANS } from '@/types/enums'
 
 import { cn } from '@/utils'
 
-import { ListGroup, ListRow } from '@/components/list/list-row'
 import { ProgressBar } from '@/components/money/progress-bar'
 import { Screen } from '@/components/shell/screen'
 
-/** Read-only in Phase 1. Picker, BYOK key and fake payment are Phase 5. */
+import { ApiKeyCard } from '../components/api-key-card'
+
+/** Plan list (read-only) + BYOK key card. Picker and fake payment come later. */
 export function PlansScreen() {
   const t = useTranslations('plans')
   const tm = useTranslations('more')
@@ -75,14 +76,7 @@ export function PlansScreen() {
           </section>
         )}
 
-        <ListGroup>
-          <ListRow
-            disabled
-            hint={tm('apiKey.none')}
-            icon={<KeyRound />}
-            label={tm('apiKey.label')}
-          />
-        </ListGroup>
+        {me && <ApiKeyCard me={me} />}
       </div>
     </Screen>
   )

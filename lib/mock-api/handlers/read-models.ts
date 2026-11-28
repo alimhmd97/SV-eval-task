@@ -14,7 +14,6 @@ import type { Transaction } from '@/query/transactions'
 import {
   cairoParts,
   daysInMonth,
-  startOfCairoDay,
   startOfCairoMonth
 } from '@/utils/dates'
 
@@ -133,7 +132,6 @@ export const listNotifications = (state: DemoState, limit = 20) =>
 export function homeSummary(state: DemoState, now = new Date()): HomeSummary {
   const { user } = state
   const monthStart = startOfCairoMonth(now)
-  const twoWeeksAgo = startOfCairoDay(new Date(now.getTime() - 13 * 86_400_000))
   const monthRows = debitsBetween(state.transactions, monthStart)
   const p = cairoParts(now)
   const totalDays = daysInMonth(p.year, p.month)
@@ -152,17 +150,13 @@ export function homeSummary(state: DemoState, now = new Date()): HomeSummary {
   )
 
   return {
-    alerts: listNotifications(state, 3),
     bills: listBills(state, now)
       .filter((b) => !b.paidThisCycle)
       .slice(0, 3),
     budgets:
       user.mode === 'detailed' ? listBudgets(state, now).slice(0, 4) : [],
-    daily: dailyTotals(
-      debitsBetween(state.transactions, twoWeeksAgo),
-      twoWeeksAgo,
-      14
-    ),
+    // Whole calendar month (future days stay empty) — matches the pace card
+    daily: dailyTotals(monthRows, monthStart, totalDays),
     goal: goals[0] ? toGoal(goals[0], now) : null,
     month: {
       budgetPiastres: user.monthlyBudgetPiastres,

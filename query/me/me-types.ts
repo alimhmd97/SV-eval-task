@@ -3,7 +3,6 @@ import type { PaceState } from '@/lib/finance/pace'
 import type { Bill } from '@/query/bills'
 import type { Budget } from '@/query/budgets'
 import type { Goal } from '@/query/goals'
-import type { NotificationItem } from '@/query/notifications'
 
 import type { Locale, Mode, Plan } from '@/types/enums'
 
@@ -46,7 +45,6 @@ export type MonthSummary = {
 }
 
 export type HomeSummary = {
-  alerts: NotificationItem[]
   bills: Bill[]
   budgets: Budget[]
   daily: { date: string; spentPiastres: number }[]
