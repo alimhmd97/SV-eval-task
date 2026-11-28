@@ -61,16 +61,19 @@ export function Screen({
         {subheader && (
           <div
             className={cn(
-              'sticky top-[calc(56px+env(safe-area-inset-top))] z-10 bg-background/85 backdrop-blur-lg',
+              'sticky top-[calc(56px+env(safe-area-inset-top))] z-10 bg-background/85 backdrop-blur-lg lg:top-16',
               scrolled && 'border-b'
             )}
           >
-            {subheader}
+            <div className="mx-auto w-full max-w-3xl lg:px-2">{subheader}</div>
           </div>
         )}
         <motion.main
           animate={{ opacity: 1, x: 0 }}
-          className={cn('pb-6', className)}
+          className={cn(
+            'mx-auto w-full max-w-3xl pb-6 lg:px-2 lg:pb-24',
+            className
+          )}
           initial={initial}
           transition={{
             duration: transition === 'push' ? 0.24 : 0.16,

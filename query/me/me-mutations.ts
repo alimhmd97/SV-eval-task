@@ -16,7 +16,14 @@ export const updateMeMutationOptions = mutationOptions<
   Context
 >({
   meta: {
-    invalidatesQuery: [['me'], ['budgets'], ['insights'], ['transactions']],
+    invalidatesQuery: [
+      ['me'],
+      ['budgets'],
+      ['insights'],
+      ['transactions'],
+      ['advisor'],
+      ['notifications']
+    ],
     successMessageKey: 'toasts.settingsSaved'
   },
   mutationFn: (body) => fetcher(ENDPOINTS.ME.UPDATE, { body, method: 'PATCH' }),
@@ -34,4 +41,41 @@ export const updateMeMutationOptions = mutationOptions<
       })
     return { previous }
   }
+})
+
+/** Free ↔ BYOK (the subscription goes through billing). */
+export const updatePlanMutationOptions = mutationOptions<
+  API<Me>,
+  AxiosError<API>,
+  { plan: 'byok' | 'free' }
+>({
+  meta: {
+    invalidatesQuery: [['me'], ['advisor']],
+    successMessageKey: 'toasts.planChanged'
+  },
+  mutationFn: (body) => fetcher(ENDPOINTS.ME.PLAN, { body, method: 'PATCH' })
+})
+
+export const saveApiKeyMutationOptions = mutationOptions<
+  API<Me>,
+  AxiosError<API>,
+  { apiKey: string }
+>({
+  meta: {
+    invalidatesQuery: [['me'], ['advisor']],
+    successMessageKey: 'toasts.apiKeySaved'
+  },
+  mutationFn: (body) => fetcher(ENDPOINTS.ME.API_KEY, { body, method: 'PUT' })
+})
+
+export const removeApiKeyMutationOptions = mutationOptions<
+  API<Me>,
+  AxiosError<API>,
+  void
+>({
+  meta: {
+    invalidatesQuery: [['me'], ['advisor']],
+    successMessageKey: 'toasts.apiKeyRemoved'
+  },
+  mutationFn: () => fetcher(ENDPOINTS.ME.API_KEY, { method: 'DELETE' })
 })

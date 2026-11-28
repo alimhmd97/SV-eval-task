@@ -5,6 +5,10 @@ import type { Locale, Mode, Plan } from '@/types/enums'
 /** What the in-browser "database" stores (dates as ISO strings). */
 export type UserRecord = {
   aiCallsThisMonth: number
+  /** "2026-11": the AI counter resets when the Cairo month changes. */
+  aiUsageMonth: string
+  /** Only the last 4 characters; the key itself stays in sessionStorage. */
+  apiKeyLast4: null | string
   hasApiKey: boolean
   id: string
   locale: Locale
@@ -13,6 +17,8 @@ export type UserRecord = {
   name: string
   onboarded: boolean
   plan: Plan
+  /** Fake subscription (Phase 5): no card data is ever stored. */
+  subscription: null | { renewsAt: string; startedAt: string }
 }
 
 export type SmsRecord = {
@@ -22,6 +28,8 @@ export type SmsRecord = {
   receivedAt: string
   sender: string
 }
+
+export type TaggedBy = 'ai' | 'rules'
 
 export type TransactionRecord = {
   actionTag: string
@@ -40,6 +48,8 @@ export type TransactionRecord = {
   reasonKey: null | ReasonKey
   reasonParams: ReasonParams
   smsId: null | string
+  /** Which tagger produced the tags (AI plans, or the regex + rules path). */
+  taggedBy: TaggedBy
 }
 
 export type BudgetRecord = {
@@ -59,6 +69,8 @@ export type GoalRecord = {
 export type BillRecord = {
   category: string
   dayOfMonth: number
+  /** Found by recurring-bill detection (not part of the seed). */
+  detected: boolean
   id: string
   lastPaidAt: null | string
   merchant: string
@@ -75,11 +87,34 @@ export type NotificationRecord = {
   type: string
 }
 
+export type AdviceSource = 'ai' | 'rules'
+
+export type ChatMessageRecord = {
+  createdAt: string
+  id: string
+  role: 'assistant' | 'user'
+  /** 'ai' = model answer; 'rules' = built from the user's own numbers. */
+  source: AdviceSource | null
+  text: string
+}
+
+/** Advice cached until its key (day / month + locale + source) changes. */
+export type CachedAdvice<T> = { key: string; source: AdviceSource; value: T }
+
+export type MonthSummaryValue = { headline: string; points: string[] }
+
 export type DemoState = {
+  advisor: {
+    chat: ChatMessageRecord[]
+    summaries: Record<string, CachedAdvice<MonthSummaryValue>>
+    tip: CachedAdvice<string> | null
+  }
   bills: BillRecord[]
   budgets: BudgetRecord[]
   goals: GoalRecord[]
   notifications: NotificationRecord[]
+  /** Dedupe keys for "send once" alerts, e.g. `budget_80:dining:2026-11`. */
+  sentKeys: string[]
   sms: SmsRecord[]
   transactions: TransactionRecord[]
   user: UserRecord

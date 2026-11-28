@@ -13,6 +13,7 @@ import { parseSmsMutationOptions, type ParseSmsResult } from '@/query/sms'
 
 import { haptic } from '@/hooks/use-haptic'
 
+import { useBannerStore } from '@/stores/banner-store'
 import { useUiStore } from '@/stores/ui-store'
 
 import { formatTime } from '@/utils'
@@ -41,13 +42,20 @@ export function AddSmsSheet() {
   const setOpen = useUiStore((s) => s.setAddSmsOpen)
   const parse = useMutation(parseSmsMutationOptions)
   const [result, setResult] = useState<ParseSmsResult | null>(null)
+  const pushBanners = useBannerStore((s) => s.push)
+
+  /** Show the result inline and "push" the alerts the real app would send. */
+  const showResult = (data?: ParseSmsResult) => {
+    setResult(data ?? null)
+    if (data?.notifications.length) pushBanners(...data.notifications)
+  }
 
   const form = useAppForm({
     ...addSmsFormOptions(),
     onSubmit: async ({ formApi, value }) => {
       const ok = await apiFormValidation(async () => {
         const res = await parse.mutateAsync({ messages: splitMessages(value) })
-        setResult(res.data ?? null)
+        showResult(res.data)
       }, formApi)
       if (ok) {
         haptic()
@@ -60,7 +68,7 @@ export function AddSmsSheet() {
   const simulate = async () => {
     const res = await parse.mutateAsync({ messages: [randomSms()] })
     haptic()
-    setResult(res.data ?? null)
+    showResult(res.data)
   }
 
   const importFile = async (file: File) => {
@@ -68,7 +76,7 @@ export function AddSmsSheet() {
     if (!messages) return toast.error(t('file.invalid'))
     const res = await parse.mutateAsync({ messages })
     haptic()
-    setResult(res.data ?? null)
+    showResult(res.data)
   }
 
   return (
@@ -123,6 +131,17 @@ export function AddSmsSheet() {
           <section aria-live="polite" className="flex flex-col gap-2">
             <p className="text-sm font-medium">
               {t('result.added', { count: result.created.length })}
+              {result.created.length > 0 && (
+                <span className="mt-0.5 flex items-center gap-1 text-[13px] font-normal text-muted-foreground">
+                  {result.taggedBy !== 'rules' && <Sparkles className="size-3.5 text-primary" />}
+                  {t(`result.taggedBy.${result.taggedBy}`)}
+                </span>
+              )}
+              {result.aiFallback && (
+                <span className="block text-[13px] font-normal text-amber-700 dark:text-warning">
+                  {t('result.aiFallback')}
+                </span>
+              )}
               {result.ignored > 0 && (
                 <span className="block text-[13px] font-normal text-muted-foreground">
                   {t('result.ignored', { count: result.ignored })}

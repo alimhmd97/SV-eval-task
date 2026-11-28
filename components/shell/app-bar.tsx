@@ -31,7 +31,7 @@ export function AppBar({
           : 'border-b border-transparent bg-background'
       )}
     >
-      <div className="flex h-14 items-center gap-1 px-2">
+      <div className="mx-auto flex h-14 w-full max-w-3xl items-center gap-1 px-2 lg:h-16 lg:px-4">
         {backHref ? (
           <Link
             aria-label={t('back')}

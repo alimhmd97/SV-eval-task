@@ -33,7 +33,9 @@ Build one phase per session. At the end of each phase: `bun run validate`, then 
 
 ## Phase 5 — Plans
 
-- Plan picker, BYOK key field (encrypted, masked display, remove key), fake payment confirm for `sub`.
+- Plan picker for the three plans: `free` (basic, no AI), `byok` (own API key), `sub` (paid).
+- BYOK key field (encrypted, masked display, remove key).
+- Fake payment for `sub`: demo card form, pay → success / declined, cancel subscription (`ai-and-plans.md` → "Fake payment").
 
 ## Phase prompt (paste into Claude Code, change the number)
 

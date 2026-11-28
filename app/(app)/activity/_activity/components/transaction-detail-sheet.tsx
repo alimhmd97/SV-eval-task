@@ -8,6 +8,7 @@ import { getTransactionByIdQuery, type Transaction } from '@/query/transactions'
 
 import { formatDate } from '@/utils'
 
+import { AiBadge } from '@/components/money/ai-badge'
 import { Amount } from '@/components/money/amount'
 import { CategoryIcon } from '@/components/money/category-icon'
 import { TagChip } from '@/components/money/tag-chip'
@@ -95,6 +96,16 @@ export function TransactionDetailSheet({
               value={tCat(current.category as never)}
             />
             <Row label={t('detail.channel')} value={tCh(current.channel)} />
+            <Row
+              label={t('detail.taggedBy')}
+              value={
+                current.taggedBy === 'ai' ? (
+                  <AiBadge />
+                ) : (
+                  t('taggedBy.rules')
+                )
+              }
+            />
             <Row
               label={t('detail.date')}
               value={formatDate(current.occurredAt, locale, {

@@ -20,6 +20,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 import { CategoryDonut } from '../components/category-donut'
 import { MonthCompare } from '../components/month-compare'
+import { MonthSummaryCard } from '../components/month-summary-card'
 import { TopMerchants } from '../components/top-merchants'
 
 const RANGES = ['this', 'last'] as const
@@ -64,6 +65,7 @@ export function InsightsScreen() {
             {query.error && (
               <ListError className="mx-0" compact onRetry={query.refetch} />
             )}
+            <MonthSummaryCard range={range} />
             <CategoryDonut
               kind={isDetailed ? 'categories' : 'buckets'}
               slices={isDetailed ? data.byCategory : data.byBucket}

@@ -21,6 +21,7 @@ declare module '@tanstack/react-query' {
 export type QueryKey = [
   (
     | 'advisor'
+    | 'billing'
     | 'bills'
     | 'budgets'
     | 'goals'

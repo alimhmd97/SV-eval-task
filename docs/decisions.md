@@ -2,6 +2,16 @@
 
 Approved changes to business rules, code patterns and agent rules — newest first. Written by the `self-improve` skill (`.claude/skills/self-improve/SKILL.md`) **after the user approves**. When a doc and this log disagree, the newest entry wins; fix the doc.
 
+## 2026-11-28 — Fake payment for the paid plan
+- **Decision:** Phase 5 includes a fully simulated payment for `sub`: demo card form (test card prefilled, "no real charge"), pay → success or declined, cancel subscription. Card fields stay in form state only; plan saved via `ME.UPDATE`.
+- **Source:** user prompt "fake payment too add this to docs".
+- **Changed:** `docs/business/ai-and-plans.md` ("Fake payment"), `docs/business/build-plan.md` (Phase 5)
+
+## 2026-11-28 — Mobile app on small screens, normal web UI on desktop
+- **Decision:** below 1024px keep the native-app shell (bottom tabs, bottom sheets). From `lg` (1024px) show a web layout: start-side sidebar, content centered at `max-w-3xl`, sheets open as end-side panels. Replaces "always a phone-width column on desktop".
+- **Source:** user prompt "i wanna mobile screen when small screen but at web keep it web ui normal".
+- **Changed:** `AGENTS.md` (rule 2), `CLAUDE.md`, `docs/dev/mobile-ux.md` (intro + Desktop section), `docs/dev/file-structure.md`; code in `components/shell/*`, `components/sheets/bottom-sheet.tsx`, `components/ui/drawer.tsx`, `hooks/use-is-desktop.ts`
+
 ## 2026-11-28 — Self-improve loop
 - **Decision:** at the end of each task, review the session's prompts and actions, propose doc updates, apply only approved ones, log them here.
 - **Source:** user prompt "add self improve skill or doc to update business or code patterns after approval based on the prompts and actions…"

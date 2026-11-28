@@ -1,68 +1,30 @@
 'use client'
 
-import {
-  Bell,
-  CalendarClock,
-  PiggyBank,
-  ReceiptText,
-  TriangleAlert
-} from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 
 import type { NotificationItem } from '@/query/notifications'
 
-import { cn, dayLabel, formatEGP, formatTime } from '@/utils'
+import { cn, dayLabel, formatTime } from '@/utils'
 
-const ICONS: Record<string, typeof Bell> = {
-  bill_due_3d: CalendarClock,
-  budget_80: TriangleAlert,
-  goal_progress: PiggyBank,
-  sms_captured: ReceiptText
-}
+import { NotificationIcon } from './notification-icon'
+import { useNotificationText } from './use-notification-text'
 
-const MONEY_KEYS = new Set(['amount', 'limit', 'saved', 'spent', 'target'])
-
-/** Notification text from catalog keys + params, so it follows the language. */
-function useNotificationText(n: NotificationItem) {
-  const t = useTranslations('notifications.catalog')
-  const tAll = useTranslations()
-  const locale = useLocale()
-  const key = n.type as
-    'bill_due_3d' | 'budget_80' | 'goal_progress' | 'sms_captured'
-
-  if (!n.params || !t.has(`${key}.title`))
-    return { body: n.body, title: n.title }
-
-  const values: Record<string, number | string> = {}
-  for (const [k, v] of Object.entries(n.params)) {
-    if (MONEY_KEYS.has(k) && typeof v === 'number')
-      values[k] = formatEGP(v, locale)
-    else if (k === 'category') values[k] = tAll(`categories.${v}` as never)
-    else if (k === 'tag') values[k] = tAll(`tags.action.${v}` as never)
-    else values[k] = v
-  }
-  return {
-    body: t(`${key}.body`, values as never),
-    title: t(`${key}.title`, values as never)
-  }
-}
-
+/** Icon, title, body (2 lines), relative time, unread dot. */
 export function NotificationCard({
-  notification
+  notification,
+  onOpen
 }: {
   notification: NotificationItem
+  onOpen?: (n: NotificationItem) => void
 }) {
   const locale = useLocale()
   const tc = useTranslations('common')
   const { body, title } = useNotificationText(notification)
-  const Icon = ICONS[notification.type] ?? Bell
   const unread = !notification.readAt
 
-  return (
-    <div className="flex items-start gap-3 rounded-2xl border bg-card p-4">
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
-        <Icon className="size-5" />
-      </span>
+  const content = (
+    <>
+      <NotificationIcon type={notification.type} />
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-2">
           <p
@@ -88,6 +50,23 @@ export function NotificationCard({
           className="mt-2 size-2 shrink-0 rounded-full bg-primary"
         />
       )}
-    </div>
+    </>
+  )
+  const className =
+    'flex w-full items-start gap-3 rounded-2xl border bg-card p-4 text-start'
+
+  return onOpen ? (
+    <button
+      className={cn(
+        className,
+        'transition hover:bg-muted/60 active:scale-[0.98] active:bg-muted'
+      )}
+      onClick={() => onOpen(notification)}
+      type="button"
+    >
+      {content}
+    </button>
+  ) : (
+    <div className={className}>{content}</div>
   )
 }

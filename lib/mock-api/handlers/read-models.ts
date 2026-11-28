@@ -1,6 +1,8 @@
+import { hasSessionApiKey } from '@/lib/ai/key-store'
 import { billStatus } from '@/lib/finance/bills'
 import { calculatePace } from '@/lib/finance/pace'
 import { savingsProgress } from '@/lib/finance/savings'
+import { visibleInMode } from '@/lib/notifications/catalog'
 
 import type { Bill } from '@/query/bills'
 import type { Budget, BudgetState } from '@/query/budgets'
@@ -26,9 +28,29 @@ import type {
   UserRecord
 } from '../types'
 
-const AI_CAP = 50
+/** Subscription cap: 50 advisor questions a month (AI_SUB_CHAT_CAP). */
+export const AI_CAP = 50
 
-export const toMe = (user: UserRecord): Me => ({ ...user, aiCap: AI_CAP })
+/**
+ * The BYOK key itself lives in sessionStorage; after the tab closes the
+ * record still says a key was saved, so the user is asked to enter it again.
+ */
+export function toMe(user: UserRecord): Me {
+  const sessionKey = hasSessionApiKey()
+  const { aiUsageMonth, ...rest } = user
+  void aiUsageMonth // internal: not part of the API shape
+  return {
+    ...rest,
+    aiCap: AI_CAP,
+    aiEnabled: user.plan === 'sub' || (user.plan === 'byok' && sessionKey),
+    apiKeyNeedsReentry: user.hasApiKey && !sessionKey,
+    hasApiKey: user.hasApiKey && sessionKey
+  }
+}
+
+/** AI tagging / advice run for `sub`, or `byok` with a key this session. */
+export const aiOn = (user: UserRecord) =>
+  user.plan === 'sub' || (user.plan === 'byok' && hasSessionApiKey())
 
 /** Rule-tagger reasons are re-translated into the current language. */
 export function toTransaction(
@@ -49,7 +71,8 @@ export function toTransaction(
     needTag: row.needTag as Transaction['needTag'],
     note: row.note,
     occurredAt: row.occurredAt,
-    reason: key ? t(key, row.reasonParams as never) : row.reason
+    reason: key ? t(key, row.reasonParams as never) : row.reason,
+    taggedBy: row.taggedBy ?? 'rules'
   }
 }
 
@@ -100,8 +123,10 @@ export function listBills(state: DemoState, now = new Date()): Bill[] {
     .sort((a, b) => a.daysUntilDue - b.daysUntilDue)
 }
 
+/** Newest first; Simple mode only shows "both" types. */
 export const listNotifications = (state: DemoState, limit = 20) =>
   [...state.notifications]
+    .filter((n) => visibleInMode(n.type, state.user.mode))
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .slice(0, limit)
 
@@ -145,6 +170,7 @@ export function homeSummary(state: DemoState, now = new Date()): HomeSummary {
       daysInMonth: totalDays,
       daysLeft: totalDays - p.day + 1,
       overPiastres: pace.overPiastres,
+      projectedPiastres: pace.projectedPiastres,
       remainingPiastres: pace.remainingPiastres,
       savingPiastres: pace.savingPiastres,
       spentPiastres,

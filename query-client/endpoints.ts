@@ -1,5 +1,11 @@
 export const ENDPOINTS = {
-  ADVISOR: { CHAT: '/advisor/chat', TIP: '/advisor/tip' },
+  ADVISOR: {
+    /** GET history · POST question (streams) · DELETE clears */
+    CHAT: '/advisor/chat',
+    SUMMARY: '/advisor/summary',
+    TIP: '/advisor/tip'
+  },
+  BILLING: { CANCEL: '/billing/cancel', SUBSCRIBE: '/billing/subscribe' },
   BILLS: { GET_ALL: '/bills' },
   BUDGETS: {
     GET_ALL: '/budgets',
@@ -12,11 +18,19 @@ export const ENDPOINTS = {
     UPDATE: (id: string) => `/goals/${id}`
   },
   INSIGHTS: { GET: '/insights' },
-  ME: { GET: '/me', SUMMARY: '/me/summary', UPDATE: '/me' },
+  ME: {
+    API_KEY: '/me/api-key',
+    GET: '/me',
+    PLAN: '/me/plan',
+    SUMMARY: '/me/summary',
+    UPDATE: '/me'
+  },
   NOTIFICATIONS: {
     CREATE: '/notifications',
     GET_ALL: '/notifications',
-    MARK_READ: (id: string) => `/notifications/${id}/read`
+    MARK_READ: (id: string) => `/notifications/${id}/read`,
+    READ_ALL: '/notifications/read-all',
+    UNREAD_COUNT: '/notifications/unread-count'
   },
   SMS: { PARSE: '/sms/parse' },
   TRANSACTIONS: {

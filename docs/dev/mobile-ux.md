@@ -1,8 +1,8 @@
 # Mobile UX — it must feel like a native app
 
-The user should forget they are in a browser. Design for a 390×844 phone first. On a desktop screen, center the app in a phone-width column (`max-w-[430px] mx-auto`) with a neutral background — do **not** stretch into a desktop layout.
+The user should forget they are in a browser. Design for a 390×844 phone first. **Below 1024px it is the mobile app** (everything in this doc). **From 1024px (`lg:`) it becomes a normal web layout** — see [Desktop](#desktop--1024px-lg) at the end. Same screens, same components; only the shell changes, with CSS `lg:` classes (no separate desktop pages).
 
-## Never
+## Never (mobile, < lg)
 
 - `<table>`, data grids, or horizontal scrolling lists of columns
 - centered modal dialogs for forms or details (use bottom sheets)
@@ -94,3 +94,20 @@ On ≥ 768px: same phone column centered, rounded corners and a soft shadow, lik
 ## Check before done
 
 Test at 390×844 and 360×800 in Chrome device mode, in English and Arabic, light and dark. Open a form and confirm the keyboard does not cover the button.
+
+## Desktop (≥ 1024px, `lg:`)
+
+On a wide screen, show a normal web app instead of a stretched phone:
+
+| Mobile (< lg) | Desktop (≥ lg) |
+| --- | --- |
+| Bottom tabs (`BottomTabs`, `lg:hidden`) | Sidebar on the start side (`SideNav`, `hidden lg:flex`): logo, **Add SMS** button, nav links incl. Advisor |
+| Full-width content | Content centered at `max-w-3xl` (`Screen`, `AppBar`, subheader) |
+| Bottom sheet with drag handle | Same `BottomSheet`, opens as a **side panel on the end side** (vaul `direction` right/left) with a close (X) button |
+| FAB `end-4 bottom-4` | FAB `lg:end-8 lg:bottom-8` |
+| Onboarding full screen | Onboarding in a centered card (`PhoneFrame`, `md:`) |
+
+- Nav items live once in `components/shell/nav-items.ts`; both navs read them.
+- Layout switches with CSS (`lg:`) so there is no flash on load. Use `useIsDesktop()` (`hooks/use-is-desktop.ts`) only when JS must know (e.g. vaul `direction`). Its breakpoint must stay equal to Tailwind `lg`.
+- Hover states are fine on desktop (`hover:bg-muted`), but never the only way to reach an action.
+- Still no `<table>`: lists stay cards on every width.

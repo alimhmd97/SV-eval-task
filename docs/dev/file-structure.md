@@ -33,7 +33,7 @@ flous/
 │           └── notifications-simulator/   # Phase 2
 ├── components/
 │   ├── ui/                        # shadcn-style primitives (don't overwrite customized ones)
-│   ├── shell/                     # app-bar, bottom-tabs, screen, fab, phone-frame, splash, offline-banner
+│   ├── shell/                     # app-frame, app-shell, side-nav (desktop), bottom-tabs (mobile), nav-items, app-bar, screen, fab, phone-frame (onboarding), splash, offline-banner
 │   ├── form/                      # useAppForm + field components (see forms.md)
 │   ├── list/                      # card-list, list-skeleton, empty-state, list-error, swipe-row, pull-to-refresh, section-title, list-row
 │   ├── sheets/                    # bottom-sheet, confirm-sheet, option-sheet, add-sms/
@@ -55,7 +55,7 @@ flous/
 │   ├── notifications/             # catalog.ts, build.ts (Phase 2)
 │   ├── ai/                        # Phase 3 (server-only parts behind the AI proxy)
 │   └── providers/                 # providers-root, intl-provider, locale-providers
-├── hooks/                         # use-mode, use-infinite-list, use-close-on-hide, use-online, use-haptic
+├── hooks/                         # use-mode, use-infinite-list, use-close-on-hide, use-online, use-haptic, use-is-desktop
 ├── utils/                         # cn, formatters (formatEGP), dates (Cairo time)
 ├── stores/                        # zustand: ui-store (banner-store in Phase 2)
 ├── messages/ en.json ar.json      # next-intl, namespaced by feature

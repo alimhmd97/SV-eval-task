@@ -12,6 +12,7 @@ import { useUiStore } from '@/stores/ui-store'
 
 import { ListError } from '@/components/list/list-error'
 import { PullToRefresh } from '@/components/list/pull-to-refresh'
+import { InboxBell } from '@/components/notifications/inbox-bell'
 import { Screen } from '@/components/shell/screen'
 
 import { AdvisorCta } from '../components/advisor-cta'
@@ -35,6 +36,8 @@ export function HomeScreen() {
   return (
     <Screen
       actions={
+        <>
+        <InboxBell />
         <button
           aria-label={t('addSms')}
           className="flex size-11 items-center justify-center rounded-full transition active:bg-muted"
@@ -43,6 +46,7 @@ export function HomeScreen() {
         >
           <MessageSquarePlus className="size-6" />
         </button>
+        </>
       }
       title={me ? t('greeting', { name: me.name }) : t('title')}
     >
@@ -61,7 +65,7 @@ export function HomeScreen() {
             )}
             <PaceCard month={data.month} />
             <SavingsCard goal={data.goal} />
-            <TipCard day={data.month.dayOfMonth} />
+            <TipCard />
             <AdvisorCta />
             {isDetailed && <BudgetsPreview budgets={data.budgets} />}
             {isDetailed && <SpendingChart daily={data.daily} />}

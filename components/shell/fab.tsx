@@ -17,7 +17,7 @@ export function Fab({
     <button
       aria-label={label}
       className={cn(
-        'absolute end-4 bottom-4 z-20 flex size-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-black/20 transition active:scale-95',
+        'absolute end-4 bottom-4 z-20 flex size-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-black/20 transition hover:bg-primary/90 active:scale-95 lg:end-8 lg:bottom-8',
         className
       )}
       onClick={onClick}

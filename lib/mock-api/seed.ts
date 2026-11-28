@@ -1,3 +1,4 @@
+import { usageMonthKey } from '@/lib/finance/usage'
 import {
   formatSmsAmount,
   SMS_TEMPLATES,
@@ -8,6 +9,7 @@ import type { Locale, Mode, Plan } from '@/types/enums'
 
 import { cairoParts, cairoToUtc } from '@/utils/dates'
 
+import { syncDetectedBills } from './handlers/bills'
 import { newId } from './ids'
 import { ingestSms } from './ingest'
 import { getTranslator } from './translator'
@@ -16,7 +18,8 @@ import type { DemoState } from './types'
 
 import seed from '@/data/seed.json'
 
-export const STATE_VERSION = 1
+/** Bump when the stored shape changes so old browsers reseed. */
+export const STATE_VERSION = 2
 const DAY = 86_400_000
 
 type Event = { at: Date; body: string; sender: string }
@@ -101,10 +104,12 @@ export function buildSeedState(locale: Locale, now = new Date()): DemoState {
     [...transactions].reverse().find((tx) => tx.merchant === merchant)
       ?.occurredAt ?? null
 
-  return {
+  const state: DemoState = {
+    advisor: { chat: [], summaries: {}, tip: null },
     bills: seed.bills.map((b) => ({
       category: b.category,
       dayOfMonth: b.dayOfMonth,
+      detected: false,
       id: newId('bill'),
       lastPaidAt: lastPaid(b.merchant),
       merchant: b.merchant,
@@ -142,10 +147,13 @@ export function buildSeedState(locale: Locale, now = new Date()): DemoState {
       title: n.title,
       type: n.type
     })),
+    sentKeys: [],
     sms,
     transactions,
     user: {
       aiCallsThisMonth: seed.user.aiCallsThisMonth,
+      aiUsageMonth: usageMonthKey(now),
+      apiKeyLast4: null,
       hasApiKey: false,
       id: 'demo-user',
       locale,
@@ -153,8 +161,12 @@ export function buildSeedState(locale: Locale, now = new Date()): DemoState {
       monthlyBudgetPiastres: seed.user.monthlyBudgetEgp * 100,
       name: seed.user.name,
       onboarded: false,
-      plan: seed.user.plan as Plan
+      plan: seed.user.plan as Plan,
+      subscription: null
     },
     version: STATE_VERSION
   }
+  // Recurring payments in the SMS history that aren't in the seed's bills
+  syncDetectedBills(state)
+  return state
 }

@@ -24,15 +24,24 @@
     "budgetSaved": "Budget saved",
     "saved": "Saved",
     "settingsSaved": "Settings updated",
-    "demoReset": "Demo data restored"
+    "demoReset": "Demo data restored",
+    "allRead": "All marked as read",
+    "apiKeyRemoved": "API key removed",
+    "apiKeySaved": "API key saved — AI is on",
+    "chatCleared": "Chat cleared",
+    "planChanged": "Plan updated",
+    "subscriptionCancelled": "Subscription cancelled"
   },
   "errors": {
     "invalidInput": "Please check the highlighted fields",
     "notFound": "Not found",
-    "server": "Something went wrong on our side"
+    "server": "Something went wrong on our side",
+    "aiUnavailable": "AI is unavailable right now"
   },
   "tabs": {
     "activity": "Activity",
+    "addSms": "Add SMS",
+    "advisor": "Advisor",
     "goals": "Goals",
     "home": "Home",
     "insights": "Insights",
@@ -121,7 +130,8 @@
       "noBudget": "Set a monthly budget to see your pace.",
       "over": "You're {amount} over, mostly on {category}.",
       "spentOf": "{spent} of {budget}",
-      "title": "Spending this month"
+      "title": "Spending this month",
+      "projected": "At this pace: {amount} by month end"
     },
     "savings": {
       "noGoal": "Add a savings goal to track progress.",
@@ -129,17 +139,15 @@
       "title": "Savings goal"
     },
     "tip": {
-      "items": {
-        "0": "You ordered delivery several times this week. Cooking twice could save around 400 EGP.",
-        "1": "Check your subscriptions: one you rarely use costs you every month.",
-        "2": "Moving 10% of your salary to savings on payday makes it effortless.",
-        "3": "Groceries in one big weekly trip usually cost less than many small ones.",
-        "4": "Ride-hailing adds up — a weekly metro card might be cheaper for your commute."
-      },
-      "note": "Sample tip — AI tips arrive in a later phase",
-      "title": "Tip of the day"
+      "title": "Tip of the day",
+      "aiFallback": "AI is unavailable — tip from your numbers",
+      "source": {
+        "ai": "AI tip",
+        "rules": "Based on your spending"
+      }
     },
-    "title": "Home"
+    "title": "Home",
+    "inbox": "Notifications"
   },
   "activity": {
     "addSms": "Add SMS",
@@ -161,7 +169,8 @@
       "note": "Note",
       "reason": "Why",
       "sms": "Original SMS",
-      "tags": "Smart tags"
+      "tags": "Smart tags",
+      "taggedBy": "Tagged by"
     },
     "edit": {
       "category": {
@@ -201,7 +210,11 @@
       "wants": "Wants"
     },
     "simpleMode": "Activity is hidden in Simple mode. Switch to Detailed in More.",
-    "title": "Activity"
+    "title": "Activity",
+    "taggedBy": {
+      "ai": "AI",
+      "rules": "Smart rules"
+    }
   },
   "sms": {
     "import": {
@@ -217,7 +230,13 @@
     },
     "result": {
       "added": "{count, plural, =0 {No transactions found} one {1 transaction added} other {# transactions added}}",
-      "ignored": "{count, plural, one {# message ignored} other {# messages ignored}} (OTP, ads or balance)"
+      "ignored": "{count, plural, one {# message ignored} other {# messages ignored}} (OTP, ads or balance)",
+      "aiFallback": "AI couldn't tag some messages — smart rules were used",
+      "taggedBy": {
+        "ai": "Tagged by AI",
+        "mixed": "Tagged by AI and smart rules",
+        "rules": "Tagged by smart rules"
+      }
     },
     "simulate": "Simulate incoming SMS",
     "simulateHint": "Sends a random realistic bank or wallet SMS",
@@ -261,6 +280,15 @@
     "title": "Insights",
     "trend": {
       "title": "Daily spending"
+    },
+    "summary": {
+      "aiFallback": "AI is unavailable — summary from your numbers",
+      "last": "Last month summary",
+      "source": {
+        "ai": "AI summary",
+        "rules": "From your numbers"
+      },
+      "this": "This month so far"
     }
   },
   "goals": {
@@ -269,7 +297,8 @@
       "empty": "No recurring bills detected yet",
       "paid": "Paid",
       "title": "Bills",
-      "usual": "About {amount}"
+      "usual": "About {amount}",
+      "detected": "Auto-detected"
     },
     "budgets": {
       "edit": "Edit limit",
@@ -328,15 +357,49 @@
     "title": "Goals"
   },
   "advisor": {
-    "comingSoon": "Advisor answers arrive with AI plans in a later phase.",
     "intro": "Hi! I'm your money advisor. Ask me anything about your spending.",
     "placeholder": "Ask about your money…",
-    "sample": {
-      "answer": "This month you spent most on food delivery. Cooking at home twice a week could save you around 800 EGP.",
-      "question": "Where can I save this month?"
-    },
     "send": "Send",
-    "title": "Advisor"
+    "title": "Advisor",
+    "aiFallback": "AI is unavailable — answered from your numbers",
+    "clear": "Clear chat",
+    "clearConfirm": {
+      "confirm": "Clear",
+      "description": "All messages in this chat will be removed.",
+      "title": "Clear chat?"
+    },
+    "errors": {
+      "cap": "You've used all {cap} AI questions this month. They reset on the 1st.",
+      "empty": "Type a question first",
+      "generic": "Couldn't answer. Please try again.",
+      "tooLong": "Keep the question under 500 characters"
+    },
+    "locked": {
+      "needsDetailed": {
+        "action": "Switch to Detailed",
+        "desc": "Simple mode keeps AI to the tip and the month summary. Switch to Detailed to chat.",
+        "title": "The advisor chat is part of Detailed mode"
+      },
+      "needsPlan": {
+        "action": "See plans",
+        "desc": "Use your own OpenRouter key or subscribe to ask questions about your money.",
+        "title": "The advisor needs an AI plan"
+      }
+    },
+    "source": {
+      "ai": "AI",
+      "rules": "From your numbers"
+    },
+    "stop": "Stop",
+    "suggestions": {
+      "0": "Where can I save this month?",
+      "1": "Am I on track with my budget?",
+      "2": "When is my next bill?",
+      "3": "How is my savings goal going?"
+    },
+    "thinking": "Thinking…",
+    "usage": "{used} / {cap}",
+    "usageNoCap": "{used, plural, one {# question} other {# questions}}"
   },
   "more": {
     "about": "Proof of concept — SMS are pasted or simulated",
@@ -368,24 +431,89 @@
       "tools": "Tools"
     },
     "settings": "Settings",
-    "title": "More"
+    "title": "More",
+    "inbox": "Notifications"
   },
   "plans": {
     "byok": {
       "desc": "Use your own OpenRouter key. All AI features.",
-      "name": "Bring your own key"
+      "name": "Bring your own key",
+      "cta": "Add my key",
+      "ctaUse": "Use my saved key",
+      "needsKey": "Add your OpenRouter key first",
+      "reentry": "Your key was cleared when the browser session ended. Enter it again to keep using AI.",
+      "remove": "Remove key",
+      "removeConfirm": {
+        "confirm": "Remove",
+        "description": "AI features turn off until you add a key or subscribe.",
+        "title": "Remove your API key?"
+      },
+      "saved": "Key {masked}",
+      "sheet": {
+        "desc": "OpenRouter bills you directly. Get a key at openrouter.ai/keys.",
+        "hint": "Starts with sk-or-",
+        "label": "OpenRouter API key",
+        "save": "Save key",
+        "security": "Stays in this browser tab only (cleared when you close it) and is sent only to our AI proxy. We keep just the last 4 characters.",
+        "title": "Your OpenRouter key"
+      },
+      "validation": {
+        "format": "That doesn't look like an OpenRouter key (sk-or-…)"
+      }
     },
     "current": "Current plan",
     "free": {
       "desc": "SMS capture, bars, bills and alerts. No AI.",
-      "name": "Free"
+      "name": "Free",
+      "cta": "Switch to Free"
     },
-    "note": "Changing plans arrives in a later phase.",
+    "note": "Payments are simulated — no real charge.",
     "sub": {
       "desc": "All AI features, 50 advisor questions a month.",
-      "name": "Subscription"
+      "name": "Subscription",
+      "cancel": "Cancel subscription",
+      "cancelConfirm": {
+        "confirm": "Cancel subscription",
+        "description": "AI features turn off right away. You can subscribe again any time.",
+        "title": "Cancel your subscription?"
+      },
+      "cta": "Subscribe",
+      "notActive": "You have no active subscription",
+      "renews": "Renews on {date}"
     },
-    "title": "Plans"
+    "title": "Plans",
+    "price": "{amount} / month",
+    "aiOn": "AI is on",
+    "payment": {
+      "card": {
+        "label": "Card number"
+      },
+      "cvc": {
+        "label": "CVC"
+      },
+      "declineHint": "Or use the test card 4000 0000 0000 0002",
+      "declineToggle": "Simulate declined card",
+      "declined": "Your card was declined (demo).",
+      "demoNote": "Demo — no real charge. The card is never saved or sent anywhere.",
+      "expiry": {
+        "label": "Expiry",
+        "placeholder": "MM/YY"
+      },
+      "pay": "Pay {amount}",
+      "processing": "Processing…",
+      "success": {
+        "desc": "Renews on {date}. AI tagging, tips and the advisor are on.",
+        "done": "Done",
+        "title": "You're on Subscription"
+      },
+      "title": "Subscribe",
+      "tryAgain": "Try again",
+      "validation": {
+        "card": "Enter the 16-digit card number",
+        "cvc": "Enter the 3-digit CVC",
+        "expiry": "Enter a future date as MM/YY"
+      }
+    }
   },
   "settings": {
     "title": "Settings",
@@ -395,7 +523,8 @@
       "description": "Everything you added is removed and the sample SMS come back.",
       "title": "Reset demo data?"
     },
-    "theme": "Light and dark follow your device"
+    "theme": "Light and dark follow your device",
+    "ai": "AI and plan"
   },
   "onboarding": {
     "back": "Back",
@@ -444,23 +573,172 @@
     "catalog": {
       "bill_due_3d": {
         "body": "About {amount}",
-        "title": "{merchant} due in 3 days"
+        "title": "{merchant} due in 3 days",
+        "label": "Bill due in 3 days",
+        "short": "10:00, 3 days before",
+        "when": "Sent at 10:00, 3 days before a detected recurring bill's usual date."
       },
       "budget_80": {
-        "body": "{spent} of {limit}, {days} days left",
-        "title": "80% of {category} budget used"
+        "body": "{spent} of {limit}, {days, plural, one {# day} other {# days}} left",
+        "title": "80% of {category} budget used",
+        "label": "Category at 80%",
+        "short": "Once per category per month",
+        "when": "Sent once per category per month when spending crosses 80% of its limit."
       },
       "goal_progress": {
         "body": "{saved} of {target} saved",
-        "title": "{percent}% of the way to your goal"
+        "title": "{percent}% of the way to your goal",
+        "label": "Goal milestone",
+        "short": "At 25%, 50%, 75%, 100%",
+        "when": "Sent at 25%, 50%, 75% and 100% of a savings goal."
       },
       "sms_captured": {
         "body": "{merchant} · {amount} · tagged {tag}",
-        "title": "Payment recorded"
+        "title": "Payment recorded",
+        "label": "Payment recorded",
+        "short": "Seconds after a payment SMS",
+        "when": "Sent seconds after a bank/wallet payment SMS arrives and is parsed."
+      },
+      "budget_100": {
+        "label": "Category budget reached",
+        "title": "{category} budget reached",
+        "body": "You've spent {spent} of {limit}",
+        "short": "Once per category per month",
+        "when": "Sent once per category per month when spending reaches 100% of its limit."
+      },
+      "monthly_over": {
+        "label": "Over monthly budget",
+        "title": "Over your monthly budget",
+        "body": "{amount} over, mostly on {category}",
+        "short": "Once a month",
+        "when": "Sent once when total monthly spending passes the monthly budget."
+      },
+      "pace_warning": {
+        "label": "Spending too fast",
+        "title": "Spending too fast",
+        "body": "At this pace you'll spend {projected} of {budget}",
+        "short": "At most once a week",
+        "when": "Sent at most once a week, on a day the pace state turns yellow or red."
+      },
+      "big_payment": {
+        "label": "Unusual payment",
+        "title": "Unusual payment",
+        "body": "{amount} at {merchant}, {times}× your usual",
+        "short": "Right after a big payment",
+        "when": "Sent right after a single payment above 2× the usual amount for its category."
+      },
+      "bill_due_1d": {
+        "label": "Bill due tomorrow",
+        "title": "{merchant} due tomorrow",
+        "body": "About {amount}",
+        "short": "10:00, 1 day before",
+        "when": "Sent at 10:00, 1 day before a detected recurring bill's usual date."
+      },
+      "bill_missed": {
+        "label": "Bill maybe missed",
+        "title": "Did you pay {merchant}?",
+        "body": "No payment seen 3 days after the usual date",
+        "short": "3 days after the usual date",
+        "when": "Sent 3 days after a bill's usual date with no matching payment."
+      },
+      "subscription_unused": {
+        "label": "Unused subscription",
+        "title": "Still using {merchant}?",
+        "body": "{amount}/month — worth a review",
+        "short": "Once a month",
+        "when": "Sent once a month for a subscription tagged Review."
+      },
+      "goal_behind": {
+        "label": "Behind on goal",
+        "title": "Behind on your savings goal",
+        "body": "Save {amount} this month to stay on track",
+        "short": "On the 20th",
+        "when": "Sent on the 20th if this month's saving is below the required monthly amount."
+      },
+      "tip_of_day": {
+        "label": "Tip of the day",
+        "title": "Today's tip",
+        "body": "{text}",
+        "short": "Daily at 19:00",
+        "when": "Sent daily at 19:00 (AI, needs an AI plan)."
+      },
+      "month_summary": {
+        "label": "Month summary",
+        "title": "Your {month} summary",
+        "body": "You spent {spent} and saved {saved}",
+        "short": "1st of the month, 09:00",
+        "when": "Sent on the 1st of each month at 09:00 (AI)."
+      },
+      "ai_cap_80": {
+        "label": "AI questions at 80%",
+        "title": "{used} of {cap} AI questions used",
+        "body": "Resets on {date}",
+        "short": "At 80% of the monthly cap",
+        "when": "Sent when a subscriber reaches 80% of the monthly AI cap."
       }
+    },
+    "banner": {
+      "dismiss": "Dismiss",
+      "now": "now"
+    },
+    "inbox": {
+      "empty": "No notifications yet",
+      "markAll": "Mark all read",
+      "markRead": "Mark read",
+      "title": "Notifications",
+      "unread": "{count, plural, one {# unread} other {# unread}}"
+    },
+    "simulator": {
+      "detailedOnly": "Detailed mode only",
+      "info": "When the real app sends it",
+      "intro": "No real push notifications in this demo. Tap Send to see how each alert looks — it is built from your current data and saved to the inbox.",
+      "playing": "Playing {current} of {total}…",
+      "send": "Send",
+      "sendAll": "Send all in order",
+      "stop": "Stop",
+      "title": "Notification Simulator",
+      "whenLabel": "When:"
     }
   },
   "metadata": {
     "description": "Turn your bank and wallet SMS into budgets, alerts and savings."
+  },
+  "advice": {
+    "lines": {
+      "deliveryWeek": "You ordered delivery {count} times this week. Cooking twice instead could save about {amount}.",
+      "categoryOver": "{category} is at {percent}% of its limit. Pause it for a few days to stay on budget.",
+      "paceOver": "You're {amount} over pace, mostly on {category}. Small cuts there help the most.",
+      "subscription": "{merchant} costs {amount} a month. Still using it? Cancel if not.",
+      "goalGap": "To reach \"{name}\" on time, set aside {amount} this month — move it on payday.",
+      "billSoon": "{merchant} is due in {days, plural, =0 {today} one {# day} other {# days}} (about {amount}). Keep it ready.",
+      "onPace": "You're on pace to save {amount} this month. Move it to savings now so it stays saved.",
+      "generic0": "Moving 10% of your salary to savings on payday makes saving effortless.",
+      "generic1": "Check your subscriptions: one you rarely use costs you every month.",
+      "generic2": "One big weekly grocery trip usually costs less than many small ones.",
+      "spentNoBudget": "You spent {spent}. Set a monthly budget to see how you are doing.",
+      "over": "You spent {spent} — {amount} over your budget.",
+      "under": "You spent {spent} and stayed {amount} under your budget.",
+      "topCategory": "{category} was {percent}% of your spending.",
+      "moreThanLast": "{diff} more than the month before.",
+      "lessThanLast": "{diff} less than the month before — nice.",
+      "topMerchant": "You paid {merchant} most often ({count, plural, one {# time} other {# times}}).",
+      "noBudget": "You've spent {spent} this month. Set a monthly budget and I can tell you your pace.",
+      "pace": {
+        "good": "You're on a good pace: about {amount} left over by month end if you keep it up.",
+        "careful": "Careful: {amount} left for {days, plural, one {# day} other {# days}}. At this rate you reach {projected}.",
+        "over": "You're over pace by about {amount}. At this rate the month ends at {projected}."
+      },
+      "saveIntro": "Here is where you can save, from your own numbers:",
+      "saveNone": "Your spending looks steady — nothing stands out to cut right now.",
+      "nextBill": "Next bill: {merchant}, about {amount}, due in {days, plural, =0 {today} one {# day} other {# days}}.",
+      "noBills": "No upcoming bills detected yet.",
+      "goal": "\"{name}\" is {percent}% done. Save {amount} a month to reach it on time.",
+      "goalReached": "\"{name}\" is reached — well done!",
+      "noGoal": "You have no savings goal yet. Add one in Goals and I will track it.",
+      "spendingIntro": "This month you spent {spent}. Top categories:",
+      "categoryLine": "{rank}. {category} — {total}",
+      "noSpending": "No spending recorded this month yet.",
+      "overview": "This month you've spent {spent} so far."
+    }
   }
 }

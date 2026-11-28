@@ -1,5 +1,14 @@
 import { z } from 'zod'
 
+import { aiTag } from '@/lib/ai/client'
+import { clearApiKey, setApiKey } from '@/lib/ai/key-store'
+import { AI_TAG_BATCH, type AiTag } from '@/lib/ai/schemas'
+import { usageMonthKey } from '@/lib/finance/usage'
+import {
+  isNotificationType,
+  visibleInMode
+} from '@/lib/notifications/catalog'
+
 import {
   BUCKETS,
   CATEGORIES,
@@ -12,11 +21,26 @@ import {
 import { startOfCairoMonth } from '@/utils/dates'
 
 import {
+  askAdvisor,
+  chatHistory,
+  getSummary,
+  getTip
+} from './handlers/advisor'
+import { syncDetectedBills } from './handlers/bills'
+import {
+  categoryAverages,
+  sendNotification,
+  toNotificationItem,
+  triggerAfterIngest,
+  unreadCount,
+  visibleNotifications
+} from './handlers/notifications'
+import {
+  aiOn,
   homeSummary,
   insights,
   listBills,
   listBudgets,
-  listNotifications,
   toGoal,
   toMe,
   toTransaction
@@ -31,13 +55,14 @@ import type { DemoState, MockRequest } from './types'
 
 type Ctx = {
   body: unknown
+  locale: MockRequest['locale']
   match: RegExpMatchArray
   params: Record<string, unknown>
   state: DemoState
   t: Translator
 }
 type Route = {
-  handler: (ctx: Ctx) => API<unknown>
+  handler: (ctx: Ctx) => API<unknown> | Promise<API<unknown>>
   method: string
   pattern: RegExp
 }
@@ -70,6 +95,55 @@ const rangeFilter = (range: string | undefined, now = new Date()) => {
     return { from: startOfCairoMonth(now, -1), to: startOfCairoMonth(now) }
   if (range === 'three') return { from: startOfCairoMonth(now, -2) }
   return {}
+}
+
+/** Card checks are format only (docs: never call a card network). */
+const paymentSchema = (t: Translator) =>
+  z.object({
+    cardNumber: z
+      .string()
+      .transform((v) => v.replace(/\s+/g, ''))
+      .refine((v) => /^\d{16}$/.test(v), {
+        message: t('plans.payment.validation.card')
+      }),
+    cvc: z
+      .string()
+      .trim()
+      .regex(/^\d{3}$/, { message: t('plans.payment.validation.cvc') }),
+    expiry: z
+      .string()
+      .trim()
+      .refine(
+        (v) => {
+          const m = v.match(/^(\d{2})\s*\/\s*(\d{2})$/)
+          if (!m) return false
+          const month = Number(m[1])
+          const year = 2000 + Number(m[2])
+          // Valid through the end of the expiry month
+          return month >= 1 && month <= 12 && Date.UTC(year, month, 1) > Date.now()
+        },
+        { message: t('plans.payment.validation.expiry') }
+      ),
+    simulateDecline: z.boolean().optional()
+  })
+
+export const DECLINED_TEST_CARD = '4000000000000002'
+
+/** Tagger context for the AI: the user's averages, merchant counts, bills. */
+function taggerContext(state: DemoState, now: Date) {
+  const avg = categoryAverages(state.transactions, now.getTime())
+  const weekAgo = now.getTime() - 7 * 86_400_000
+  const merchantCountThisWeek: Record<string, number> = {}
+  for (const r of state.transactions)
+    if (r.direction === 'debit' && Date.parse(r.occurredAt) >= weekAgo)
+      merchantCountThisWeek[r.merchant] = (merchantCountThisWeek[r.merchant] ?? 0) + 1
+  return {
+    categoryAvg30d: Object.fromEntries(
+      [...avg.entries()].map(([k, v]) => [k, Math.round(v / 100)])
+    ),
+    knownBills: state.bills.map((b) => b.merchant),
+    merchantCountThisWeek
+  }
 }
 
 const ROUTES: Route[] = [
@@ -114,6 +188,97 @@ const ROUTES: Route[] = [
     },
     method: 'PATCH',
     pattern: /^\/me$/
+  },
+  {
+    // Free ↔ BYOK. The subscription goes through /billing (fake payment).
+    handler: ({ body, state, t }) => {
+      const parsed = z
+        .object({ plan: z.enum(['free', 'byok']) })
+        .strict()
+        .safeParse(body)
+      if (!parsed.success)
+        return fail(422, t('errors.invalidInput'), fieldErrors(parsed.error))
+      if (parsed.data.plan === 'byok' && !toMe(state.user).hasApiKey)
+        return fail(422, t('plans.byok.needsKey'), {
+          plan: [t('plans.byok.needsKey')]
+        })
+      state.user.plan = parsed.data.plan
+      state.user.subscription = null
+      return ok(toMe(state.user))
+    },
+    method: 'PATCH',
+    pattern: /^\/me\/plan$/
+  },
+  {
+    // A real backend would encrypt the key (AES-256-GCM); the POC keeps it
+    // in sessionStorage and stores only the last 4 characters.
+    handler: ({ body, state, t }) => {
+      const parsed = z
+        .object({
+          apiKey: z
+            .string()
+            .trim()
+            .regex(/^sk-or-[\w-]{16,200}$/, {
+              message: t('plans.byok.validation.format')
+            })
+        })
+        .strict()
+        .safeParse(body)
+      if (!parsed.success)
+        return fail(422, t('errors.invalidInput'), fieldErrors(parsed.error))
+      setApiKey(parsed.data.apiKey)
+      state.user.hasApiKey = true
+      state.user.apiKeyLast4 = parsed.data.apiKey.slice(-4)
+      state.user.plan = 'byok'
+      state.user.subscription = null
+      return ok(toMe(state.user))
+    },
+    method: 'PUT',
+    pattern: /^\/me\/api-key$/
+  },
+  {
+    handler: ({ state }) => {
+      clearApiKey()
+      state.user.hasApiKey = false
+      state.user.apiKeyLast4 = null
+      if (state.user.plan === 'byok') state.user.plan = 'free'
+      return ok(toMe(state.user))
+    },
+    method: 'DELETE',
+    pattern: /^\/me\/api-key$/
+  },
+
+  // ── billing (fake payment, Phase 5) ────────────────
+  {
+    handler: ({ body, state, t }) => {
+      const parsed = paymentSchema(t).safeParse(body)
+      if (!parsed.success)
+        return fail(422, t('errors.invalidInput'), fieldErrors(parsed.error))
+      // Card fields are validated, then dropped — nothing is stored
+      if (parsed.data.simulateDecline || parsed.data.cardNumber === DECLINED_TEST_CARD)
+        return fail(402, t('plans.payment.declined'))
+      const now = new Date()
+      const renews = new Date(now)
+      renews.setMonth(renews.getMonth() + 1)
+      state.user.plan = 'sub'
+      state.user.subscription = {
+        renewsAt: renews.toISOString(),
+        startedAt: now.toISOString()
+      }
+      return ok(toMe(state.user), 201)
+    },
+    method: 'POST',
+    pattern: /^\/billing\/subscribe$/
+  },
+  {
+    handler: ({ state, t }) => {
+      if (state.user.plan !== 'sub') return fail(409, t('plans.sub.notActive'))
+      state.user.plan = 'free'
+      state.user.subscription = null
+      return ok(toMe(state.user))
+    },
+    method: 'POST',
+    pattern: /^\/billing\/cancel$/
   },
 
   // ── transactions ───────────────────────────────────
@@ -210,8 +375,9 @@ const ROUTES: Route[] = [
 
   // ── sms ─────────────────────────────────────────────
   {
-    // Phase 3: users with an AI plan go through the AI tagger first
-    handler: ({ body, state, t }) => {
+    // AI plans: AI tagger first (batches of 10), regex parser + rule tagger
+    // for anything the AI couldn't answer. Then bills + real alerts.
+    handler: async ({ body, locale, state, t }) => {
       const parsed = z
         .object({
           messages: z
@@ -230,30 +396,52 @@ const ROUTES: Route[] = [
         return fail(422, t('errors.invalidInput'), fieldErrors(parsed.error))
 
       const now = new Date()
-      const { sms, transactions } = ingestSms(
-        parsed.data.messages.map((m) => ({
-          ...m,
-          receivedAt:
-            m.receivedAt && !Number.isNaN(Date.parse(m.receivedAt))
-              ? new Date(m.receivedAt)
-              : now
-        })),
-        state.transactions,
-        t
-      )
+      const messages = parsed.data.messages.map((m) => ({
+        ...m,
+        receivedAt:
+          m.receivedAt && !Number.isNaN(Date.parse(m.receivedAt))
+            ? new Date(m.receivedAt)
+            : now
+      }))
+
+      const aiTags: (AiTag | undefined)[] = []
+      let aiFallback = false
+      if (aiOn(state.user)) {
+        const context = taggerContext(state, now)
+        for (let i = 0; i < messages.length; i += AI_TAG_BATCH) {
+          const batch = messages.slice(i, i + AI_TAG_BATCH)
+          const res = await aiTag(state.user.plan, {
+            context,
+            locale,
+            messages: batch.map((m) => m.body)
+          })
+          if (!res.ok) {
+            aiFallback = true
+            break // AI unreachable: the rest go through the rules
+          }
+          aiTags.push(...res.data)
+          if (res.data.some((tag) => !tag)) aiFallback = true
+        }
+      }
+
+      const before = [...state.transactions]
+      const { sms, transactions } = ingestSms(messages, state.transactions, t, aiTags)
       state.sms.push(...sms)
       state.transactions.push(...transactions)
-      for (const bill of state.bills) {
-        const paid = transactions
-          .filter((tx) => tx.merchant === bill.merchant)
-          .at(-1)
-        if (paid && (!bill.lastPaidAt || paid.occurredAt > bill.lastPaidAt))
-          bill.lastPaidAt = paid.occurredAt
-      }
+      syncDetectedBills(state)
+      const notifications = triggerAfterIngest(state, before, transactions, t, locale, now)
+
+      const byAi = transactions.filter((r) => r.taggedBy === 'ai').length
       return ok(
         {
+          aiFallback,
           created: transactions.map((r) => toTransaction(r, t)),
-          ignored: sms.length - transactions.length
+          ignored: sms.length - transactions.length,
+          notifications: notifications
+            .filter((n) => visibleInMode(n.type, state.user.mode))
+            .map(toNotificationItem),
+          taggedBy:
+            byAi === 0 ? 'rules' : byAi === transactions.length ? 'ai' : 'mixed'
         },
         201
       )
@@ -262,7 +450,7 @@ const ROUTES: Route[] = [
     pattern: /^\/sms\/parse$/
   },
 
-  // ── budgets, goals, bills, notifications, insights ─
+  // ── budgets, goals, bills, insights ──────────────────
   {
     handler: ({ state }) => ok(listBudgets(state)),
     method: 'GET',
@@ -344,17 +532,6 @@ const ROUTES: Route[] = [
   {
     handler: ({ params, state }) =>
       ok(
-        listNotifications(
-          state,
-          z.coerce.number().min(1).max(50).catch(20).parse(params.limit)
-        )
-      ),
-    method: 'GET',
-    pattern: /^\/notifications$/
-  },
-  {
-    handler: ({ params, state }) =>
-      ok(
         insights(
           state,
           z.enum(['this', 'last']).catch('this').parse(params.range)
@@ -362,23 +539,123 @@ const ROUTES: Route[] = [
       ),
     method: 'GET',
     pattern: /^\/insights$/
+  },
+
+  // ── notifications ───────────────────────────────────
+  {
+    handler: ({ state }) => ok({ count: unreadCount(state) }),
+    method: 'GET',
+    pattern: /^\/notifications\/unread-count$/
+  },
+  {
+    handler: ({ params, state }) => {
+      const limit = z.coerce.number().min(1).max(50).catch(20).parse(params.limit)
+      const cursor = typeof params.cursor === 'string' ? params.cursor : undefined
+      const rows = visibleNotifications(state)
+      const start = cursor ? rows.findIndex((r) => r.id === cursor) + 1 : 0
+      const page = rows.slice(start, start + limit)
+      return ok<CursorPage<unknown>>({
+        items: page.map(toNotificationItem),
+        nextCursor: start + limit < rows.length ? page[page.length - 1].id : null
+      })
+    },
+    method: 'GET',
+    pattern: /^\/notifications$/
+  },
+  {
+    // Notification Simulator: build from current data, save to the inbox
+    handler: ({ body, locale, state, t }) => {
+      const parsed = z
+        .object({ type: z.string().refine(isNotificationType) })
+        .strict()
+        .safeParse(body)
+      if (!parsed.success || !isNotificationType(parsed.data.type))
+        return fail(422, t('errors.invalidInput'), parsed.success ? {} : fieldErrors(parsed.error))
+      return ok(toNotificationItem(sendNotification(state, parsed.data.type, t, locale)), 201)
+    },
+    method: 'POST',
+    pattern: /^\/notifications$/
+  },
+  {
+    handler: ({ state }) => {
+      const now = new Date().toISOString()
+      for (const n of state.notifications) n.readAt ??= now
+      return ok(undefined)
+    },
+    method: 'POST',
+    pattern: /^\/notifications\/read-all$/
+  },
+  {
+    handler: ({ match, state, t }) => {
+      const n = state.notifications.find((x) => x.id === match[1])
+      if (!n) return fail(404, t('errors.notFound'))
+      n.readAt ??= new Date().toISOString()
+      return ok(undefined)
+    },
+    method: 'PATCH',
+    pattern: /^\/notifications\/([^/]+)\/read$/
+  },
+
+  // ── advisor (Phase 4) ───────────────────────────────
+  {
+    handler: async ({ locale, state, t }) => {
+      const tip = await getTip(state, t, locale)
+      saveState(state) // cache
+      return ok(tip)
+    },
+    method: 'GET',
+    pattern: /^\/advisor\/tip$/
+  },
+  {
+    handler: async ({ locale, params, state, t }) => {
+      const range = z.enum(['this', 'last']).catch('this').parse(params.range)
+      const summary = await getSummary(state, range, t, locale)
+      saveState(state)
+      return ok(summary)
+    },
+    method: 'GET',
+    pattern: /^\/advisor\/summary$/
+  },
+  {
+    handler: ({ state }) => ok(chatHistory(state)),
+    method: 'GET',
+    pattern: /^\/advisor\/chat$/
+  },
+  {
+    handler: ({ state }) => {
+      state.advisor.chat = []
+      return ok(undefined)
+    },
+    method: 'DELETE',
+    pattern: /^\/advisor\/chat$/
   }
 ]
 
+/** The subscription counter resets on the 1st (Cairo time). */
+function rollUsageMonth(state: DemoState, now = new Date()) {
+  const month = usageMonthKey(now)
+  if (state.user.aiUsageMonth === month) return
+  state.user.aiUsageMonth = month
+  state.user.aiCallsThisMonth = 0
+  saveState(state)
+}
+
 /**
- * The POC "backend": same paths, shapes and status codes as the Route
- * Handlers in docs/dev/data-layer.md, but running in the browser on
- * localStorage. Swap `fetcher` back to HTTP to use a real API.
+ * The POC "backend": same paths, shapes and status codes as a real API, but
+ * running in the browser on localStorage. Swap `fetcher` back to HTTP to use
+ * a real API.
  */
-export function mockRequest(req: MockRequest): API<unknown> {
+export async function mockRequest(req: MockRequest): Promise<API<unknown>> {
   const t = getTranslator(req.locale)
   for (const route of ROUTES) {
     if (route.method !== req.method) continue
     const match = req.path.match(route.pattern)
     if (!match) continue
     const state = getState(req.locale)
-    const res = route.handler({
+    rollUsageMonth(state)
+    const res = await route.handler({
       body: req.body,
+      locale: req.locale,
       match,
       params: Object.fromEntries(
         Object.entries(req.params ?? {}).filter(
@@ -394,3 +671,42 @@ export function mockRequest(req: MockRequest): API<unknown> {
   }
   return fail(404, t('errors.notFound'))
 }
+
+/**
+ * Streaming endpoint (advisor chat): text deltas go to `onDelta` while the
+ * answer is written; resolves with the final API response.
+ */
+export async function mockStream(
+  req: MockRequest & {
+    onDelta: (text: string) => void
+    signal?: AbortSignal
+  }
+): Promise<API<unknown>> {
+  const t = getTranslator(req.locale)
+  if (req.method !== 'POST' || req.path !== '/advisor/chat')
+    return fail(404, t('errors.notFound'))
+  const parsed = z
+    .object({
+      message: z
+        .string()
+        .trim()
+        .min(1, { message: t('advisor.errors.empty') })
+        .max(500, { message: t('advisor.errors.tooLong') })
+    })
+    .safeParse(req.body)
+  if (!parsed.success)
+    return fail(422, t('errors.invalidInput'), fieldErrors(parsed.error))
+  const state = getState(req.locale)
+  rollUsageMonth(state)
+  const res = await askAdvisor(
+    state,
+    parsed.data.message,
+    t,
+    req.locale,
+    req.onDelta,
+    req.signal
+  )
+  if (res.success) saveState(state)
+  return res
+}
+

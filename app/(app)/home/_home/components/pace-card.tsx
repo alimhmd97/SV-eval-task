@@ -60,6 +60,9 @@ export function PaceCard({ month }: { month: MonthSummary }) {
             tone={month.state}
             value={(month.spentPiastres / month.budgetPiastres) * 100}
           />
+          <p className="mt-2 text-[13px] text-muted-foreground tabular-nums">
+            {t('projected', { amount: money(month.projectedPiastres) })}
+          </p>
         </>
       )}
       <p

@@ -8,6 +8,7 @@ import type { Transaction } from '@/query/transactions'
 import { formatTime } from '@/utils'
 
 import { SwipeRow } from '@/components/list/swipe-row'
+import { AiBadge } from '@/components/money/ai-badge'
 import { Amount } from '@/components/money/amount'
 import { CategoryIcon } from '@/components/money/category-icon'
 import { TagChip } from '@/components/money/tag-chip'
@@ -73,6 +74,7 @@ export function TransactionCard({
                 <TagChip kind="cost" value={tx.costTag} />
                 <TagChip kind="need" value={tx.needTag} />
                 <TagChip kind="action" value={tx.actionTag} />
+                {tx.taggedBy === 'ai' && <AiBadge />}
               </div>
               {tx.reason && (
                 <p className="mt-1.5 truncate text-[13px] text-muted-foreground">

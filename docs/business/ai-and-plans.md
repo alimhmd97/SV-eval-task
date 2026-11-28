@@ -8,7 +8,18 @@
 | `byok` | user's own OpenRouter key (encrypted at rest) | all AI features; OpenRouter bills the user |
 | `sub` | our server key | all AI features, capped at 50 chat questions / month |
 
-POC: the plan picker and key field work in the UI, but payment is a fake confirm screen.
+POC: the plan picker and key field work in the UI, but payment is fake (below).
+
+### Fake payment (POC, Phase 5)
+
+No real payment provider, no card data stored or sent anywhere. It only simulates the flow so the demo feels real.
+
+- **Free → sub:** Plans screen → "Subscribe" → payment bottom sheet (side panel on desktop): price (e.g. 99 EGP / month), a demo card form (number, expiry, CVC — prefilled with a test card like `4242 4242 4242 4242`, clearly labeled "Demo — no real charge"), sticky "Pay" button.
+- **Pay:** ~1.5s loading state, then success screen (check icon, "You're on Subscription", renewal date = today + 1 month) → plan saved to `user.plan = 'sub'` through the mock API (`ME.UPDATE`), with a toast.
+- **Simulate failure:** a "Simulate declined card" toggle (or test card `4000 0000 0000 0002`) shows the error state with "Try again", so both paths can be demoed.
+- **Cancel:** Plans → "Cancel subscription" → confirm sheet → back to `free`; AI features turn off.
+- **Validation:** Zod checks format only (16 digits, MM/YY in the future, 3 digits). Never call a card network, never persist the card fields (keep them in form state only).
+- **byok** needs no payment: just the key field (see Key security).
 
 ## Model routing
 

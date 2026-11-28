@@ -50,9 +50,7 @@ export function CardList<T>(props: Props<T>) {
 
   return (
     <div className="flex flex-col gap-4 pb-24">
-      {error && (
-        <ListError compact message={error.message} onRetry={onRetry} />
-      )}
+      {error && <ListError compact message={error.message} onRetry={onRetry} />}
       {group(items, groupBy).map(([label, list]) => (
         <section key={label || 'all'}>
           {label && (

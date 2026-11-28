@@ -18,7 +18,14 @@ export function BillCard({ bill }: { bill: Bill }) {
     <div className="flex items-center gap-3 rounded-2xl border bg-card p-4">
       <CategoryIcon category={bill.category} className="size-10 shrink-0" />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[15px] font-semibold">{bill.merchant}</p>
+        <p className="flex items-center gap-1.5 truncate text-[15px] font-semibold">
+          <span className="truncate">{bill.merchant}</span>
+          {bill.detected && (
+            <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[11px] font-medium text-accent-foreground">
+              {t('detected')}
+            </span>
+          )}
+        </p>
         <p className="text-[13px] text-muted-foreground tabular-nums">
           {t('usual', { amount: formatEGP(bill.usualAmountPiastres, locale) })}{' '}
           · {formatDate(bill.nextDueAt, locale)}

@@ -23,6 +23,8 @@ export type Transaction = {
   note: null | string
   occurredAt: string
   reason: string
+  /** 'ai' when an AI plan tagged it; 'rules' = regex parser + rule tagger. */
+  taggedBy: 'ai' | 'rules'
 }
 
 export type TransactionDetail = Transaction & { smsBody: null | string }

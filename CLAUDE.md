@@ -8,7 +8,7 @@ Quick reminders (details in AGENTS.md):
 
 - Build **one phase at a time** (see `docs/business/build-plan.md`). Stop and report when a phase is done.
 - **Front-end only.** No backend, no database: data comes from `data/seed.json` through the in-browser mock API (`lib/mock-api/`). See `docs/dev/data-layer.md`.
-- This is a **mobile app experience in a browser**, not a responsive website. No tables, no hover-only UI. Read `docs/dev/mobile-ux.md` before building any screen.
+- **Mobile app on small screens, normal web UI on desktop (≥ 1024px: sidebar + side panels).** No tables, no hover-only UI. Read `docs/dev/mobile-ux.md` before building any screen.
 - Copy the patterns in `docs/dev/` exactly (forms, data layer, lists, file structure).
 - Use **Bun**, never npm.
 - At the end of a task, run the **self-improve** skill: propose doc updates, apply only after approval, log in `docs/decisions.md`.

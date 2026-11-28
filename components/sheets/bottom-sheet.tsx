@@ -1,9 +1,15 @@
 'use client'
 
+import { X } from 'lucide-react'
+import { useLocale, useTranslations } from 'next-intl'
+
+import { useIsDesktop } from '@/hooks/use-is-desktop'
+
 import { cn } from '@/utils'
 
 import {
   Drawer,
+  DrawerClose,
   DrawerContent,
   DrawerDescription,
   DrawerHeader,
@@ -19,8 +25,9 @@ type Props = {
 }
 
 /**
- * The app's only "dialog": a vaul bottom sheet with a drag handle. Cancel is
- * drag-down or tapping the backdrop. Content scrolls inside the sheet.
+ * The app's only "dialog". Mobile: a vaul bottom sheet with a drag handle
+ * (cancel = drag down / tap backdrop). Desktop (≥ lg): the same content in a
+ * side panel on the end side with a close button. Content scrolls inside.
  */
 export function BottomSheet({
   children,
@@ -30,15 +37,31 @@ export function BottomSheet({
   open,
   title
 }: React.PropsWithChildren<Props>) {
+  const t = useTranslations('common')
+  const desktop = useIsDesktop()
+  const rtl = useLocale() === 'ar'
+  // End side: right in LTR, left in RTL
+  const side = desktop ? (rtl ? 'left' : 'right') : 'bottom'
+
   return (
-    <Drawer onOpenChange={onOpenChange} open={open}>
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>{title}</DrawerTitle>
-          {description ? (
-            <DrawerDescription>{description}</DrawerDescription>
-          ) : (
-            <DrawerDescription className="sr-only">{title}</DrawerDescription>
+    <Drawer direction={side} onOpenChange={onOpenChange} open={open}>
+      <DrawerContent side={side}>
+        <DrawerHeader className={cn(desktop && 'flex-row items-start gap-3')}>
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <DrawerTitle>{title}</DrawerTitle>
+            {description ? (
+              <DrawerDescription>{description}</DrawerDescription>
+            ) : (
+              <DrawerDescription className="sr-only">{title}</DrawerDescription>
+            )}
+          </div>
+          {desktop && (
+            <DrawerClose
+              aria-label={t('close')}
+              className="-me-2 flex size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
+            >
+              <X className="size-5" />
+            </DrawerClose>
           )}
         </DrawerHeader>
         <div

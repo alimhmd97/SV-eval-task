@@ -1,8 +1,8 @@
 import { cn } from '@/utils'
 
 /**
- * Phone-width column. On ≥ 768px it looks like a device preview: centered,
- * rounded, soft shadow. No separate desktop layout in the POC.
+ * Phone-width column for full-screen flows outside the app shell
+ * (onboarding). On ≥ 768px it becomes a centered card on a neutral page.
  */
 export function PhoneFrame({
   children,

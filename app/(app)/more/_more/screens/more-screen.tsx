@@ -1,7 +1,7 @@
 'use client'
 
 import { useQuery } from '@tanstack/react-query'
-import { BellRing, CreditCard, MessagesSquare, Settings } from 'lucide-react'
+import { Bell, BellRing, CreditCard, MessagesSquare, Settings } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 import { getMeQuery } from '@/query/me'
@@ -16,7 +16,6 @@ import { ModeToggle } from '../components/mode-toggle'
 export function MoreScreen() {
   const t = useTranslations('more')
   const tp = useTranslations('plans')
-  const tc = useTranslations('common')
   const { data: me } = useQuery(getMeQuery())
 
   return (
@@ -56,7 +55,11 @@ export function MoreScreen() {
 
         <ListGroup title={t('sections.ai')}>
           <ListRow
-            hint={me ? tp(`${me.plan}.name`) : undefined}
+            hint={
+              me
+                ? `${tp(`${me.plan}.name`)}${me.aiEnabled ? ` · ${tp('aiOn')}` : ''}`
+                : undefined
+            }
             href="/more/plans"
             icon={<CreditCard />}
             label={t('plan.label')}
@@ -64,14 +67,13 @@ export function MoreScreen() {
         </ListGroup>
 
         <ListGroup title={t('sections.tools')}>
-          {/* Notification Simulator: Phase 2 (docs/business/notifications.md) */}
           <ListRow
-            badge={
-              <span className="rounded-full bg-muted px-2.5 py-1 text-[12px] font-medium text-muted-foreground">
-                {tc('soon')}
-              </span>
-            }
-            disabled
+            href="/notifications"
+            icon={<Bell />}
+            label={t('inbox')}
+          />
+          <ListRow
+            href="/more/notifications-simulator"
             icon={<BellRing />}
             label={t('notificationsSimulator')}
           />
