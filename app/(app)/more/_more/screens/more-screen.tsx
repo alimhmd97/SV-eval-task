@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import {
   Bell,
   BellRing,
+  BookOpen,
   CreditCard,
   MessagesSquare,
   Settings
@@ -79,6 +80,11 @@ export function MoreScreen() {
             href="/more/notifications-simulator"
             icon={<BellRing />}
             label={t('notificationsSimulator')}
+          />
+          <ListRow
+            href="/overview"
+            icon={<BookOpen />}
+            label={t('projectOverview')}
           />
         </ListGroup>
         <RestartAppButton className="justify-center rounded-2xl border bg-card text-destructive" />

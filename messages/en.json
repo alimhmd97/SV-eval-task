@@ -457,6 +457,7 @@
       "simple": "Simple"
     },
     "notificationsSimulator": "Notification Simulator",
+    "projectOverview": "Project overview",
     "plan": {
       "label": "Plan"
     },
@@ -765,5 +766,16 @@
       "noSpending": "No spending recorded this month yet.",
       "overview": "This month you've spent {spent} so far."
     }
+  },
+  "overview": {
+    "docs": "Docs",
+    "heading": "Flous AI in three short reads",
+    "intro": "Start here",
+    "next": "Next",
+    "onThisPage": "On this page",
+    "openApp": "Open the app",
+    "previous": "Previous",
+    "subtitle": "What the product is, how the app works, and how the docs keep AI-written code consistent. No GitHub needed.",
+    "title": "Project overview"
   }
 }

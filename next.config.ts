@@ -12,7 +12,9 @@ const nextConfig: NextConfig = {
       '*.css': {
         as: '*.css',
         loaders: ['@tailwindcss/turbopack']
-      }
+      },
+      // `import text from './file.md?raw'` → the file as a string (/overview)
+      '*.md': { condition: { query: '?raw' }, type: 'text' }
     }
   }
 }
