@@ -8,7 +8,6 @@ import {
 } from './catalog'
 
 const empty: NotificationContext = {
-  ai: { cap: 50, resetAt: '2026-12-01T00:00:00.000Z', used: 0 },
   bigPayment: null,
   budgets: [],
   goal: null,
@@ -24,7 +23,6 @@ const empty: NotificationContext = {
     topCategory: null
   },
   nextBill: null,
-  reviewSubscription: null,
   tip: null
 }
 

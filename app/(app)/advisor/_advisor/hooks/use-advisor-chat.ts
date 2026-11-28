@@ -7,7 +7,6 @@ import { useTranslations } from 'next-intl'
 
 import { askAdvisorMutationOptions, getChatHistoryQuery } from '@/query/advisor'
 
-import { useBannerStore } from '@/stores/banner-store'
 
 /**
  * Chat state: saved history (query) + the question being answered and its
@@ -17,7 +16,6 @@ export function useAdvisorChat() {
   const t = useTranslations('advisor.errors')
   const history = useQuery(getChatHistoryQuery())
   const ask = useMutation(askAdvisorMutationOptions)
-  const push = useBannerStore((s) => s.push)
   const [pending, setPending] = useState<null | string>(null)
   const [streamed, setStreamed] = useState('')
   const [error, setError] = useState<null | string>(null)
@@ -41,7 +39,6 @@ export function useAdvisorChat() {
           signal: controller.current.signal
         })
         setAiFallback(!!res.data?.aiFallback)
-        if (res.data?.notification) push(res.data.notification)
         await history.refetch()
       } catch (e) {
         const data = (e as { response?: { data?: API } }).response?.data
@@ -51,7 +48,7 @@ export function useAdvisorChat() {
         setStreamed('')
       }
     },
-    [ask, history, push, t]
+    [ask, history, t]
   )
 
   const stop = useCallback(() => controller.current?.abort(), [])

@@ -20,7 +20,7 @@ import {
   crossedThreshold,
   percentUsed
 } from './thresholds'
-import { aiUsage, crossedCapWarning, usageMonthKey } from './usage'
+import { aiUsage, usageMonthKey } from './usage'
 
 describe('projection', () => {
   test('projects month-end spending from the daily rate', () => {
@@ -184,11 +184,6 @@ describe('AI usage', () => {
     })
     expect(aiUsage(50, 50).overCap).toBe(true)
     expect(aiUsage(3, 50).nearCap).toBe(false)
-  })
-
-  test('80% warning fires once', () => {
-    expect(crossedCapWarning(39, 40, 50)).toBe(true)
-    expect(crossedCapWarning(40, 41, 50)).toBe(false)
   })
 
   test('month key in Cairo time', () => {

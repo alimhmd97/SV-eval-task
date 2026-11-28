@@ -20,9 +20,3 @@ export function aiUsage(used: number, cap: number) {
     percent
   }
 }
-
-/** True when this question just crossed 80% of the cap (send ai_cap_80). */
-export const crossedCapWarning = (before: number, after: number, cap: number) =>
-  cap > 0 &&
-  (before / cap) * 100 < AI_CAP_WARNING_PERCENT &&
-  (after / cap) * 100 >= AI_CAP_WARNING_PERCENT

@@ -1,13 +1,11 @@
 import {
   Bell,
-  Bot,
   CalendarClock,
   ChartColumn,
   Gauge,
   Lightbulb,
   PiggyBank,
   ReceiptText,
-  Repeat,
   TriangleAlert,
   Zap
 } from 'lucide-react'
@@ -23,12 +21,10 @@ import { cn } from '@/utils'
 const ICONS: Record<IconName, typeof Bell> = {
   alert: TriangleAlert,
   bill: CalendarClock,
-  bot: Bot,
   chart: ChartColumn,
   gauge: Gauge,
   goal: PiggyBank,
   receipt: ReceiptText,
-  repeat: Repeat,
   tip: Lightbulb,
   zap: Zap
 }

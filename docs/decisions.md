@@ -2,6 +2,11 @@
 
 Approved changes to business rules, code patterns and agent rules — newest first. Written by the `self-improve` skill (`.claude/skills/self-improve/SKILL.md`) **after the user approves**. When a doc and this log disagree, the newest entry wins; fix the doc.
 
+## 2026-11-28 — Simulator only fakes what the demo can't trigger
+- **Decision:** the Notification Simulator has buttons only for date/schedule/threshold notifications (bill due in 3 days, missed bill, goal progress, goal behind, tip of the day, month summary, budget 80%, monthly over, big payment). `sms_captured`, `budget_100` and `pace_warning` keep firing when an SMS is added but have no button. Removed from the catalog entirely: `bill_due_1d` (repeats the 3-day one), `subscription_unused` (Review tag no longer filtered), `ai_cap_80` (plans skipped).
+- **Source:** user prompts "i need keep ony important and remove the others" and "sms_captured: no need to its button … faking it by buttons but still keep adding msg notifcation".
+- **Changed:** `lib/notifications/catalog.ts` (`SIMULATOR_TYPES`), `build.ts`, `lib/mock-api/handlers/notifications.ts`, `advisor.ts`, messages, `docs/business/notifications.md`, `docs/testing/08-notifications.md`
+
 ## 2026-11-28 — Fake payment for the paid plan
 - **Decision:** Phase 5 includes a fully simulated payment for `sub`: demo card form (test card prefilled, "no real charge"), pay → success or declined, cancel subscription. Card fields stay in form state only; plan saved via `ME.UPDATE`.
 - **Source:** user prompt "fake payment too add this to docs".

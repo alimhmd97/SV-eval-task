@@ -1,5 +1,3 @@
-import type { NotificationItem } from '@/query/notifications'
-
 export type AdviceSource = 'ai' | 'rules'
 
 /** `aiFallback`: an AI plan is on but the AI couldn't answer → rules. */
@@ -30,7 +28,6 @@ export type ChatHistory = {
 
 export type ChatReply = {
   aiFallback: boolean
-  notification: NotificationItem | null
   reply: ChatMessage
   usage: { cap: null | number; used: number }
 }

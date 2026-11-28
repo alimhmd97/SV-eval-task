@@ -6,7 +6,6 @@ import {
 
 /** Facts from the user's current data that notifications are built from. */
 export type NotificationContext = {
-  ai: { cap: number; resetAt: string; used: number }
   bigPayment: null | { amountPiastres: number; merchant: string; times: number }
   /** Category budgets, most used first. */
   budgets: {
@@ -41,28 +40,17 @@ export type NotificationContext = {
     topCategory: null | string
   }
   nextBill: null | { amountPiastres: number; merchant: string }
-  reviewSubscription: null | { amountPiastres: number; merchant: string }
   tip: null | string
 }
 
 type Builder = (ctx: NotificationContext) => NotificationParams | null
 
 const BUILDERS: Record<NotificationType, Builder> = {
-  ai_cap_80: ({ ai }) => ({
-    cap: ai.cap,
-    date: ai.resetAt,
-    used: Math.max(ai.used, Math.ceil(ai.cap * 0.8))
-  }),
   big_payment: ({ bigPayment }) =>
     bigPayment && {
       amount: bigPayment.amountPiastres,
       merchant: bigPayment.merchant,
       times: bigPayment.times
-    },
-  bill_due_1d: ({ nextBill }) =>
-    nextBill && {
-      amount: nextBill.amountPiastres,
-      merchant: nextBill.merchant
     },
   bill_due_3d: ({ nextBill }) =>
     nextBill && {
@@ -127,11 +115,6 @@ const BUILDERS: Record<NotificationType, Builder> = {
       amount: lastDebit.amountPiastres,
       merchant: lastDebit.merchant,
       tag: lastDebit.actionTag
-    },
-  subscription_unused: ({ reviewSubscription }) =>
-    reviewSubscription && {
-      amount: reviewSubscription.amountPiastres,
-      merchant: reviewSubscription.merchant
     },
   tip_of_day: ({ tip }) => (tip ? { text: tip } : null)
 }

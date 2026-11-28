@@ -35,7 +35,7 @@ import { newId } from '../ids'
 import { debitsBetween, sum, totalsBy } from './aggregates'
 import { isActiveBill } from './bills'
 import { adviceFacts, renderLine } from './facts'
-import { AI_CAP, listBills, listBudgets, toGoal } from './read-models'
+import { listBills, listBudgets, toGoal } from './read-models'
 
 import type { Translator } from '../translator'
 import type { DemoState, NotificationRecord, TransactionRecord } from '../types'
@@ -104,7 +104,6 @@ export function notificationContext(
         now
       )
   )
-  const sub = debits.find((r) => r.category === 'subscriptions')
   const goals = [...state.goals].sort((a, b) =>
     a.targetDate.localeCompare(b.targetDate)
   )
@@ -115,11 +114,6 @@ export function notificationContext(
   const facts = adviceFacts(state, now)
 
   return {
-    ai: {
-      cap: AI_CAP,
-      resetAt: startOfCairoMonth(now, 1).toISOString(),
-      used: state.user.aiCallsThisMonth
-    },
     bigPayment,
     budgets: listBudgets(state, now).map((b) => ({
       category: b.category,
@@ -162,9 +156,6 @@ export function notificationContext(
           amountPiastres: nextBill.usualAmountPiastres,
           merchant: nextBill.merchant
         }
-      : null,
-    reviewSubscription: sub
-      ? { amountPiastres: sub.amountPiastres, merchant: sub.merchant }
       : null,
     tip:
       state.advisor.tip?.value ??

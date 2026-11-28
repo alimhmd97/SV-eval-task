@@ -11,29 +11,17 @@ export const NOTIFICATION_TYPES = [
   'pace_warning',
   'big_payment',
   'bill_due_3d',
-  'bill_due_1d',
   'bill_missed',
-  'subscription_unused',
   'goal_progress',
   'goal_behind',
   'tip_of_day',
-  'month_summary',
-  'ai_cap_80'
+  'month_summary'
 ] as const
 
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number]
 
 export type NotificationIcon =
-  | 'alert'
-  | 'bill'
-  | 'bot'
-  | 'chart'
-  | 'gauge'
-  | 'goal'
-  | 'receipt'
-  | 'repeat'
-  | 'tip'
-  | 'zap'
+  'alert' | 'bill' | 'chart' | 'gauge' | 'goal' | 'receipt' | 'tip' | 'zap'
 
 export type NotificationParams = Record<string, number | string>
 
@@ -49,26 +37,12 @@ export type CatalogEntry = {
 }
 
 export const NOTIFICATION_CATALOG: Record<NotificationType, CatalogEntry> = {
-  ai_cap_80: {
-    deepLink: '/more/plans',
-    example: { cap: 50, date: '', used: 40 },
-    icon: 'bot',
-    modes: 'both',
-    type: 'ai_cap_80'
-  },
   big_payment: {
     deepLink: '/activity',
     example: { amount: 210_000, merchant: 'Carrefour', times: 3 },
     icon: 'zap',
     modes: 'detailed',
     type: 'big_payment'
-  },
-  bill_due_1d: {
-    deepLink: '/goals',
-    example: { amount: 55_000, merchant: 'WE Internet' },
-    icon: 'bill',
-    modes: 'both',
-    type: 'bill_due_1d'
   },
   bill_due_3d: {
     deepLink: '/goals',
@@ -145,13 +119,6 @@ export const NOTIFICATION_CATALOG: Record<NotificationType, CatalogEntry> = {
     modes: 'both',
     type: 'sms_captured'
   },
-  subscription_unused: {
-    deepLink: '/activity?tag=review',
-    example: { amount: 24_000, merchant: 'Netflix' },
-    icon: 'repeat',
-    modes: 'detailed',
-    type: 'subscription_unused'
-  },
   tip_of_day: {
     deepLink: '/home',
     example: { text: '' },
@@ -160,6 +127,23 @@ export const NOTIFICATION_CATALOG: Record<NotificationType, CatalogEntry> = {
     type: 'tip_of_day'
   }
 }
+
+/**
+ * These fire on their own when an SMS is added (real triggers in
+ * lib/mock-api/handlers/notifications.ts), so the simulator has no button
+ * for them. Every other type depends on a date or a schedule the demo can't
+ * reach, so it gets a button.
+ */
+const AUTO_ONLY = new Set<NotificationType>([
+  'budget_100',
+  'pace_warning',
+  'sms_captured'
+])
+
+/** Types with a trigger button in the Notification Simulator. */
+export const SIMULATOR_TYPES = NOTIFICATION_TYPES.filter(
+  (type) => !AUTO_ONLY.has(type)
+)
 
 export const isNotificationType = (value: string): value is NotificationType =>
   (NOTIFICATION_TYPES as readonly string[]).includes(value)

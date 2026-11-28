@@ -1,6 +1,6 @@
 import { aiChat, aiSummary, aiTip } from '@/lib/ai/client'
 import { answerQuestion, monthSummary, pickTip } from '@/lib/finance/advice'
-import { aiUsage, crossedCapWarning } from '@/lib/finance/usage'
+import { aiUsage } from '@/lib/finance/usage'
 
 import type {
   ChatHistory,
@@ -17,7 +17,6 @@ import { startOfCairoDay, startOfCairoMonth } from '@/utils/dates'
 import { newId } from '../ids'
 import { fail, ok } from '../respond'
 import { adviceFacts, aiContext, renderLine } from './facts'
-import { sendNotification } from './notifications'
 import { AI_CAP, aiOn } from './read-models'
 
 import type { Translator } from '../translator'
@@ -209,16 +208,10 @@ export async function askAdvisor(
   state.advisor.chat.push(reply)
   state.advisor.chat = state.advisor.chat.slice(-HISTORY_LIMIT)
 
-  const before = state.user.aiCallsThisMonth
-  state.user.aiCallsThisMonth = before + 1
-  const notification =
-    plan === 'sub' && crossedCapWarning(before, before + 1, AI_CAP)
-      ? sendNotification(state, 'ai_cap_80', t, locale, now)
-      : null
+  state.user.aiCallsThisMonth += 1
 
   return ok({
     aiFallback,
-    notification,
     reply: toChatMessage(reply),
     usage: usageOf(state)
   })

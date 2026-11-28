@@ -20,7 +20,7 @@
 - [ ] Simple mode only shows the notification types meant for Simple.
 
 ### Simulator
-- [ ] All 15 notification types are listed, each with an info popover saying when the real app would send it.
+- [ ] 9 notification types are listed (no button for Payment recorded, Budget reached or Spending too fast — they fire when you add an SMS), each with an info popover saying when the real app would send it.
 - [ ] Each "Send" button shows a banner and adds the notification to the inbox, with real numbers from your data.
 - [ ] "Play all" sends them 2 s apart, and Stop halts it.
 

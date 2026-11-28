@@ -676,26 +676,12 @@
         "short": "Right after a big payment",
         "when": "Sent right after a single payment above 2× the usual amount for its category."
       },
-      "bill_due_1d": {
-        "label": "Bill due tomorrow",
-        "title": "{merchant} due tomorrow",
-        "body": "About {amount}",
-        "short": "10:00, 1 day before",
-        "when": "Sent at 10:00, 1 day before a detected recurring bill's usual date."
-      },
       "bill_missed": {
         "label": "Bill maybe missed",
         "title": "Did you pay {merchant}?",
         "body": "No payment seen 3 days after the usual date",
         "short": "3 days after the usual date",
         "when": "Sent 3 days after a bill's usual date with no matching payment."
-      },
-      "subscription_unused": {
-        "label": "Unused subscription",
-        "title": "Still using {merchant}?",
-        "body": "{amount}/month — worth a review",
-        "short": "Once a month",
-        "when": "Sent once a month for a subscription tagged Review."
       },
       "goal_behind": {
         "label": "Behind on goal",
@@ -717,13 +703,6 @@
         "body": "You spent {spent} and saved {saved}",
         "short": "1st of the month, 09:00",
         "when": "Sent on the 1st of each month at 09:00 (AI)."
-      },
-      "ai_cap_80": {
-        "label": "AI questions at 80%",
-        "title": "{used} of {cap} AI questions used",
-        "body": "Resets on {date}",
-        "short": "At 80% of the monthly cap",
-        "when": "Sent when a subscriber reaches 80% of the monthly AI cap."
       }
     },
     "banner": {

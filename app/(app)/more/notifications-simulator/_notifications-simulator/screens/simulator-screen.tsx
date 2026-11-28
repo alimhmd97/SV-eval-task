@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 
 import {
   NOTIFICATION_CATALOG,
-  NOTIFICATION_TYPES,
+  SIMULATOR_TYPES,
   visibleInMode
 } from '@/lib/notifications/catalog'
 
@@ -17,12 +17,12 @@ import { Button } from '@/components/ui/button'
 import { SimulatorCard } from '../components/simulator-card'
 import { useSendNotification } from '../hooks/use-send-notification'
 
-/** Every notification in the catalog gets a trigger button (no real push). */
+/** A trigger button for each date/schedule-based notification (no real push). */
 export function SimulatorScreen() {
   const t = useTranslations('notifications.simulator')
   const { mode } = useMode()
   const { pending, playAll, playing, send, stop } = useSendNotification()
-  const available = NOTIFICATION_TYPES.filter((type) =>
+  const available = SIMULATOR_TYPES.filter((type) =>
     visibleInMode(type, mode)
   )
 
@@ -33,7 +33,7 @@ export function SimulatorScreen() {
           {t('intro')}
         </p>
         <ul className="flex flex-col gap-2">
-          {NOTIFICATION_TYPES.map((type) => (
+          {SIMULATOR_TYPES.map((type) => (
             <li key={type}>
               <SimulatorCard
                 active={!!playing && available[playing.index] === type}
