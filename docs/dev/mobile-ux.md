@@ -37,7 +37,7 @@ The user should forget they are in a browser. Design for a 390×844 phone first.
 
 | Web habit | Use instead |
 | --- | --- |
-| Table of rows | Card list (`lists-and-cards.md`) |
+| Table of rows | Card list (`lists-and-cards.md`); a real table only on desktop (≥ lg) |
 | Modal dialog | Bottom sheet (`vaul` Drawer) with drag handle, snap points |
 | Dropdown `<select>` | Bottom sheet with a tappable option list, or segmented control for ≤ 4 options |
 | Confirm dialog | Bottom sheet with a red primary action + Cancel |
@@ -110,4 +110,4 @@ On a wide screen, show a normal web app instead of a stretched phone:
 - Nav items live once in `components/shell/nav-items.ts`; both navs read them.
 - Layout switches with CSS (`lg:`) so there is no flash on load. Use `useIsDesktop()` (`hooks/use-is-desktop.ts`) only when JS must know (e.g. vaul `direction`). Its breakpoint must stay equal to Tailwind `lg`.
 - Hover states are fine on desktop (`hover:bg-muted`), but never the only way to reach an action.
-- Still no `<table>`: lists stay cards on every width.
+- **Data lists may become a real `<table>` on desktop** (e.g. Activity: Date · Merchant · Category · Tags · Amount · actions). Build it from `components/ui/table.tsx` (shadcn primitives, edge-admin look: rounded bordered box, bordered header columns), pass `wide` to `Screen` for a `lg:max-w-6xl` column, and switch with `useIsDesktop()`; mobile keeps the card list. Row click opens the same detail panel; edit/delete are visible buttons in the row (not hover-only). Same loading, empty and error states as the card list.

@@ -6,7 +6,7 @@
 
 ## Test checklist
 
-- [ ] The list shows transactions as cards, newest first, and loads more as you scroll.
+- [x] The list shows transactions newest first and loads more as you scroll (cards on mobile, a table on desktop).
 - [ ] Filter chips (All / Needs / Cut / Keep / Bills) filter the list.
 - [ ] The Filters sheet (date range and more) applies, and the filters stay in the URL after a reload.
 - [ ] Empty state: "No transactions here yet", with "Add your first SMS".

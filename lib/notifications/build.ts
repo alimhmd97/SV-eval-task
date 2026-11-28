@@ -26,7 +26,11 @@ export type NotificationContext = {
     amountPiastres: number
     merchant: string
   }
-  lastMonth: { monthStart: string; savedPiastres: number; spentPiastres: number }
+  lastMonth: {
+    monthStart: string
+    savedPiastres: number
+    spentPiastres: number
+  }
   missedBill: null | { merchant: string }
   month: {
     budgetPiastres: number
@@ -56,12 +60,20 @@ const BUILDERS: Record<NotificationType, Builder> = {
       times: bigPayment.times
     },
   bill_due_1d: ({ nextBill }) =>
-    nextBill && { amount: nextBill.amountPiastres, merchant: nextBill.merchant },
+    nextBill && {
+      amount: nextBill.amountPiastres,
+      merchant: nextBill.merchant
+    },
   bill_due_3d: ({ nextBill }) =>
-    nextBill && { amount: nextBill.amountPiastres, merchant: nextBill.merchant },
-  bill_missed: ({ missedBill }) => missedBill && { merchant: missedBill.merchant },
+    nextBill && {
+      amount: nextBill.amountPiastres,
+      merchant: nextBill.merchant
+    },
+  bill_missed: ({ missedBill }) =>
+    missedBill && { merchant: missedBill.merchant },
   budget_80: ({ budgets, month }) => {
-    const b = budgets.find((x) => x.percent >= 80 && x.percent < 100) ?? budgets[0]
+    const b =
+      budgets.find((x) => x.percent >= 80 && x.percent < 100) ?? budgets[0]
     return (
       b && {
         category: b.category,
@@ -81,8 +93,7 @@ const BUILDERS: Record<NotificationType, Builder> = {
       }
     )
   },
-  goal_behind: ({ goal }) =>
-    goal && { amount: goal.requiredMonthlyPiastres },
+  goal_behind: ({ goal }) => goal && { amount: goal.requiredMonthlyPiastres },
   goal_progress: ({ goal }) =>
     goal && {
       percent: Math.max(25, Math.floor(goal.percent / 25) * 25),

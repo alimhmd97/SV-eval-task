@@ -21,7 +21,12 @@ import {
 const key = <T extends readonly [string, ...string[]]>(values: T) =>
   z.preprocess(
     (v) =>
-      typeof v === 'string' ? v.trim().toLowerCase().replace(/[\s-]+/g, '_') : v,
+      typeof v === 'string'
+        ? v
+            .trim()
+            .toLowerCase()
+            .replace(/[\s-]+/g, '_')
+        : v,
     z.enum(values)
   )
 
@@ -101,8 +106,4 @@ export type AiTask = (typeof AI_TASKS)[number]
 
 /** Proxy error codes the browser maps to a fallback. */
 export type AiErrorCode =
-  | 'bad_request'
-  | 'invalid_output'
-  | 'no_key'
-  | 'no_model'
-  | 'upstream'
+  'bad_request' | 'invalid_output' | 'no_key' | 'no_model' | 'upstream'

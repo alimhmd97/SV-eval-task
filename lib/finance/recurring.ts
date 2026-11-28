@@ -41,9 +41,7 @@ const median = (values: number[]) => {
  * least 2 different months, on roughly the same day (± 4 days) and for a
  * similar amount (± 25% of the median).
  */
-export function detectRecurringBills(
-  rows: RecurringInput[]
-): RecurringBill[] {
+export function detectRecurringBills(rows: RecurringInput[]): RecurringBill[] {
   const byMerchant = new Map<string, RecurringInput[]>()
   for (const row of rows) {
     if (row.direction !== 'debit' || !RECURRING_CATEGORIES.has(row.category))

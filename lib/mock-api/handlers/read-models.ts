@@ -11,11 +11,7 @@ import type { Insights, InsightsRange } from '@/query/insights'
 import type { HomeSummary, Me } from '@/query/me'
 import type { Transaction } from '@/query/transactions'
 
-import {
-  cairoParts,
-  daysInMonth,
-  startOfCairoMonth
-} from '@/utils/dates'
+import { cairoParts, daysInMonth, startOfCairoMonth } from '@/utils/dates'
 
 import { dailyTotals, debitsBetween, sum, totalsBy } from './aggregates'
 

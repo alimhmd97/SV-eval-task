@@ -42,9 +42,7 @@ const markInCache = (
       data: page.data && {
         ...page.data,
         items: page.data.items.map((n) =>
-          match(n) && !n.readAt
-            ? { ...n, readAt: new Date().toISOString() }
-            : n
+          match(n) && !n.readAt ? { ...n, readAt: new Date().toISOString() } : n
         )
       }
     }))

@@ -4,10 +4,7 @@ import { aiTag } from '@/lib/ai/client'
 import { clearApiKey, setApiKey } from '@/lib/ai/key-store'
 import { AI_TAG_BATCH, type AiTag } from '@/lib/ai/schemas'
 import { usageMonthKey } from '@/lib/finance/usage'
-import {
-  isNotificationType,
-  visibleInMode
-} from '@/lib/notifications/catalog'
+import { isNotificationType, visibleInMode } from '@/lib/notifications/catalog'
 
 import {
   BUCKETS,
@@ -20,12 +17,7 @@ import {
 
 import { startOfCairoMonth } from '@/utils/dates'
 
-import {
-  askAdvisor,
-  chatHistory,
-  getSummary,
-  getTip
-} from './handlers/advisor'
+import { askAdvisor, chatHistory, getSummary, getTip } from './handlers/advisor'
 import { syncDetectedBills } from './handlers/bills'
 import {
   categoryAverages,
@@ -120,7 +112,9 @@ const paymentSchema = (t: Translator) =>
           const month = Number(m[1])
           const year = 2000 + Number(m[2])
           // Valid through the end of the expiry month
-          return month >= 1 && month <= 12 && Date.UTC(year, month, 1) > Date.now()
+          return (
+            month >= 1 && month <= 12 && Date.UTC(year, month, 1) > Date.now()
+          )
         },
         { message: t('plans.payment.validation.expiry') }
       ),
@@ -136,7 +130,8 @@ function taggerContext(state: DemoState, now: Date) {
   const merchantCountThisWeek: Record<string, number> = {}
   for (const r of state.transactions)
     if (r.direction === 'debit' && Date.parse(r.occurredAt) >= weekAgo)
-      merchantCountThisWeek[r.merchant] = (merchantCountThisWeek[r.merchant] ?? 0) + 1
+      merchantCountThisWeek[r.merchant] =
+        (merchantCountThisWeek[r.merchant] ?? 0) + 1
   return {
     categoryAvg30d: Object.fromEntries(
       [...avg.entries()].map(([k, v]) => [k, Math.round(v / 100)])
@@ -255,7 +250,10 @@ const ROUTES: Route[] = [
       if (!parsed.success)
         return fail(422, t('errors.invalidInput'), fieldErrors(parsed.error))
       // Card fields are validated, then dropped — nothing is stored
-      if (parsed.data.simulateDecline || parsed.data.cardNumber === DECLINED_TEST_CARD)
+      if (
+        parsed.data.simulateDecline ||
+        parsed.data.cardNumber === DECLINED_TEST_CARD
+      )
         return fail(402, t('plans.payment.declined'))
       const now = new Date()
       const renews = new Date(now)
@@ -425,11 +423,23 @@ const ROUTES: Route[] = [
       }
 
       const before = [...state.transactions]
-      const { sms, transactions } = ingestSms(messages, state.transactions, t, aiTags)
+      const { sms, transactions } = ingestSms(
+        messages,
+        state.transactions,
+        t,
+        aiTags
+      )
       state.sms.push(...sms)
       state.transactions.push(...transactions)
       syncDetectedBills(state)
-      const notifications = triggerAfterIngest(state, before, transactions, t, locale, now)
+      const notifications = triggerAfterIngest(
+        state,
+        before,
+        transactions,
+        t,
+        locale,
+        now
+      )
 
       const byAi = transactions.filter((r) => r.taggedBy === 'ai').length
       return ok(
@@ -549,14 +559,21 @@ const ROUTES: Route[] = [
   },
   {
     handler: ({ params, state }) => {
-      const limit = z.coerce.number().min(1).max(50).catch(20).parse(params.limit)
-      const cursor = typeof params.cursor === 'string' ? params.cursor : undefined
+      const limit = z.coerce
+        .number()
+        .min(1)
+        .max(50)
+        .catch(20)
+        .parse(params.limit)
+      const cursor =
+        typeof params.cursor === 'string' ? params.cursor : undefined
       const rows = visibleNotifications(state)
       const start = cursor ? rows.findIndex((r) => r.id === cursor) + 1 : 0
       const page = rows.slice(start, start + limit)
       return ok<CursorPage<unknown>>({
         items: page.map(toNotificationItem),
-        nextCursor: start + limit < rows.length ? page[page.length - 1].id : null
+        nextCursor:
+          start + limit < rows.length ? page[page.length - 1].id : null
       })
     },
     method: 'GET',
@@ -570,8 +587,17 @@ const ROUTES: Route[] = [
         .strict()
         .safeParse(body)
       if (!parsed.success || !isNotificationType(parsed.data.type))
-        return fail(422, t('errors.invalidInput'), parsed.success ? {} : fieldErrors(parsed.error))
-      return ok(toNotificationItem(sendNotification(state, parsed.data.type, t, locale)), 201)
+        return fail(
+          422,
+          t('errors.invalidInput'),
+          parsed.success ? {} : fieldErrors(parsed.error)
+        )
+      return ok(
+        toNotificationItem(
+          sendNotification(state, parsed.data.type, t, locale)
+        ),
+        201
+      )
     },
     method: 'POST',
     pattern: /^\/notifications$/
@@ -709,4 +735,3 @@ export async function mockStream(
   if (res.success) saveState(state)
   return res
 }
-

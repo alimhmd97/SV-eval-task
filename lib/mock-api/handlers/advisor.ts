@@ -43,7 +43,10 @@ export async function getTip(
 
   const facts = adviceFacts(state, now)
   if (ai) {
-    const res = await aiTip(state.user.plan, { context: aiContext(facts, t), locale })
+    const res = await aiTip(state.user.plan, {
+      context: aiContext(facts, t),
+      locale
+    })
     if (res.ok) {
       state.advisor.tip = { key, source: 'ai', value: res.data.tip }
       return { aiFallback: false, source: 'ai', text: res.data.tip }
@@ -72,12 +75,16 @@ export async function getSummary(
       : `${dayIndex(now)}:${state.transactions.length}`
   const key = `${range}:${period}:${locale}:${ai ? 'ai' : 'rules'}`
   const cached = state.advisor.summaries[range]
-  if (cached?.key === key) return { aiFallback: false, source: cached.source, ...cached.value }
+  if (cached?.key === key)
+    return { aiFallback: false, source: cached.source, ...cached.value }
 
   const facts = adviceFacts(state, now, offset)
   if (ai) {
     const res = await aiSummary(state.user.plan, {
-      context: { ...aiContext(facts, t), period: range === 'last' ? 'last month' : 'this month so far' },
+      context: {
+        ...aiContext(facts, t),
+        period: range === 'last' ? 'last month' : 'this month so far'
+      },
       locale
     })
     if (res.ok) {
@@ -209,5 +216,10 @@ export async function askAdvisor(
       ? sendNotification(state, 'ai_cap_80', t, locale, now)
       : null
 
-  return ok({ aiFallback, notification, reply: toChatMessage(reply), usage: usageOf(state) })
+  return ok({
+    aiFallback,
+    notification,
+    reply: toChatMessage(reply),
+    usage: usageOf(state)
+  })
 }

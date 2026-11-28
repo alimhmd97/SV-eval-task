@@ -1,7 +1,13 @@
 'use client'
 
 import { useQuery } from '@tanstack/react-query'
-import { Bell, BellRing, CreditCard, MessagesSquare, Settings } from 'lucide-react'
+import {
+  Bell,
+  BellRing,
+  CreditCard,
+  MessagesSquare,
+  Settings
+} from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 import { getMeQuery } from '@/query/me'
@@ -67,11 +73,7 @@ export function MoreScreen() {
         </ListGroup>
 
         <ListGroup title={t('sections.tools')}>
-          <ListRow
-            href="/notifications"
-            icon={<Bell />}
-            label={t('inbox')}
-          />
+          <ListRow href="/notifications" icon={<Bell />} label={t('inbox')} />
           <ListRow
             href="/more/notifications-simulator"
             icon={<BellRing />}

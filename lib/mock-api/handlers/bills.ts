@@ -10,7 +10,10 @@ import type { DemoState } from '../types'
  */
 export function syncDetectedBills(state: DemoState) {
   const found = detectRecurringBills(
-    state.transactions.map((r) => ({ ...r, occurredAt: new Date(r.occurredAt) }))
+    state.transactions.map((r) => ({
+      ...r,
+      occurredAt: new Date(r.occurredAt)
+    }))
   )
   const added: string[] = []
   for (const bill of found) {
@@ -19,7 +22,8 @@ export function syncDetectedBills(state: DemoState) {
     )
     const paidAt = bill.lastPaidAt.toISOString()
     if (known) {
-      if (!known.lastPaidAt || paidAt > known.lastPaidAt) known.lastPaidAt = paidAt
+      if (!known.lastPaidAt || paidAt > known.lastPaidAt)
+        known.lastPaidAt = paidAt
       continue
     }
     state.bills.push({

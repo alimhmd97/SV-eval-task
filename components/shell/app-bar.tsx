@@ -12,13 +12,16 @@ export type AppBarProps = {
   /** Back target; shows a back arrow instead of the large title style. */
   backHref?: string
   title: React.ReactNode
+  /** Desktop: use a wider column (data tables). Mobile is unchanged. */
+  wide?: boolean
 }
 
 export function AppBar({
   actions,
   backHref,
   scrolled,
-  title
+  title,
+  wide
 }: AppBarProps & { scrolled?: boolean }) {
   const t = useTranslations('common')
 
@@ -31,7 +34,12 @@ export function AppBar({
           : 'border-b border-transparent bg-background'
       )}
     >
-      <div className="mx-auto flex h-14 w-full max-w-3xl items-center gap-1 px-2 lg:h-16 lg:px-4">
+      <div
+        className={cn(
+          'mx-auto flex h-14 w-full max-w-3xl items-center gap-1 px-2 lg:h-16 lg:px-4',
+          wide && 'lg:max-w-6xl'
+        )}
+      >
         {backHref ? (
           <Link
             aria-label={t('back')}

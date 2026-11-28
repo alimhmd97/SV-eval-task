@@ -20,7 +20,9 @@ export function ChatBubble({
   const t = useTranslations('advisor.source')
 
   return (
-    <div className={cn('flex flex-col gap-1', mine ? 'items-end' : 'items-start')}>
+    <div
+      className={cn('flex flex-col gap-1', mine ? 'items-end' : 'items-start')}
+    >
       <p
         className={cn(
           'max-w-[85%] rounded-3xl px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-line',

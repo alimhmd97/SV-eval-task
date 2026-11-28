@@ -19,9 +19,10 @@ const GAP_MS = 2000
 export function useSendNotification() {
   const create = useMutation(createNotificationMutationOptions)
   const push = useBannerStore((s) => s.push)
-  const [playing, setPlaying] = useState<null | { index: number; total: number }>(
-    null
-  )
+  const [playing, setPlaying] = useState<null | {
+    index: number
+    total: number
+  }>(null)
   const stopRef = useRef(false)
 
   const send = useCallback(

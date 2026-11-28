@@ -32,7 +32,10 @@ type Options = {
   signal?: AbortSignal
 }
 
-const request = ({ json, key, messages, model, signal }: Options, stream: boolean) =>
+const request = (
+  { json, key, messages, model, signal }: Options,
+  stream: boolean
+) =>
   fetch(`${baseUrl()}/chat/completions`, {
     body: JSON.stringify({
       messages,
@@ -62,8 +65,7 @@ export function logUsage(task: string, model: string, usage?: Usage) {
 /** One non-streaming completion → the message text + usage. */
 export async function complete(options: Options) {
   const res = await request(options, false)
-  if (!res.ok)
-    throw new OpenRouterError(`OpenRouter ${res.status}`, res.status)
+  if (!res.ok) throw new OpenRouterError(`OpenRouter ${res.status}`, res.status)
   const body = (await res.json()) as {
     choices?: { message?: { content?: string } }[]
     usage?: Usage

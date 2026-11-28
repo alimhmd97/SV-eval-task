@@ -22,7 +22,9 @@ export function SimulatorScreen() {
   const t = useTranslations('notifications.simulator')
   const { mode } = useMode()
   const { pending, playAll, playing, send, stop } = useSendNotification()
-  const available = NOTIFICATION_TYPES.filter((type) => visibleInMode(type, mode))
+  const available = NOTIFICATION_TYPES.filter((type) =>
+    visibleInMode(type, mode)
+  )
 
   return (
     <Screen backHref="/more" title={t('title')} transition="push">
@@ -49,7 +51,8 @@ export function SimulatorScreen() {
         {playing ? (
           <Button className="h-12 w-full" onClick={stop} variant="outline">
             <Square className="size-4" />
-            {t('stop')} · {t('playing', { current: playing.index + 1, total: playing.total })}
+            {t('stop')} ·{' '}
+            {t('playing', { current: playing.index + 1, total: playing.total })}
           </Button>
         ) : (
           <Button

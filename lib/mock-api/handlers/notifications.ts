@@ -7,7 +7,10 @@ import {
   crossedThreshold
 } from '@/lib/finance/thresholds'
 import { usageMonthKey } from '@/lib/finance/usage'
-import { buildNotification, type NotificationContext } from '@/lib/notifications/build'
+import {
+  buildNotification,
+  type NotificationContext
+} from '@/lib/notifications/build'
 import {
   NOTIFICATION_MONEY_PARAMS,
   type NotificationParams,
@@ -136,7 +139,10 @@ export function notificationContext(
       : null,
     lastMonth: {
       monthStart: startOfCairoMonth(now, -1).toISOString(),
-      savedPiastres: Math.max(0, state.user.monthlyBudgetPiastres - lastMonthSpent),
+      savedPiastres: Math.max(
+        0,
+        state.user.monthlyBudgetPiastres - lastMonthSpent
+      ),
       spentPiastres: lastMonthSpent
     },
     missedBill: missed ? { merchant: missed.merchant } : null,
@@ -149,7 +155,10 @@ export function notificationContext(
       topCategory: facts.month.topCategory
     },
     nextBill: nextBill
-      ? { amountPiastres: nextBill.usualAmountPiastres, merchant: nextBill.merchant }
+      ? {
+          amountPiastres: nextBill.usualAmountPiastres,
+          merchant: nextBill.merchant
+        }
       : null,
     reviewSubscription: sub
       ? { amountPiastres: sub.amountPiastres, merchant: sub.merchant }
@@ -226,7 +235,8 @@ const once = (state: DemoState, key: string) => {
 }
 
 /** ISO week-ish key: pace warnings go out at most once a week. */
-const weekKey = (now: Date) => `${now.getUTCFullYear()}-w${Math.floor(now.getTime() / (7 * DAY))}`
+const weekKey = (now: Date) =>
+  `${now.getUTCFullYear()}-w${Math.floor(now.getTime() / (7 * DAY))}`
 
 /**
  * Real triggers after new SMS are saved (what the real app would push):
@@ -245,18 +255,26 @@ export function triggerAfterIngest(
   const monthStart = startOfCairoMonth(now)
   const month = usageMonthKey(now)
   const fresh = added.filter(
-    (r) => r.direction === 'debit' && Date.parse(r.occurredAt) >= monthStart.getTime()
+    (r) =>
+      r.direction === 'debit' &&
+      Date.parse(r.occurredAt) >= monthStart.getTime()
   )
   if (!fresh.length) return out
 
   // Payment recorded: only for a live SMS, not a bulk import
-  const last = [...fresh].sort((a, b) => a.occurredAt.localeCompare(b.occurredAt)).at(-1)!
+  const last = [...fresh]
+    .sort((a, b) => a.occurredAt.localeCompare(b.occurredAt))
+    .at(-1)!
   if (added.length <= 3)
     out.push(
       createNotification(
         state,
         'sms_captured',
-        { amount: last.amountPiastres, merchant: last.merchant, tag: last.actionTag },
+        {
+          amount: last.amountPiastres,
+          merchant: last.merchant,
+          tag: last.actionTag
+        },
         t,
         locale,
         now
@@ -284,19 +302,22 @@ export function triggerAfterIngest(
   const p = cairoParts(now)
   const daysLeft = daysInMonth(p.year, p.month) - p.day + 1
   const spentBefore = new Map(
-    totalsBy(debitsBetween(before, monthStart), 'category').map((c) => [c.key, c.totalPiastres])
-  )
-  const spentAfter = new Map(
-    totalsBy(debitsBetween(state.transactions, monthStart), 'category').map((c) => [
+    totalsBy(debitsBetween(before, monthStart), 'category').map((c) => [
       c.key,
       c.totalPiastres
     ])
+  )
+  const spentAfter = new Map(
+    totalsBy(debitsBetween(state.transactions, monthStart), 'category').map(
+      (c) => [c.key, c.totalPiastres]
+    )
   )
   for (const budget of state.budgets) {
     const b = spentBefore.get(budget.category) ?? 0
     const a = spentAfter.get(budget.category) ?? 0
     const level = crossedThreshold(b, a, budget.monthlyLimitPiastres)
-    if (!level || !once(state, `budget_${level}:${budget.category}:${month}`)) continue
+    if (!level || !once(state, `budget_${level}:${budget.category}:${month}`))
+      continue
     out.push(
       createNotification(
         state,
@@ -362,7 +383,9 @@ export function triggerAfterIngest(
   return out
 }
 
-export const toNotificationItem = (row: NotificationRecord): NotificationItem => ({
+export const toNotificationItem = (
+  row: NotificationRecord
+): NotificationItem => ({
   ...row
 })
 
@@ -370,9 +393,11 @@ export const toNotificationItem = (row: NotificationRecord): NotificationItem =>
 export function visibleNotifications(state: DemoState) {
   return [...state.notifications]
     .filter((n) => visibleInMode(n.type, state.user.mode))
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id))
+    .sort(
+      (a, b) =>
+        b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id)
+    )
 }
 
 export const unreadCount = (state: DemoState) =>
   visibleNotifications(state).filter((n) => !n.readAt).length
-

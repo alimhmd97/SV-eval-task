@@ -7,6 +7,11 @@ Approved changes to business rules, code patterns and agent rules — newest fir
 - **Source:** user prompt "fake payment too add this to docs".
 - **Changed:** `docs/business/ai-and-plans.md` ("Fake payment"), `docs/business/build-plan.md` (Phase 5)
 
+## 2026-11-28 — Real tables on desktop, cards on mobile
+- **Decision:** "no tables" applies to mobile (< lg) only. On desktop a data list may render as a real `<table>` so the web feels like a website and mobile feels like an app. First use: Activity (`transactions-table.tsx`), switched with `useIsDesktop()`; row click opens the detail panel, edit/delete are visible row buttons.
+- **Source:** user prompt "i was want no table for mobile sizes so user feel its web at web and mobile at mobile … fix it at doc and add the table at web".
+- **Changed:** `AGENTS.md` (rule 2), `CLAUDE.md`, `docs/dev/mobile-ux.md` (patterns table + Desktop section), `docs/dev/lists-and-cards.md` (rules)
+
 ## 2026-11-28 — Mobile app on small screens, normal web UI on desktop
 - **Decision:** below 1024px keep the native-app shell (bottom tabs, bottom sheets). From `lg` (1024px) show a web layout: start-side sidebar, content centered at `max-w-3xl`, sheets open as end-side panels. Replaces "always a phone-width column on desktop".
 - **Source:** user prompt "i wanna mobile screen when small screen but at web keep it web ui normal".

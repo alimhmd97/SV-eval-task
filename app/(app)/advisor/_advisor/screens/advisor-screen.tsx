@@ -95,7 +95,11 @@ export function AdvisorScreen() {
               {lock && <ChatLocked lock={lock} />}
 
               {messages.map((m) => (
-                <ChatBubble key={m.id} mine={m.role === 'user'} source={m.source}>
+                <ChatBubble
+                  key={m.id}
+                  mine={m.role === 'user'}
+                  source={m.source}
+                >
                   {m.text}
                 </ChatBubble>
               ))}

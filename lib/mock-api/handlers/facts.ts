@@ -8,12 +8,7 @@ import { percentUsed } from '@/lib/finance/thresholds'
 
 import type { Locale } from '@/types/enums'
 
-import {
-  cairoParts,
-  daysInMonth,
-  formatEGP,
-  startOfCairoMonth
-} from '@/utils'
+import { cairoParts, daysInMonth, formatEGP, startOfCairoMonth } from '@/utils'
 
 import { debitsBetween, sum, totalsBy } from './aggregates'
 import { listBills, toGoal } from './read-models'
@@ -72,13 +67,18 @@ export function adviceFacts(
     budgetsOver: state.budgets
       .map((b) => ({
         category: b.category,
-        percent: percentUsed(spentBy.get(b.category) ?? 0, b.monthlyLimitPiastres)
+        percent: percentUsed(
+          spentBy.get(b.category) ?? 0,
+          b.monthlyLimitPiastres
+        )
       }))
       .filter((b) => b.percent >= 90)
       .sort((a, b) => b.percent - a.percent),
     categories,
     delivery: {
-      avgPiastres: delivery.length ? Math.round(sum(delivery) / delivery.length) : 0,
+      avgPiastres: delivery.length
+        ? Math.round(sum(delivery) / delivery.length)
+        : 0,
       countThisWeek: delivery.length
     },
     goal: goal && {
@@ -88,7 +88,11 @@ export function adviceFacts(
       requiredMonthlyPiastres: goal.requiredMonthlyPiastres
     },
     lastMonthPiastres: sum(
-      debitsBetween(state.transactions, startOfCairoMonth(now, offset - 1), from)
+      debitsBetween(
+        state.transactions,
+        startOfCairoMonth(now, offset - 1),
+        from
+      )
     ),
     month: {
       budgetPiastres: budget,
@@ -130,7 +134,11 @@ export function aiContext(facts: AdviceFacts, t: Translator) {
     })),
     categoriesThisMonth: facts.categories
       .slice(0, 6)
-      .map((c) => ({ category: label(c.key), count: c.count, egp: egp(c.totalPiastres) })),
+      .map((c) => ({
+        category: label(c.key),
+        count: c.count,
+        egp: egp(c.totalPiastres)
+      })),
     dayOfMonth: facts.month.dayOfMonth,
     daysLeft: facts.month.daysLeft,
     deliveryOrdersLast7Days: facts.delivery.countThisWeek,

@@ -80,7 +80,6 @@ export function billMissed(
   const due = lastDueDate(bill.dayOfMonth, now)
   const late = cairoDaysBetween(due, now)
   if (late < BILL_MISSED_AFTER_DAYS) return null
-  const paid =
-    !!bill.lastPaidAt && cairoDaysBetween(bill.lastPaidAt, due) <= 5
+  const paid = !!bill.lastPaidAt && cairoDaysBetween(bill.lastPaidAt, due) <= 5
   return paid ? null : { daysLate: late, dueAt: due }
 }

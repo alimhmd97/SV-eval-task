@@ -32,9 +32,7 @@ export function ApiKeyCard({ me }: { me: Me }) {
         <div className="min-w-0 flex-1">
           <p className="text-[15px] font-medium">{tm('label')}</p>
           <p className="truncate text-[13px] text-muted-foreground" dir="ltr">
-            {active
-              ? t('saved', { masked: `…${me.apiKeyLast4}` })
-              : tm('none')}
+            {active ? t('saved', { masked: `…${me.apiKeyLast4}` }) : tm('none')}
           </p>
         </div>
       </div>

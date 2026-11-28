@@ -15,14 +15,12 @@ export const getTipQuery = () =>
   })
 
 export const getMonthSummaryQuery = (range: 'last' | 'this') =>
-  queryOptions<API<MonthSummaryAdvice>, Error, MonthSummaryAdvice | undefined>(
-    {
-      queryFn: () => fetcher(ENDPOINTS.ADVISOR.SUMMARY, { params: { range } }),
-      queryKey: ['advisor', 'summary', range],
-      select: (res) => res.data,
-      staleTime: 10 * 60_000
-    }
-  )
+  queryOptions<API<MonthSummaryAdvice>, Error, MonthSummaryAdvice | undefined>({
+    queryFn: () => fetcher(ENDPOINTS.ADVISOR.SUMMARY, { params: { range } }),
+    queryKey: ['advisor', 'summary', range],
+    select: (res) => res.data,
+    staleTime: 10 * 60_000
+  })
 
 export const getChatHistoryQuery = () =>
   queryOptions<API<ChatHistory>, Error, ChatHistory | undefined>({

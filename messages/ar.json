@@ -150,6 +150,11 @@
       "delete": "حذف",
       "edit": "تعديل"
     },
+    "table": {
+      "actions": "إجراءات",
+      "amount": "المبلغ",
+      "merchant": "التاجر"
+    },
     "delete": {
       "confirm": "حذف",
       "description": "سيتم حذف عملية {merchant} من ميزانياتك.",

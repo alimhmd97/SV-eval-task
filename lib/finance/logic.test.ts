@@ -284,7 +284,10 @@ describe('advice', () => {
   test('answers come from the numbers', () => {
     const lines = answerQuestion('where did I spend most?', facts)
     expect(lines[0].key).toBe('spendingIntro')
-    expect(lines[1].params).toMatchObject({ category: 'food_delivery', rank: 1 })
+    expect(lines[1].params).toMatchObject({
+      category: 'food_delivery',
+      rank: 1
+    })
     expect(answerQuestion('how is my goal', facts)[0].key).toBe('goal')
   })
 })

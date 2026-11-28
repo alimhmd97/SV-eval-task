@@ -289,7 +289,7 @@ export function ActivityScreen() {
 
 ## Rules
 
-- Never `<table>`. If data has many attributes, show the 3–4 that matter on the card and the rest in the detail sheet.
+- Never `<table>` on mobile (< lg). On desktop a data list may render as a table (see `mobile-ux.md` → Desktop; example: `app/(app)/activity/_activity/components/transactions-table.tsx`). On cards: if data has many attributes, show the 3–4 that matter on the card and the rest in the detail sheet.
 - Every list: skeleton, empty state, error with retry, pull-to-refresh, infinite scroll.
 - Swipe actions must also be reachable without swiping (long-press sheet or detail sheet buttons) for accessibility.
 - Keep scroll position when coming back from a detail sheet (sheets don't navigate away).

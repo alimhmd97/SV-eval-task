@@ -89,7 +89,11 @@ export function applicableTips(f: AdviceFacts): AdviceLine[] {
       params: { amount: sub.amountPiastres, merchant: sub.merchant }
     })
 
-  if (f.goal && !f.goal.reached && f.month.savingPiastres < f.goal.requiredMonthlyPiastres)
+  if (
+    f.goal &&
+    !f.goal.reached &&
+    f.month.savingPiastres < f.goal.requiredMonthlyPiastres
+  )
     tips.push({
       key: 'goalGap',
       params: { amount: f.goal.requiredMonthlyPiastres, name: f.goal.name }
@@ -172,12 +176,7 @@ export function monthSummary(f: AdviceFacts): {
 }
 
 export type AdvisorIntent =
-  | 'bills'
-  | 'budget'
-  | 'goal'
-  | 'overview'
-  | 'save'
-  | 'spending'
+  'bills' | 'budget' | 'goal' | 'overview' | 'save' | 'spending'
 
 const INTENTS: [AdvisorIntent, RegExp][] = [
   ['save', /sav|cut|reduce|وفر|توفير|اوفر|أوفر|اقلل|أقلل|قلل/i],
@@ -249,7 +248,10 @@ export function answerQuestion(question: string, f: AdviceFacts): AdviceLine[] {
       params: { category: c.key, rank: i + 1, total: c.totalPiastres }
     }))
     return lines.length
-      ? [{ key: 'spendingIntro', params: { spent: month.spentPiastres } }, ...lines]
+      ? [
+          { key: 'spendingIntro', params: { spent: month.spentPiastres } },
+          ...lines
+        ]
       : [{ key: 'noSpending', params: {} }]
   }
   if (intent === 'budget') return [pace]

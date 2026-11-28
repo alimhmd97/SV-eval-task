@@ -17,7 +17,8 @@ import {
  * way a real backend would call its AI service. Every failure resolves to
  * `{ ok: false }` so callers fall back to the regex parser / rules.
  */
-export type AiResult<T> = { data: T; ok: true } | { code: AiErrorCode; ok: false }
+export type AiResult<T> =
+  { data: T; ok: true } | { code: AiErrorCode; ok: false }
 
 const headers = (plan: Plan): Record<string, string> => {
   const key = plan === 'byok' ? getApiKey() : null
@@ -27,7 +28,12 @@ const headers = (plan: Plan): Record<string, string> => {
   }
 }
 
-async function post(task: string, plan: Plan, body: unknown, signal?: AbortSignal) {
+async function post(
+  task: string,
+  plan: Plan,
+  body: unknown,
+  signal?: AbortSignal
+) {
   return fetch(`/api/ai/${task}`, {
     body: JSON.stringify(body),
     headers: headers(plan),
@@ -37,7 +43,9 @@ async function post(task: string, plan: Plan, body: unknown, signal?: AbortSigna
 }
 
 const codeOf = async (res: Response): Promise<AiErrorCode> => {
-  const body = (await res.json().catch(() => null)) as { code?: AiErrorCode } | null
+  const body = (await res.json().catch(() => null)) as {
+    code?: AiErrorCode
+  } | null
   return body?.code ?? 'upstream'
 }
 
@@ -102,7 +110,9 @@ export async function aiChat(
       text += delta
       onDelta(delta)
     }
-    return text.trim() ? { data: text, ok: true } : { code: 'invalid_output', ok: false }
+    return text.trim()
+      ? { data: text, ok: true }
+      : { code: 'invalid_output', ok: false }
   } catch {
     return { code: 'upstream', ok: false }
   }

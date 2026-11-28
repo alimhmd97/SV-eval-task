@@ -36,8 +36,7 @@ const MODEL_ENV: Record<AiTask, string | undefined> = {
 }
 
 export type TaskResult<T> =
-  | { code: AiErrorCode; ok: false; status: number }
-  | { data: T; ok: true }
+  { code: AiErrorCode; ok: false; status: number } | { data: T; ok: true }
 
 const fail = (code: AiErrorCode, status: number) =>
   ({ code, ok: false, status }) as const
@@ -85,10 +84,14 @@ async function runJson<T>(
       logUsage(task, model, usage)
       const data = validate(extractJson(content))
       if (data !== null) return { data, ok: true }
-      devWarn(`${task} attempt ${attempt + 1}: invalid output → ${content.slice(0, 400)}`)
+      devWarn(
+        `${task} attempt ${attempt + 1}: invalid output → ${content.slice(0, 400)}`
+      )
     } catch (error) {
       const status = error instanceof OpenRouterError ? error.status : 0
-      devWarn(`${task} attempt ${attempt + 1}: ${status || 'network'} ${(error as Error).message}`)
+      devWarn(
+        `${task} attempt ${attempt + 1}: ${status || 'network'} ${(error as Error).message}`
+      )
       // Bad key / no credit won't fix itself on retry
       if (status === 401 || status === 402 || status === 403)
         return fail('upstream', status)
@@ -120,7 +123,10 @@ export function runTag(key: string, input: z.infer<typeof tagRequestSchema>) {
     ],
     (value) => {
       const parsed = tagResponseSchema.safeParse(value)
-      if (!parsed.success || parsed.data.results.length !== input.messages.length)
+      if (
+        !parsed.success ||
+        parsed.data.results.length !== input.messages.length
+      )
         return null
       // Per-message validation: one bad item falls back alone, not the batch
       return parsed.data.results.map((r) => {

@@ -133,7 +133,9 @@ export function AddSmsSheet() {
               {t('result.added', { count: result.created.length })}
               {result.created.length > 0 && (
                 <span className="mt-0.5 flex items-center gap-1 text-[13px] font-normal text-muted-foreground">
-                  {result.taggedBy !== 'rules' && <Sparkles className="size-3.5 text-primary" />}
+                  {result.taggedBy !== 'rules' && (
+                    <Sparkles className="size-3.5 text-primary" />
+                  )}
                   {t(`result.taggedBy.${result.taggedBy}`)}
                 </span>
               )}

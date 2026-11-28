@@ -35,15 +35,15 @@ export function HomeScreen() {
     <Screen
       actions={
         <>
-        <InboxBell />
-        <button
-          aria-label={t('addSms')}
-          className="flex size-11 items-center justify-center rounded-full transition active:bg-muted"
-          onClick={() => openAddSms(true)}
-          type="button"
-        >
-          <MessageSquarePlus className="size-6" />
-        </button>
+          <InboxBell />
+          <button
+            aria-label={t('addSms')}
+            className="flex size-11 items-center justify-center rounded-full transition active:bg-muted"
+            onClick={() => openAddSms(true)}
+            type="button"
+          >
+            <MessageSquarePlus className="size-6" />
+          </button>
         </>
       }
       title={t('title')}

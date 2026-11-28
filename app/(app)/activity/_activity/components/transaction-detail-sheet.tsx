@@ -99,11 +99,7 @@ export function TransactionDetailSheet({
             <Row
               label={t('detail.taggedBy')}
               value={
-                current.taggedBy === 'ai' ? (
-                  <AiBadge />
-                ) : (
-                  t('taggedBy.rules')
-                )
+                current.taggedBy === 'ai' ? <AiBadge /> : t('taggedBy.rules')
               }
             />
             <Row

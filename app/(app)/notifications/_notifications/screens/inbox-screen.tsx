@@ -27,7 +27,9 @@ export function InboxScreen() {
   const t = useTranslations('notifications.inbox')
   const tc = useTranslations('common')
   const locale = useLocale()
-  const list = useInfiniteList<NotificationItem>(getNotificationsInfiniteQuery())
+  const list = useInfiniteList<NotificationItem>(
+    getNotificationsInfiniteQuery()
+  )
   const markRead = useMutation(markNotificationReadMutationOptions)
   const markAll = useMutation(markAllNotificationsReadMutationOptions)
   const open = useOpenNotification()

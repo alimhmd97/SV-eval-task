@@ -150,6 +150,11 @@
       "delete": "Delete",
       "edit": "Edit"
     },
+    "table": {
+      "actions": "Actions",
+      "amount": "Amount",
+      "merchant": "Merchant"
+    },
     "delete": {
       "confirm": "Delete",
       "description": "The {merchant} transaction will be removed from your budgets.",

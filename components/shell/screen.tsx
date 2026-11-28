@@ -65,13 +65,21 @@ export function Screen({
               scrolled && 'border-b'
             )}
           >
-            <div className="mx-auto w-full max-w-3xl lg:px-2">{subheader}</div>
+            <div
+              className={cn(
+                'mx-auto w-full max-w-3xl lg:px-2',
+                appBar.wide && 'lg:max-w-6xl'
+              )}
+            >
+              {subheader}
+            </div>
           </div>
         )}
         <motion.main
           animate={{ opacity: 1, x: 0 }}
           className={cn(
             'mx-auto w-full max-w-3xl pb-6 lg:px-2 lg:pb-24',
+            appBar.wide && 'lg:max-w-6xl',
             className
           )}
           initial={initial}

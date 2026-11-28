@@ -1,7 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
 import { buildNotification, type NotificationContext } from './build'
-import { NOTIFICATION_CATALOG, NOTIFICATION_TYPES, visibleInMode } from './catalog'
+import {
+  NOTIFICATION_CATALOG,
+  NOTIFICATION_TYPES,
+  visibleInMode
+} from './catalog'
 
 const empty: NotificationContext = {
   ai: { cap: 50, resetAt: '2026-12-01T00:00:00.000Z', used: 0 },
@@ -36,7 +40,11 @@ describe('notification builder', () => {
   test('uses real data when present', () => {
     const n = buildNotification('sms_captured', {
       ...empty,
-      lastDebit: { actionTag: 'cut', amountPiastres: 45_000, merchant: 'Talabat' }
+      lastDebit: {
+        actionTag: 'cut',
+        amountPiastres: 45_000,
+        merchant: 'Talabat'
+      }
     })
     expect(n).toEqual({
       params: { amount: 45_000, merchant: 'Talabat', tag: 'cut' },
@@ -48,8 +56,18 @@ describe('notification builder', () => {
     const n = buildNotification('budget_80', {
       ...empty,
       budgets: [
-        { category: 'dining', limitPiastres: 1000, percent: 130, spentPiastres: 1300 },
-        { category: 'groceries', limitPiastres: 1000, percent: 85, spentPiastres: 850 }
+        {
+          category: 'dining',
+          limitPiastres: 1000,
+          percent: 130,
+          spentPiastres: 1300
+        },
+        {
+          category: 'groceries',
+          limitPiastres: 1000,
+          percent: 85,
+          spentPiastres: 850
+        }
       ]
     })
     expect(n.params.category).toBe('groceries')

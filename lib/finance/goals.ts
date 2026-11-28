@@ -12,7 +12,9 @@ export function crossedMilestone(
   afterPercent: number
 ): GoalMilestone | null {
   const after = goalMilestone(afterPercent)
-  return after && after !== goalMilestone(beforePercent) && afterPercent > beforePercent
+  return after &&
+    after !== goalMilestone(beforePercent) &&
+    afterPercent > beforePercent
     ? after
     : null
 }
