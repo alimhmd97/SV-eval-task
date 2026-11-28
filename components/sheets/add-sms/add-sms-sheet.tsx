@@ -1,0 +1,218 @@
+'use client'
+
+import { useState } from 'react'
+
+import { useMutation } from '@tanstack/react-query'
+import { FileJson, Sparkles } from 'lucide-react'
+import { useLocale, useTranslations } from 'next-intl'
+import { toast } from 'sonner'
+
+import { randomSms } from '@/lib/sms/templates'
+
+import { parseSmsMutationOptions, type ParseSmsResult } from '@/query/sms'
+
+import { haptic } from '@/hooks/use-haptic'
+
+import { useUiStore } from '@/stores/ui-store'
+
+import { formatTime } from '@/utils'
+
+import { apiFormValidation, useAppForm } from '@/components/form'
+import { Amount } from '@/components/money/amount'
+import { CategoryIcon } from '@/components/money/category-icon'
+import { TagChip } from '@/components/money/tag-chip'
+import { BottomSheet } from '@/components/sheets/bottom-sheet'
+import { Button } from '@/components/ui/button'
+
+import {
+  addSmsFormOptions,
+  addSmsFormSchema,
+  parseSmsFile,
+  splitMessages
+} from './add-sms-form-options'
+
+/** Paste box, import list, and "Simulate incoming SMS". Opened from anywhere. */
+export function AddSmsSheet() {
+  const t = useTranslations('sms')
+  const tv = useTranslations('sms.validation')
+  const tCat = useTranslations('categories')
+  const locale = useLocale()
+  const open = useUiStore((s) => s.addSmsOpen)
+  const setOpen = useUiStore((s) => s.setAddSmsOpen)
+  const parse = useMutation(parseSmsMutationOptions)
+  const [result, setResult] = useState<ParseSmsResult | null>(null)
+
+  const form = useAppForm({
+    ...addSmsFormOptions(),
+    onSubmit: async ({ formApi, value }) => {
+      const ok = await apiFormValidation(async () => {
+        const res = await parse.mutateAsync({ messages: splitMessages(value) })
+        setResult(res.data ?? null)
+      }, formApi)
+      if (ok) {
+        haptic()
+        formApi.reset({ ...value, text: '' })
+      }
+    },
+    validators: { onSubmit: addSmsFormSchema(tv) }
+  })
+
+  const simulate = async () => {
+    const res = await parse.mutateAsync({ messages: [randomSms()] })
+    haptic()
+    setResult(res.data ?? null)
+  }
+
+  const importFile = async (file: File) => {
+    const messages = parseSmsFile(await file.text())
+    if (!messages) return toast.error(t('file.invalid'))
+    const res = await parse.mutateAsync({ messages })
+    haptic()
+    setResult(res.data ?? null)
+  }
+
+  return (
+    <BottomSheet
+      onOpenChange={(next) => {
+        setOpen(next)
+        if (!next) setResult(null)
+      }}
+      open={open}
+      title={t('title')}
+    >
+      <div className="flex flex-col gap-5">
+        <Button
+          className="h-auto min-h-14 justify-start gap-3 py-3 text-start"
+          disabled={parse.isPending}
+          onClick={simulate}
+          variant="secondary"
+        >
+          <Sparkles className="size-6 text-primary" />
+          <span className="flex flex-col items-start">
+            <span>{t('simulate')}</span>
+            <span className="text-[13px] font-normal whitespace-normal text-muted-foreground">
+              {t('simulateHint')}
+            </span>
+          </span>
+        </Button>
+
+        <label className="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border bg-card px-4 py-3 transition active:scale-[0.98] active:bg-muted">
+          <FileJson className="size-6 shrink-0 text-primary" />
+          <span className="flex flex-col">
+            <span className="text-[15px] font-semibold">
+              {t('file.button')}
+            </span>
+            <span className="text-[13px] text-muted-foreground">
+              {t('file.hint')}
+            </span>
+          </span>
+          <input
+            accept="application/json,.json"
+            className="sr-only"
+            disabled={parse.isPending}
+            onChange={(e) => {
+              const file = e.target.files?.[0]
+              e.target.value = ''
+              if (file) importFile(file)
+            }}
+            type="file"
+          />
+        </label>
+
+        {result && (
+          <section aria-live="polite" className="flex flex-col gap-2">
+            <p className="text-sm font-medium">
+              {t('result.added', { count: result.created.length })}
+              {result.ignored > 0 && (
+                <span className="block text-[13px] font-normal text-muted-foreground">
+                  {t('result.ignored', { count: result.ignored })}
+                </span>
+              )}
+            </p>
+            <ul className="flex flex-col gap-2">
+              {result.created.slice(0, 5).map((tx) => (
+                <li
+                  className="flex items-start gap-3 rounded-2xl border bg-card p-3"
+                  key={tx.id}
+                >
+                  <CategoryIcon
+                    category={tx.category}
+                    className="size-9 shrink-0"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <p className="truncate text-[15px] font-semibold">
+                        {tx.merchant}
+                      </p>
+                      <Amount
+                        className="text-[15px] font-semibold"
+                        direction={tx.direction}
+                        piastres={tx.amountPiastres}
+                      />
+                    </div>
+                    <p className="text-[13px] text-muted-foreground">
+                      {tCat(tx.category as never)} ·{' '}
+                      {formatTime(tx.occurredAt, locale)}
+                    </p>
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      <TagChip kind="action" value={tx.actionTag} />
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <form
+          className="flex flex-col gap-4"
+          onSubmit={(e) => {
+            e.preventDefault()
+            form.handleSubmit()
+          }}
+        >
+          <form.AppField name="mode">
+            {(field) => (
+              <field.SegmentedControl
+                options={[
+                  { label: t('tabs.paste'), value: 'paste' },
+                  { label: t('tabs.import'), value: 'import' }
+                ]}
+              />
+            )}
+          </form.AppField>
+
+          <form.Subscribe selector={(s) => s.values.mode}>
+            {(mode) => (
+              <form.AppField name="text">
+                {(field) => (
+                  <field.TextArea
+                    dir="auto"
+                    hint={mode === 'paste' ? t('paste.hint') : t('import.hint')}
+                    label={
+                      mode === 'paste' ? t('paste.label') : t('import.label')
+                    }
+                    placeholder={t('paste.placeholder')}
+                    rows={mode === 'paste' ? 4 : 8}
+                  />
+                )}
+              </form.AppField>
+            )}
+          </form.Subscribe>
+
+          <form.Subscribe selector={(s) => s.values.mode}>
+            {(mode) => (
+              <form.AppForm>
+                <form.StickySubmitBar
+                  label={
+                    mode === 'paste' ? t('paste.submit') : t('import.submit')
+                  }
+                />
+              </form.AppForm>
+            )}
+          </form.Subscribe>
+        </form>
+      </div>
+    </BottomSheet>
+  )
+}

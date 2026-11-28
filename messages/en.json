@@ -1,0 +1,466 @@
+{
+  "common": {
+    "appName": "Flous AI",
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "done": "Done",
+    "errorTitle": "Something went wrong",
+    "loading": "Loading…",
+    "offline": "You're offline — showing saved data",
+    "pullToRefresh": "Pull to refresh",
+    "refreshing": "Refreshing…",
+    "releaseToRefresh": "Release to refresh",
+    "retry": "Try again",
+    "save": "Save",
+    "soon": "Soon",
+    "today": "Today",
+    "yesterday": "Yesterday"
+  },
+  "toasts": {
+    "deleted": "Deleted",
+    "error": "Couldn't save. Please try again.",
+    "goalSaved": "Goal saved",
+    "budgetSaved": "Budget saved",
+    "saved": "Saved",
+    "settingsSaved": "Settings updated",
+    "demoReset": "Demo data restored"
+  },
+  "errors": {
+    "invalidInput": "Please check the highlighted fields",
+    "notFound": "Not found",
+    "server": "Something went wrong on our side"
+  },
+  "tabs": {
+    "activity": "Activity",
+    "goals": "Goals",
+    "home": "Home",
+    "insights": "Insights",
+    "more": "More",
+    "label": "Main navigation"
+  },
+  "categories": {
+    "cash": "Cash",
+    "dining": "Eating out",
+    "food_delivery": "Food delivery",
+    "fuel": "Fuel",
+    "groceries": "Groceries",
+    "health": "Health",
+    "income": "Income",
+    "internet": "Internet",
+    "other": "Other",
+    "phone": "Phone",
+    "rent": "Rent",
+    "shopping": "Shopping",
+    "subscriptions": "Subscriptions",
+    "transfer": "Transfers",
+    "transport": "Transport",
+    "utilities": "Utilities"
+  },
+  "buckets": {
+    "bills": "Bills",
+    "needs": "Needs",
+    "savings": "Savings",
+    "wants": "Wants"
+  },
+  "channels": {
+    "bank": "Bank",
+    "card": "Card",
+    "fawry": "Fawry",
+    "instapay": "InstaPay",
+    "wallet": "Wallet"
+  },
+  "tags": {
+    "action": {
+      "cut": "Cut",
+      "keep": "Keep",
+      "review": "Review"
+    },
+    "cost": {
+      "expensive": "Expensive",
+      "medium": "Medium",
+      "normal": "Normal"
+    },
+    "need": {
+      "optional": "Optional",
+      "urgent": "Urgent"
+    },
+    "reasons": {
+      "aboveUsual": "{times}× your usual for this category",
+      "essentialBill": "Essential bill",
+      "essentialNeed": "Everyday need",
+      "income": "Money in",
+      "nthThisWeek": "{count} times at {merchant} this week",
+      "subscription": "Subscription — check you still use it",
+      "transfer": "Transfer to a person",
+      "withinUsual": "Within your usual spending"
+    }
+  },
+  "home": {
+    "addSms": "Add SMS",
+    "advisorCta": "Ask the advisor",
+    "advisorHint": "Questions about your money",
+    "alerts": {
+      "empty": "No alerts yet",
+      "title": "Latest alerts"
+    },
+    "bills": {
+      "empty": "No upcoming bills",
+      "title": "Upcoming bills"
+    },
+    "budgets": {
+      "title": "Category budgets"
+    },
+    "chart": {
+      "title": "Last 14 days"
+    },
+    "greeting": "Hi {name}",
+    "pace": {
+      "careful": "Slow down: {amount} left for {days, plural, one {# day} other {# days}}.",
+      "good": "Great, you're on pace to save {amount}.",
+      "noBudget": "Set a monthly budget to see your pace.",
+      "over": "You're {amount} over, mostly on {category}.",
+      "spentOf": "{spent} of {budget}",
+      "title": "Spending this month"
+    },
+    "savings": {
+      "noGoal": "Add a savings goal to track progress.",
+      "progress": "{saved} of {target}",
+      "title": "Savings goal"
+    },
+    "tip": {
+      "items": {
+        "0": "You ordered delivery several times this week. Cooking twice could save around 400 EGP.",
+        "1": "Check your subscriptions: one you rarely use costs you every month.",
+        "2": "Moving 10% of your salary to savings on payday makes it effortless.",
+        "3": "Groceries in one big weekly trip usually cost less than many small ones.",
+        "4": "Ride-hailing adds up — a weekly metro card might be cheaper for your commute."
+      },
+      "note": "Sample tip — AI tips arrive in a later phase",
+      "title": "Tip of the day"
+    },
+    "title": "Home"
+  },
+  "activity": {
+    "addSms": "Add SMS",
+    "card": {
+      "delete": "Delete",
+      "edit": "Edit"
+    },
+    "delete": {
+      "confirm": "Delete",
+      "description": "The {merchant} transaction will be removed from your budgets.",
+      "title": "Delete transaction?"
+    },
+    "detail": {
+      "category": "Category",
+      "channel": "Paid with",
+      "date": "Date",
+      "delete": "Delete",
+      "edit": "Edit",
+      "note": "Note",
+      "reason": "Why",
+      "sms": "Original SMS",
+      "tags": "Smart tags"
+    },
+    "edit": {
+      "category": {
+        "label": "Category",
+        "sheetTitle": "Choose a category"
+      },
+      "note": {
+        "label": "Note",
+        "placeholder": "Add a note (optional)"
+      },
+      "save": "Save changes",
+      "title": "Edit transaction",
+      "validation": {
+        "noteTooLong": "Keep the note under 140 characters"
+      }
+    },
+    "empty": "No transactions here yet",
+    "emptyAction": "Add your first SMS",
+    "filters": {
+      "all": "All",
+      "apply": "Apply",
+      "bills": "Bills",
+      "cut": "Cut",
+      "keep": "Keep",
+      "more": "Filters",
+      "needs": "Needs",
+      "range": {
+        "label": "Date",
+        "last": "Last month",
+        "three": "3 months",
+        "this": "This month"
+      },
+      "reset": "Reset",
+      "review": "Review",
+      "sheetTitle": "Filters",
+      "tag": "Action tag",
+      "wants": "Wants"
+    },
+    "simpleMode": "Activity is hidden in Simple mode. Switch to Detailed in More.",
+    "title": "Activity"
+  },
+  "sms": {
+    "import": {
+      "hint": "Paste several SMS. Leave an empty line between messages.",
+      "label": "SMS list",
+      "submit": "Import"
+    },
+    "paste": {
+      "hint": "Bank, card, InstaPay, wallet or Fawry SMS — Arabic or English.",
+      "label": "SMS text",
+      "placeholder": "e.g. Your CIB card was charged EGP 450.00 at TALABAT…",
+      "submit": "Add SMS"
+    },
+    "result": {
+      "added": "{count, plural, =0 {No transactions found} one {1 transaction added} other {# transactions added}}",
+      "ignored": "{count, plural, one {# message ignored} other {# messages ignored}} (OTP, ads or balance)"
+    },
+    "simulate": "Simulate incoming SMS",
+    "simulateHint": "Sends a random realistic bank or wallet SMS",
+    "tabs": {
+      "import": "Import list",
+      "paste": "Paste"
+    },
+    "title": "Add SMS",
+    "validation": {
+      "required": "Paste at least one SMS",
+      "tooLong": "That's too long — paste up to 50 messages"
+    },
+    "file": {
+      "button": "Import JSON file",
+      "hint": "An array of { sender, body, receivedAt }",
+      "invalid": "That file isn't a valid SMS list"
+    }
+  },
+  "insights": {
+    "compare": {
+      "less": "{amount} less than last month",
+      "more": "{amount} more than last month",
+      "same": "Same as last month",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "title": "Month vs month"
+    },
+    "donut": {
+      "title": "Spending by category",
+      "total": "Total spent"
+    },
+    "empty": "No spending in this period yet",
+    "merchants": {
+      "count": "{count, plural, one {# payment} other {# payments}}",
+      "title": "Top merchants"
+    },
+    "range": {
+      "last": "Last month",
+      "this": "This month"
+    },
+    "title": "Insights",
+    "trend": {
+      "title": "Daily spending"
+    }
+  },
+  "goals": {
+    "bills": {
+      "due": "{days, plural, =0 {Due today} one {Due tomorrow} other {Due in # days}}",
+      "empty": "No recurring bills detected yet",
+      "paid": "Paid",
+      "title": "Bills",
+      "usual": "About {amount}"
+    },
+    "budgets": {
+      "edit": "Edit limit",
+      "empty": "No category limits yet",
+      "of": "{spent} of {limit}",
+      "simpleHint": "One total for the whole month",
+      "simpleTitle": "Monthly budget",
+      "title": "Category limits"
+    },
+    "budgetForm": {
+      "limit": {
+        "label": "Monthly limit"
+      },
+      "monthlyTitle": "Monthly budget",
+      "save": "Save limit",
+      "title": "{category} limit",
+      "validation": {
+        "amountRequired": "Enter an amount above 0"
+      }
+    },
+    "form": {
+      "create": "Create goal",
+      "createTitle": "New savings goal",
+      "date": {
+        "label": "Target date"
+      },
+      "editTitle": "Edit goal",
+      "name": {
+        "label": "Goal name",
+        "placeholder": "e.g. Emergency fund"
+      },
+      "save": "Save goal",
+      "saved": {
+        "label": "Saved so far"
+      },
+      "target": {
+        "label": "Target amount"
+      },
+      "validation": {
+        "amountRequired": "Enter an amount above 0",
+        "dateFuture": "Pick a date in the future",
+        "dateRequired": "Pick a target date",
+        "nameRequired": "Give your goal a name",
+        "savedTooHigh": "Saved can't be more than the target"
+      }
+    },
+    "goal": {
+      "create": "Add a goal",
+      "due": "By {date}",
+      "edit": "Edit",
+      "empty": "No savings goal yet",
+      "monthly": "Save {amount} per month to reach it",
+      "reached": "Goal reached — well done!",
+      "title": "Savings goal"
+    },
+    "title": "Goals"
+  },
+  "advisor": {
+    "comingSoon": "Advisor answers arrive with AI plans in a later phase.",
+    "intro": "Hi! I'm your money advisor. Ask me anything about your spending.",
+    "placeholder": "Ask about your money…",
+    "sample": {
+      "answer": "This month you spent most on food delivery. Cooking at home twice a week could save you around 800 EGP.",
+      "question": "Where can I save this month?"
+    },
+    "send": "Send",
+    "title": "Advisor"
+  },
+  "more": {
+    "about": "Proof of concept — SMS are pasted or simulated",
+    "advisor": "Advisor chat",
+    "aiUsage": {
+      "label": "AI questions",
+      "value": "{used} / {cap} this month"
+    },
+    "apiKey": {
+      "label": "OpenRouter API key",
+      "none": "Not set"
+    },
+    "language": {
+      "label": "Language"
+    },
+    "mode": {
+      "detailed": "Detailed",
+      "hint": "Simple shows the essentials. Detailed adds tags, categories and charts.",
+      "label": "App mode",
+      "simple": "Simple"
+    },
+    "notificationsSimulator": "Notification Simulator",
+    "plan": {
+      "label": "Plan"
+    },
+    "sections": {
+      "ai": "AI and plan",
+      "app": "App",
+      "tools": "Tools"
+    },
+    "settings": "Settings",
+    "title": "More"
+  },
+  "plans": {
+    "byok": {
+      "desc": "Use your own OpenRouter key. All AI features.",
+      "name": "Bring your own key"
+    },
+    "current": "Current plan",
+    "free": {
+      "desc": "SMS capture, bars, bills and alerts. No AI.",
+      "name": "Free"
+    },
+    "note": "Changing plans arrives in a later phase.",
+    "sub": {
+      "desc": "All AI features, 50 advisor questions a month.",
+      "name": "Subscription"
+    },
+    "title": "Plans"
+  },
+  "settings": {
+    "title": "Settings",
+    "reset": {
+      "button": "Reset demo data",
+      "confirm": "Reset",
+      "description": "Everything you added is removed and the sample SMS come back.",
+      "title": "Reset demo data?"
+    },
+    "theme": "Light and dark follow your device"
+  },
+  "onboarding": {
+    "back": "Back",
+    "budget": {
+      "hint": "Everything you plan to spend in a month, bills included.",
+      "label": "Monthly budget",
+      "title": "How much do you spend a month?"
+    },
+    "finish": "Start",
+    "goal": {
+      "title": "What are you saving for?"
+    },
+    "mode": {
+      "detailed": {
+        "desc": "Tags on every payment, categories, charts and editing.",
+        "title": "Full control"
+      },
+      "simple": {
+        "desc": "Two bars, a daily tip and bill reminders. No setup.",
+        "title": "Handle it for me"
+      },
+      "title": "Do you want us to handle it, or do you want full control?"
+    },
+    "next": "Next",
+    "skip": "Skip",
+    "step": "Step {current} of {total}",
+    "validation": {
+      "budgetRequired": "Enter your monthly budget"
+    }
+  },
+  "datePicker": {
+    "clear": "Clear",
+    "custom": "Pick a date",
+    "placeholder": "Choose a date",
+    "presets": {
+      "m12": "In 1 year",
+      "m3": "In 3 months",
+      "m6": "In 6 months"
+    },
+    "title": "Choose a date"
+  },
+  "sheetSelect": {
+    "placeholder": "Choose…"
+  },
+  "notifications": {
+    "catalog": {
+      "bill_due_3d": {
+        "body": "About {amount}",
+        "title": "{merchant} due in 3 days"
+      },
+      "budget_80": {
+        "body": "{spent} of {limit}, {days} days left",
+        "title": "80% of {category} budget used"
+      },
+      "goal_progress": {
+        "body": "{saved} of {target} saved",
+        "title": "{percent}% of the way to your goal"
+      },
+      "sms_captured": {
+        "body": "{merchant} · {amount} · tagged {tag}",
+        "title": "Payment recorded"
+      }
+    }
+  },
+  "metadata": {
+    "description": "Turn your bank and wallet SMS into budgets, alerts and savings."
+  }
+}

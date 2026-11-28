@@ -1,0 +1,186 @@
+{
+  "$comment": "Demo data, imported on the fly. Dates are relative to today so the demo never goes stale. 'template' ids are in lib/sms/templates.ts; entries without 'amount' get a deterministic random amount.",
+  "user": {
+    "name": "Sara",
+    "locale": "en",
+    "mode": "simple",
+    "plan": "free",
+    "monthlyBudgetEgp": 16000,
+    "aiCallsThisMonth": 0
+  },
+  "sms": {
+    "monthly": [
+      { "template": "cibSalary", "dayOfMonth": 1, "time": "09:05" },
+      { "template": "nbeRent", "dayOfMonth": 1, "time": "11:05" },
+      { "template": "nbeElectricity", "dayOfMonth": 5, "time": "10:05" },
+      { "template": "fawryInternet", "dayOfMonth": 12, "time": "18:05" },
+      { "template": "vfCashNetflix", "dayOfMonth": 18, "time": "21:05" },
+      { "template": "fawryPhone", "dayOfMonth": 25, "time": "12:05" }
+    ],
+    "daily": [
+      {
+        "template": "cibTalabat",
+        "daysAgo": 0,
+        "time": "19:10",
+        "amount": 450
+      },
+      { "template": "nbeTalabatAr", "daysAgo": 1, "time": "20:11" },
+      { "template": "cibTalabat", "daysAgo": 3, "time": "21:12" },
+      { "template": "cibTalabat", "daysAgo": 5, "time": "22:13" },
+      { "template": "nbeTalabatAr", "daysAgo": 9, "time": "19:14" },
+      { "template": "cibTalabat", "daysAgo": 12, "time": "20:15" },
+      { "template": "cibTalabat", "daysAgo": 16, "time": "21:16" },
+      { "template": "nbeTalabatAr", "daysAgo": 19, "time": "22:17" },
+      { "template": "cibTalabat", "daysAgo": 23, "time": "19:18" },
+      { "template": "cibTalabat", "daysAgo": 27, "time": "20:19" },
+      { "template": "nbeTalabatAr", "daysAgo": 33, "time": "21:20" },
+      { "template": "cibTalabat", "daysAgo": 38, "time": "22:21" },
+      { "template": "cibTalabat", "daysAgo": 45, "time": "19:22" },
+      { "template": "nbeTalabatAr", "daysAgo": 52, "time": "20:23" },
+      { "template": "cibUber", "daysAgo": 2, "time": "08:30" },
+      { "template": "cibUber", "daysAgo": 6, "time": "08:30" },
+      { "template": "cibUber", "daysAgo": 11, "time": "08:30" },
+      { "template": "cibUber", "daysAgo": 18, "time": "08:30" },
+      { "template": "cibUber", "daysAgo": 26, "time": "08:30" },
+      { "template": "cibUber", "daysAgo": 34, "time": "08:30" },
+      { "template": "cibUber", "daysAgo": 44, "time": "08:30" },
+      {
+        "template": "bmCarrefour",
+        "daysAgo": 4,
+        "time": "17:45",
+        "amount": 2100
+      },
+      { "template": "bmSpinneys", "daysAgo": 10, "time": "17:45" },
+      { "template": "bmCarrefour", "daysAgo": 17, "time": "17:45" },
+      { "template": "bmSpinneys", "daysAgo": 25, "time": "17:45" },
+      { "template": "bmCarrefour", "daysAgo": 31, "time": "17:45" },
+      { "template": "bmSpinneys", "daysAgo": 39, "time": "17:45" },
+      { "template": "bmCarrefour", "daysAgo": 46, "time": "17:45" },
+      { "template": "bmSpinneys", "daysAgo": 53, "time": "17:45" },
+      { "template": "cibStarbucks", "daysAgo": 3, "time": "10:15" },
+      { "template": "cibStarbucks", "daysAgo": 15, "time": "10:15" },
+      { "template": "cibStarbucks", "daysAgo": 29, "time": "10:15" },
+      { "template": "cibStarbucks", "daysAgo": 41, "time": "10:15" },
+      { "template": "instapaySend", "daysAgo": 7, "time": "14:00" },
+      { "template": "instapaySendAr", "daysAgo": 21, "time": "14:00" },
+      { "template": "instapaySendAr", "daysAgo": 36, "time": "14:00" },
+      { "template": "vfCashReceive", "daysAgo": 13, "time": "16:00" },
+      { "template": "vfCashReceive", "daysAgo": 42, "time": "16:00" },
+      { "template": "nbeAtm", "daysAgo": 8, "time": "13:00" },
+      { "template": "nbeAtm", "daysAgo": 37, "time": "13:00" },
+      { "template": "wataniyaFuel", "daysAgo": 6, "time": "09:00" },
+      { "template": "wataniyaFuel", "daysAgo": 24, "time": "09:00" },
+      { "template": "wataniyaFuel", "daysAgo": 48, "time": "09:00" }
+    ],
+    "noise": [
+      {
+        "sender": "CIB",
+        "body": "Your OTP is 482913. Do not share it with anyone.",
+        "daysAgo": 2,
+        "time": "12:00"
+      },
+      {
+        "sender": "NBE",
+        "body": "رمز التحقق الخاص بك هو 7731. لا تشاركه مع أحد.",
+        "daysAgo": 11,
+        "time": "12:00"
+      },
+      {
+        "sender": "CIB",
+        "body": "Get 20% cashback on Talabat with your CIB credit card! T&Cs apply.",
+        "daysAgo": 20,
+        "time": "12:00"
+      },
+      {
+        "sender": "InstaPay",
+        "body": "عرض خاص: احصل على 50 جنيه عند أول تحويل عبر InstaPay",
+        "daysAgo": 29,
+        "time": "12:00"
+      },
+      {
+        "sender": "NBE",
+        "body": "Your balance is EGP 5,000.00 as of today.",
+        "daysAgo": 38,
+        "time": "12:00"
+      }
+    ]
+  },
+  "budgetsEgp": {
+    "dining": 800,
+    "food_delivery": 2000,
+    "fuel": 1500,
+    "groceries": 4000,
+    "internet": 600,
+    "shopping": 1500,
+    "subscriptions": 300,
+    "transport": 1200,
+    "utilities": 800
+  },
+  "goal": {
+    "name": "Emergency fund",
+    "targetEgp": 30000,
+    "savedEgp": 12000,
+    "targetInDays": 240
+  },
+  "bills": [
+    {
+      "merchant": "Rent",
+      "category": "rent",
+      "dayOfMonth": 1,
+      "usualEgp": 6000
+    },
+    {
+      "merchant": "Electricity",
+      "category": "utilities",
+      "dayOfMonth": 5,
+      "usualEgp": 600
+    },
+    {
+      "merchant": "WE Internet",
+      "category": "internet",
+      "dayOfMonth": 12,
+      "usualEgp": 550
+    },
+    {
+      "merchant": "Netflix",
+      "category": "subscriptions",
+      "dayOfMonth": 18,
+      "usualEgp": 240
+    },
+    {
+      "merchant": "Vodafone",
+      "category": "phone",
+      "dayOfMonth": 25,
+      "usualEgp": 300
+    }
+  ],
+  "notifications": [
+    {
+      "type": "sms_captured",
+      "title": "Payment recorded",
+      "body": "Talabat · 450 EGP · tagged Cut",
+      "params": { "amount": 45000, "merchant": "Talabat", "tag": "cut" },
+      "hoursAgo": 1
+    },
+    {
+      "type": "budget_80",
+      "title": "80% of Food delivery budget used",
+      "body": "1,600 of 2,000 EGP",
+      "params": {
+        "category": "food_delivery",
+        "days": 9,
+        "limit": 200000,
+        "spent": 160000
+      },
+      "hoursAgo": 48
+    },
+    {
+      "type": "goal_progress",
+      "title": "40% of the way to your goal",
+      "body": "12,000 of 30,000 EGP saved",
+      "params": { "percent": 40, "saved": 1200000, "target": 3000000 },
+      "hoursAgo": 144,
+      "read": true
+    }
+  ]
+}
