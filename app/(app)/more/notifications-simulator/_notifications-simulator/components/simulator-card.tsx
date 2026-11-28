@@ -6,14 +6,10 @@ import { Popover } from 'radix-ui'
 
 import type { CatalogEntry } from '@/lib/notifications/catalog'
 
-import { cn } from '@/utils'
-
 import { NotificationIcon } from '@/components/notifications/notification-icon'
 import { Button } from '@/components/ui/button'
 
 type Props = {
-  active?: boolean
-  disabled: boolean
   entry: CatalogEntry
   onSend: () => void
   sending: boolean
@@ -23,25 +19,12 @@ type Props = {
  * One catalog row: icon, title, a short "When:" line, Send. The info icon
  * opens the full real-app trigger on tap (no hover-only tooltip).
  */
-export function SimulatorCard({
-  active,
-  disabled,
-  entry,
-  onSend,
-  sending
-}: Props) {
+export function SimulatorCard({ entry, onSend, sending }: Props) {
   const t = useTranslations('notifications')
   const key = entry.type
 
   return (
-    <div
-      aria-disabled={disabled || undefined}
-      className={cn(
-        'flex items-center gap-3 rounded-2xl border bg-card p-4 transition',
-        active && 'border-primary ring-2 ring-primary/25',
-        disabled && 'opacity-60'
-      )}
-    >
+    <div className="flex items-center gap-3 rounded-2xl border bg-card p-4">
       <NotificationIcon type={key} />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1">
@@ -71,14 +54,12 @@ export function SimulatorCard({
           </Popover.Root>
         </div>
         <p className="truncate text-[13px] text-muted-foreground">
-          {disabled
-            ? t('simulator.detailedOnly')
-            : `${t('simulator.whenLabel')} ${t(`catalog.${key}.short`)}`}
+          {t('simulator.whenLabel')} {t(`catalog.${key}.short`)}
         </p>
       </div>
       <Button
         aria-label={`${t('simulator.send')} · ${t(`catalog.${key}.label`)}`}
-        disabled={disabled || sending}
+        disabled={sending}
         onClick={onSend}
         size="sm"
         variant="secondary"

@@ -31,8 +31,7 @@ Location: **More → Notification Simulator**, and on desktop a "Notification Si
   1. builds the notification from **current real data** where possible (real category, real amounts), else the example body;
   2. shows an in-app **phone-style banner** that slides down from the top (app icon, title, body, "now"), auto-dismisses after 5 s, swipe up to dismiss, tap to open the related screen;
   3. saves it through the mock API (`NOTIFICATIONS.CREATE` → `localStorage`, no database) so it appears in the **Inbox** (bell icon on Home header with unread badge).
-- A **"Send all in order"** button plays the full month story with 2 s gaps, for demos.
-- Respect mode: in Simple mode, cards for `detailed`-only types are shown disabled with the note "Detailed mode only".
+- Every **Send** button works in both modes. With no matching data it sends the catalog example (mock text). The inbox still hides `detailed`-only types in Simple mode.
 
 ## Code
 

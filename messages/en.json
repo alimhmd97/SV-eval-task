@@ -717,13 +717,9 @@
       "unread": "{count, plural, one {# unread} other {# unread}}"
     },
     "simulator": {
-      "detailedOnly": "Detailed mode only",
       "info": "When the real app sends it",
       "intro": "No real push notifications in this demo. Tap Send to see how each alert looks — it is built from your current data and saved to the inbox.",
-      "playing": "Playing {current} of {total}…",
       "send": "Send",
-      "sendAll": "Send all in order",
-      "stop": "Stop",
       "title": "Notification Simulator",
       "whenLabel": "When:"
     }

@@ -22,7 +22,7 @@
 ### Simulator
 - [ ] 9 notification types are listed (no button for Payment recorded, Budget reached or Spending too fast — they fire when you add an SMS), each with an info popover saying when the real app would send it.
 - [ ] Each "Send" button shows a banner and adds the notification to the inbox, with real numbers from your data.
-- [ ] "Play all" sends them 2 s apart, and Stop halts it.
+- [ ] Every Send button works in Simple and Detailed mode (mock text when there's no matching data).
 
 ### Real triggers (from adding SMS)
 - [ ] Budget at 80% and 100%, monthly budget over, big payment (more than 2× the usual), and a pace warning.
