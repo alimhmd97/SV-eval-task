@@ -1,4 +1,8 @@
-import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query'
+import {
+  infiniteQueryOptions,
+  keepPreviousData,
+  queryOptions
+} from '@tanstack/react-query'
 
 import { fetcher } from '@/lib/fetcher'
 
@@ -16,6 +20,8 @@ export const getTransactionsInfiniteQuery = (params?: TransactionsParams) =>
     getNextPageParam: (last: API<CursorPage<Transaction>>) =>
       last.data?.nextCursor ?? undefined,
     initialPageParam: undefined as string | undefined,
+    // Keep the current list while a new filter / search loads (no skeleton flash)
+    placeholderData: keepPreviousData,
     queryFn: ({ pageParam }) =>
       fetcher<CursorPage<Transaction>>(ENDPOINTS.TRANSACTIONS.GET_ALL, {
         params: { ...params, cursor: pageParam }

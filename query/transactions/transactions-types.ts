@@ -1,5 +1,6 @@
 import type {
   Bucket,
+  Category,
   Channel,
   Direction,
   TagAction,
@@ -33,7 +34,10 @@ export type DateRange = 'last' | 'this' | 'three'
 
 export type TransactionsParams = {
   bucket?: Bucket
+  category?: Category
   limit?: number
+  /** Merchant name contains (case-insensitive). */
+  q?: string
   range?: DateRange
   tag?: TagAction
 }

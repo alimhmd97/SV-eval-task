@@ -1,5 +1,7 @@
 'use client'
 
+import { cn } from '@/utils'
+
 import { EmptyState } from './empty-state'
 import { ListError } from './list-error'
 import { ListSkeleton } from './list-skeleton'
@@ -8,6 +10,8 @@ type Props<T> = {
   empty: { action?: React.ReactNode; icon: React.ReactNode; text: string }
   error?: Error | null
   groupBy?: (item: T) => string // e.g. "Today", "Yesterday", "27 Nov"
+  /** Sticky top for group labels; set it when the screen subheader is taller than one chip row. */
+  groupTopClass?: string
   isFetchingNextPage?: boolean
   isPending: boolean
   items: T[]
@@ -33,6 +37,7 @@ export function CardList<T>(props: Props<T>) {
     empty,
     error,
     groupBy,
+    groupTopClass = 'top-[calc(56px+52px+env(safe-area-inset-top))]',
     isFetchingNextPage,
     isPending,
     items,
@@ -54,7 +59,12 @@ export function CardList<T>(props: Props<T>) {
       {group(items, groupBy).map(([label, list]) => (
         <section key={label || 'all'}>
           {label && (
-            <h3 className="sticky top-[calc(56px+52px+env(safe-area-inset-top))] z-[5] bg-background/95 px-4 py-2 text-[13px] font-medium text-muted-foreground backdrop-blur">
+            <h3
+              className={cn(
+                'sticky z-[5] bg-background/95 px-4 py-2 text-[13px] font-medium text-muted-foreground backdrop-blur',
+                groupTopClass
+              )}
+            >
               {label}
             </h3>
           )}

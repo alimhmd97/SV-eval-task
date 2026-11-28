@@ -285,21 +285,26 @@ const ROUTES: Route[] = [
       const parsed = z
         .object({
           bucket: z.enum(BUCKETS).optional(),
+          category: z.enum(CATEGORIES).optional(),
           cursor: z.string().optional(),
           limit: z.coerce.number().min(1).max(50).default(20),
+          q: z.string().trim().max(60).optional(),
           range: z.enum(['this', 'last', 'three']).optional(),
           tag: z.enum(TAG_ACTIONS).optional()
         })
         .safeParse(params)
       if (!parsed.success)
         return fail(422, t('errors.invalidInput'), fieldErrors(parsed.error))
-      const { bucket, cursor, limit, range, tag } = parsed.data
+      const { bucket, category, cursor, limit, q, range, tag } = parsed.data
+      const search = q?.toLowerCase()
       const { from, to } = rangeFilter(range)
 
       const rows = state.transactions
         .filter(
           (r) =>
             (!bucket || r.bucket === bucket) &&
+            (!category || r.category === category) &&
+            (!search || r.merchant.toLowerCase().includes(search)) &&
             (!tag || r.actionTag === tag) &&
             (!from || Date.parse(r.occurredAt) >= from.getTime()) &&
             (!to || Date.parse(r.occurredAt) < to.getTime())

@@ -4,18 +4,24 @@ import { useState } from 'react'
 
 import { useTranslations } from 'next-intl'
 
-import type { TagAction } from '@/types/enums'
+import { type Bucket, CATEGORIES, type Category } from '@/types/enums'
+
+import { cn } from '@/utils'
 
 import { Segmented } from '@/components/form/segmented-control-field'
+import { CategoryIcon } from '@/components/money/category-icon'
 import { BottomSheet } from '@/components/sheets/bottom-sheet'
 import { Button } from '@/components/ui/button'
 
 import { RANGES, useActivityFilters } from '../hooks/use-activity-filters'
 
 type Range = (typeof RANGES)[number]
-type Draft = { range: '' | Range; tag: '' | TagAction }
+type Type = Exclude<Bucket, 'savings'>
+type Draft = { bucket: '' | Type; category: '' | Category; range: '' | Range }
 
-/** Extra filters: date presets and action tag, with Apply / Reset. */
+const TYPES: Type[] = ['needs', 'wants', 'bills']
+
+/** Date, type and category, with Apply / Reset. Search and "to cut" stay on the chips. */
 export function ActivityFiltersSheet({
   onOpenChange,
   open
@@ -24,14 +30,23 @@ export function ActivityFiltersSheet({
   open: boolean
 }) {
   const t = useTranslations('activity.filters')
+  const tCat = useTranslations('categories')
   const [filters, setFilters] = useActivityFilters()
-  const [draft, setDraft] = useState<Draft>({ range: '', tag: '' })
+  const [draft, setDraft] = useState<Draft>({
+    bucket: '',
+    category: '',
+    range: ''
+  })
 
   return (
     <BottomSheet
       onOpenChange={(next) => {
         if (next)
-          setDraft({ range: filters.range ?? '', tag: filters.tag ?? '' })
+          setDraft({
+            bucket: (filters.bucket as Type | null) ?? '',
+            category: filters.category ?? '',
+            range: filters.range ?? ''
+          })
         onOpenChange(next)
       }}
       open={open}
@@ -51,23 +66,47 @@ export function ActivityFiltersSheet({
           />
         </div>
         <div className="flex flex-col gap-2">
-          <p className="text-sm font-medium">{t('tag')}</p>
-          <Segmented<'' | TagAction>
-            label={t('tag')}
-            onChange={(tag) => setDraft((d) => ({ ...d, tag }))}
+          <p className="text-sm font-medium">{t('type')}</p>
+          <Segmented<'' | Type>
+            label={t('type')}
+            onChange={(bucket) => setDraft((d) => ({ ...d, bucket }))}
             options={[
               { label: t('all'), value: '' },
-              { label: t('cut'), value: 'cut' },
-              { label: t('review'), value: 'review' },
-              { label: t('keep'), value: 'keep' }
+              ...TYPES.map((b) => ({ label: t(b), value: b }))
             ]}
-            value={draft.tag}
+            value={draft.bucket}
           />
+        </div>
+        <div className="flex flex-col gap-2">
+          <p className="text-sm font-medium">{t('category')}</p>
+          <div className="flex flex-wrap gap-2">
+            {(['', ...CATEGORIES] as const).map((c) => {
+              const active = draft.category === c
+              return (
+                <button
+                  aria-pressed={active}
+                  className={cn(
+                    'flex h-9 items-center gap-1.5 rounded-full border ps-1.5 pe-3 text-sm font-medium transition active:scale-95',
+                    !c && 'ps-3',
+                    active
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : 'bg-card'
+                  )}
+                  key={c || 'all'}
+                  onClick={() => setDraft((d) => ({ ...d, category: c }))}
+                  type="button"
+                >
+                  {c && <CategoryIcon category={c} className="size-6" />}
+                  {c ? tCat(c as never) : t('all')}
+                </button>
+              )
+            })}
+          </div>
         </div>
         <div className="sticky bottom-0 -mx-4 grid grid-cols-2 gap-2 border-t bg-background/95 px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
           <Button
             onClick={() => {
-              setFilters({ bucket: null, range: null, tag: null })
+              setFilters({ bucket: null, category: null, range: null })
               onOpenChange(false)
             }}
             size="lg"
@@ -77,7 +116,11 @@ export function ActivityFiltersSheet({
           </Button>
           <Button
             onClick={() => {
-              setFilters({ range: draft.range || null, tag: draft.tag || null })
+              setFilters({
+                bucket: draft.bucket || null,
+                category: draft.category || null,
+                range: draft.range || null
+              })
               onOpenChange(false)
             }}
             size="lg"

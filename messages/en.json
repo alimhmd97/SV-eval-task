@@ -193,8 +193,8 @@
       "all": "All",
       "apply": "Apply",
       "bills": "Bills",
-      "cut": "Cut",
-      "keep": "Keep",
+      "category": "Category",
+      "clearSearch": "Clear search",
       "more": "Filters",
       "needs": "Needs",
       "range": {
@@ -204,9 +204,10 @@
         "this": "This month"
       },
       "reset": "Reset",
-      "review": "Review",
+      "search": "Search merchant",
       "sheetTitle": "Filters",
-      "tag": "Action tag",
+      "toCut": "To cut",
+      "type": "Type",
       "wants": "Wants"
     },
     "simpleMode": "Activity is hidden in Simple mode. Switch to Detailed in More.",

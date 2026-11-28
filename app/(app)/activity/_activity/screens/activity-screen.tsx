@@ -68,6 +68,8 @@ export function ActivityScreen() {
   } = useInfiniteList<Transaction>(
     getTransactionsInfiniteQuery({
       bucket: filters.bucket ?? undefined,
+      category: filters.category ?? undefined,
+      q: filters.q?.trim() || undefined,
       range: filters.range ?? undefined,
       tag: filters.tag ?? undefined
     })
@@ -151,6 +153,8 @@ export function ActivityScreen() {
                 yesterday: tc('yesterday')
               })
             }
+            // subheader = search row (48px) + chip row (52px)
+            groupTopClass="top-[calc(56px+100px+env(safe-area-inset-top))]"
             isFetchingNextPage={isFetchingNextPage}
             isPending={isPending}
             items={items}
